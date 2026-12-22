@@ -1,0 +1,53 @@
+# Sources tierces et attributions
+
+Ce projet redistribue ou dérive des ressources suivantes.
+
+## Données
+
+- **BODACC** (annonces commerciales, DILA/data.gouv.fr) — Licence Ouverte
+  v2.0. Utilisé pour : jeux d'évaluation réels, pools de valeurs réelles.
+- **INSEE base SIRENE** (StockUniteLegale) — Licence Ouverte v2.0.
+  Utilisé pour : gazetteer des dénominations d'entreprises.
+- **INSEE fichier des prénoms** (nat2022) — Licence Ouverte v2.0.
+- `data/formes_connues.txt.gz` : liste de mots isolés tirée de
+  an-array-of-french-words, des patronymes de la base SIRENE et du fichier
+  des prénoms. Aucun lien entre un nom et une personne.
+- **geo.api.gouv.fr / COG** (communes) — Licence Ouverte v2.0.
+- **WikiNER-fr-gold** (danrun/WikiNER-fr-gold, HuggingFace) —
+  **CC-BY-4.0**. Utilisé pour : jeu d'éval hors domaine et tranche du
+  corpus d'entraînement. Attribution requise, y compris pour les modèles
+  entraînés dessus.
+- **MAPA, paquet français** (FrancophonIA/MAPA_Anonymization_package) —
+  **CC-BY-4.0**. Jeu de test, et d'autres documents du même corpus pour
+  l'entraînement de la v15.
+- **kiji-pii-training-data** (Dataiku) — Apache-2.0. Entraînement de la v15.
+- **synthetic_pii_finance_multilingual** (Gretel) — Apache-2.0. Entraînement
+  de la v15 (tranche train) et mesure (tranche test).
+- **FineWeb2** (HuggingFaceFW), tranche française — ODC-By 1.0. 9 000
+  paragraphes pour l'entraînement de la v15, annotés par
+  Qwen3.6-35B-A3B (Apache-2.0). Non redistribués.
+- **TheoDB/french-pii-eval** — licence non déclarée. Mesure seulement,
+  téléchargé à la demande, jamais redistribué.
+- **Wikidata** (marques et éditeurs de logiciels) — CC0.
+- **an-array-of-french-words** — MIT. Utilisé pour : filtre lexical du
+  gazetteer.
+- **ai4privacy/pii-masking-200k** — licence restrictive (usage commercial
+  sur accord écrit). Utilisé en juillet 2026 pour une évaluation comparative,
+  jamais en entraînement. Non redistribué.
+
+## Modèles
+
+- **almanach/camembert-base** — MIT. Socle du modèle publié (v15).
+- **cmarkea/distilcamembert-base** — MIT. Socle d'anciennes versions.
+- **Jean-Baptiste/camembert-ner** — MIT. Anciennes versions du
+  pipeline, et comparaison.
+- **Anonym-IA/V2-camembert-ner-pii-french** — MIT. Anciennes
+  versions du pipeline, et comparaison.
+
+## Ce qui N'EST PAS publié
+
+- Toute donnée réelle de correspondance (`data/private/`) : données
+  personnelles de tiers, jamais versionnées ni redistribuées.
+- Les fichiers de modèles et gazetteers volumineux : régénérables via les
+  manifests (`data/*.manifest.json`) qui contiennent la commande exacte et
+  le sha256 de contrôle.

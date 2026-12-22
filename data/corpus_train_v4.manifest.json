@@ -1,0 +1,8 @@
+{
+  "file": "data/corpus_train_v4.jsonl",
+  "composition": "100 000 segments metier (corpus v3) + 24 411 phrases WikiNER-fr-gold (CC-BY-4.0, hors echantillon bench_wikiner, dates/montants completes par regex)",
+  "but": "reduire les faux positifs hors domaine (wikiner overmask 8,3 % comparable) et le rappel hors distribution (COMPANY 79 % seul)",
+  "attribution": "WikiNER-fr-gold : danrun/WikiNER-fr-gold (HuggingFace), CC-BY-4.0",
+  "segments": 124411,
+  "sha256": "cd5c3ef7b92a3e719c26cea5ffbc085da9063e3a43a94d995edd5350fd7b2fbe"
+}

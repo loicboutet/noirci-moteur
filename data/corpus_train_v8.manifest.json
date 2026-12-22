@@ -1,0 +1,7 @@
+{
+  "file": "data/corpus_train_v8.jsonl",
+  "segments": 146685,
+  "sha256": "9fa92d122b81672677f129b6fd48289a46bf76a630ca6cda72a5eb0fa1ecd07b",
+  "composition": "corpus v6 + WikiNER ORG x3 + 1920 documents de PROSE REELLE x8 (162 vrais documents annotes a la main : 2 107 entites dont 1 045 COMPANY, valeurs substituees, blocklist anti-collision)",
+  "segments_avec_COMPANY": 74001
+}

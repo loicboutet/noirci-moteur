@@ -1,0 +1,48 @@
+<%# Les offres payantes n'apparaissent que si l'achat fonctionne. %>
+<section class="border-b border-lisere" id="tarifs">
+  <div class="mx-auto max-w-5xl px-6 py-16 flex flex-col gap-8">
+    <div class="max-w-2xl flex flex-col gap-4">
+      <span class="etiquette">Tarifs</span>
+      <h2 class="text-3xl font-semibold">
+        <%= Paiement.actif? ? "Gratuit pour commencer, puis au mot" : "Gratuit, ou chez vous" %>
+      </h2>
+      <p class="text-lg text-graphite leading-relaxed">
+        <% if Paiement.actif? %>
+          Sans abonnement : des packs de mots pour les professionnels, payés une fois.
+        <% else %>
+          Un quota offert chaque mois sur ce site, ou les outils à installer sur
+          vos machines.
+        <% end %>
+      </p>
+    </div>
+
+    <div class="grid gap-px bg-lisere border border-lisere <%= Paiement.actif? ? "md:grid-cols-3" : "md:grid-cols-2" %>">
+      <div class="bg-papier p-6 flex flex-col gap-3">
+        <h3 class="text-xl font-semibold">Gratuit</h3>
+        <p class="font-mono text-sm text-graphite"><%= nombre(Compte::OFFERT_PAR_MOIS) %> mots par mois</p>
+        <p class="text-sm text-graphite flex-1">Renouvelés le 1er. Sans carte bancaire.</p>
+        <p class="text-carmin text-sm border-t border-lisere pt-3">0 €</p>
+      </div>
+      <% if Paiement.actif? %>
+        <% Pack.tous.each do |pack| %>
+          <div class="bg-papier p-6 flex flex-col gap-3">
+            <h3 class="text-xl font-semibold"><%= pack.nom %></h3>
+            <p class="font-mono text-sm text-graphite"><%= nombre(pack.mots) %> mots</p>
+            <p class="text-sm text-graphite flex-1">Paiement unique, depuis votre espace.</p>
+            <p class="text-carmin text-sm border-t border-lisere pt-3"><%= euros(pack.centimes) %> TTC</p>
+          </div>
+        <% end %>
+      <% else %>
+        <div class="bg-papier p-6 flex flex-col gap-3">
+          <h3 class="text-xl font-semibold">Chez vous</h3>
+          <p class="font-mono text-sm text-graphite">Sans quota</p>
+          <p class="text-sm text-graphite flex-1">
+            La ligne de commande et l'extension, sous licence MIT.
+            <%= link_to "Télécharger les outils", telechargements_path, class: "text-carmin underline" %>.
+          </p>
+          <p class="text-carmin text-sm border-t border-lisere pt-3">0 €</p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>

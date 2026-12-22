@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Prepare l'instantane PUBLIC du code, dans un dossier a part.
+#
+# Le depot de travail ne peut pas devenir public tel quel : son historique
+# contient des extraits ai4privacy (licence sans redistribution) et des notes
+# internes. On publie donc un instantane sans historique, passe au crible.
+# Ce script ne pousse rien : il fabrique le dossier et refuse s'il trouve
+# quelque chose qui n'a pas a sortir.
+#
+#   bin/publier-source DOSSIER_VIDE
+set -euo pipefail
+cible="${1:?dossier de sortie}"
+racine="$(cd "$(dirname "$0")/.." && pwd)"
+[ -e "$cible" ] && [ -n "$(ls -A "$cible" 2>/dev/null)" ] && { echo "$cible n'est pas vide"; exit 1; }
+mkdir -p "$cible"
+
+git -C "$racine" archive HEAD -- . \
+  ':(exclude)doc/memory' \
+  ':(exclude)publication/landing.html' \
+  ':(exclude).github/workflows/deploy.yml' \
+  ':(exclude)web/config/deploy.yml' \
+  ':(exclude)web/config/credentials.yml.enc' \
+  | tar -x -C "$cible"
+
+echec=0
+refuse() { echo "REFUSE : $1"; echec=1; }
+[ -z "$(find "$cible" -iname '*ai4p*' -o -name 'pred_*.jsonl' -o -name 'master.key' -o -name '.env')" ] || refuse "fichier interdit present"
+[ ! -e "$cible/data/private" ] || refuse "data/private present"
+# le seul AKIA et le seul ghp_ admis sont ceux de la documentation et des tests
+if grep -rIhoE 'AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|hf_[A-Za-z0-9]{30,}|sk_live_[A-Za-z0-9]{16,}|-----BEGIN [A-Z ]*PRIVATE KEY' "$cible" \
+   | grep -vE 'AKIAIOSFODNN7EXAMPLE|ghp_AbCdEfGhIjKlMnOpQrStUvWxYz0123456789' | grep -q .; then refuse "motif de secret"; fi
+if [ -f "$racine/data/private/noms_a_ne_pas_publier.txt" ]; then
+  grep -rIlwiFf "$racine/data/private/noms_a_ne_pas_publier.txt" "$cible" | grep -v '/data/' | grep -q . && refuse "nom de client"
+fi
+[ "$echec" = 0 ] || exit 1
+echo "pret : $(find "$cible" -type f | wc -l) fichiers, $(du -sh "$cible" | cut -f1)"

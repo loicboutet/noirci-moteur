@@ -1,0 +1,53 @@
+/* Discret par construction : l'extension s'invite dans l'interface de
+   quelqu'un d'autre, elle n'a pas a la coloniser. */
+.noirci-bandeau {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  z-index: 2147483000;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #16181F;
+  color: #E9E7E2;
+  border-radius: 6px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  font: 500 13px/1.3 ui-sans-serif, system-ui, sans-serif;
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.noirci-bandeau.noirci-visible {
+  display: flex;
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.noirci-point {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #A31D2C; flex: none;
+}
+.noirci-action {
+  font: inherit; font-weight: 600;
+  padding: 5px 12px;
+  background: #E9E7E2; color: #16181F;
+  border: 0; border-radius: 4px; cursor: pointer;
+}
+.noirci-action:hover { background: #fff; }
+.noirci-fermer {
+  font: inherit; font-size: 16px; line-height: 1;
+  background: transparent; color: #8E9199;
+  border: 0; cursor: pointer; padding: 0 2px;
+}
+.noirci-fermer:hover { color: #E9E7E2; }
+/* soulignement discret des valeurs remises en place, pour que l'utilisateur
+   sache ce qui a ete restaure localement et n'a jamais quitte sa machine */
+.noirci-restaure {
+  border-bottom: 1px dotted rgba(163, 29, 44, 0.5);
+}
+@media (prefers-reduced-motion: reduce) {
+  .noirci-bandeau { transition: none; }
+}
+.noirci-textes { display: flex; flex-direction: column; gap: 3px; max-width: 460px; }
+.noirci-alerte { color: #FFC9A8; font-weight: 400; font-size: 12px; }
+.noirci-alerte:empty, .noirci-action[hidden] { display: none; }

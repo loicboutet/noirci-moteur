@@ -1,0 +1,142 @@
+<% content_for :titre, "Noirci, les mesures" %>
+<% content_for :description, "Taux de fuite de Noirci sur des jeux de documents publics, face aux autres modèles, avec la méthode et les limites connues." %>
+
+<div class="mx-auto max-w-3xl px-6 py-16 flex flex-col gap-14">
+
+  <header class="flex flex-col gap-4">
+    <span class="etiquette">Mesures</span>
+    <h1 class="text-4xl font-semibold">Ce que nous mesurons, et comment</h1>
+    <p class="text-lg text-graphite leading-relaxed">
+      Cette page est faite pour les gens qui veulent vérifier avant
+      d'acheter. Elle contient nos chiffres, la méthode qui les produit, et
+      ce qui ne marche pas.
+    </p>
+  </header>
+
+  <section class="flex flex-col gap-4">
+    <h2 class="text-2xl font-semibold">Un nom à moitié masqué est une fuite</h2>
+    <p class="leading-relaxed">
+      La plupart des outils publient un score F1 par token, qui récompense
+      les détections partielles. Masquer « Jean » dans « Jean Dupont » y
+      compte comme une réussite. Pour nous, c'est un échec : le nom de
+      famille est parti chez le fournisseur du modèle.
+    </p>
+    <p class="leading-relaxed">
+      Une entité n'est protégée que si <strong>100 % de ses caractères
+      significatifs</strong> sont masqués. Nous mesurons le taux de fuite,
+      et séparément le taux de sur-masquage, parce que masquer trop dégrade
+      la réponse du modèle sans rien protéger de plus.
+    </p>
+  </section>
+
+  <section class="flex flex-col gap-5">
+    <h2 class="text-2xl font-semibold">Les chiffres</h2>
+    <p class="text-graphite leading-relaxed">
+      Mesuré le <%= mesures.date %> avec le moteur qui tourne sur ce site,
+      le même que dans la ligne de commande. Tous ces jeux sont publics :
+      vous pouvez refaire le calcul.
+    </p>
+
+    <% mesures.jeux.each do |jeu| %>
+      <div class="carte p-5 flex flex-col gap-3">
+        <div class="flex flex-col gap-1">
+          <h3 class="font-semibold"><%= jeu[:nom] %></h3>
+          <p class="text-sm text-graphite leading-relaxed"><%= jeu[:nature] %></p>
+        </div>
+        <dl class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div><dt class="etiquette">Données à masquer</dt><dd class="font-mono tabular-nums"><%= jeu[:entites] %></dd></div>
+          <div><dt class="etiquette">Fuite</dt><dd class="font-mono tabular-nums text-carmin font-semibold"><%= jeu[:fuite] %></dd></div>
+          <div><dt class="etiquette">Dont personnes</dt><dd class="font-mono tabular-nums"><%= jeu[:personnes] %></dd></div>
+          <div><dt class="etiquette">Masqué en trop</dt><dd class="font-mono tabular-nums"><%= jeu[:sur_masquage] %></dd></div>
+        </dl>
+      </div>
+    <% end %>
+
+    <p class="text-sm text-graphite leading-relaxed">
+      <%= mesures.note_sur_masquage %>
+    </p>
+  </section>
+
+  <section class="flex flex-col gap-5">
+    <h2 class="text-2xl font-semibold">Face aux autres modèles</h2>
+    <p class="leading-relaxed">
+      Taux de fuite de chaque modèle seul, sans nos motifs ni nos sommes de
+      contrôle, rejoué par nous avec le même outil sur les mêmes documents.
+      Plus bas est mieux.
+    </p>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm border-collapse">
+        <thead>
+          <tr class="border-b border-lisere">
+            <th class="text-left py-2 pr-4 etiquette">Modèle</th>
+            <% mesures.comparaison[:colonnes].each do |colonne| %>
+              <th class="text-right py-2 pl-4 etiquette"><%= colonne %></th>
+            <% end %>
+          </tr>
+        </thead>
+        <tbody class="font-mono tabular-nums">
+          <% mesures.comparaison[:lignes].each do |ligne| %>
+            <tr class="border-b border-lisere">
+              <td class="py-2 pr-4 font-serif <%= "font-semibold" if ligne[:noirci] %>"><%= ligne[:nom] %></td>
+              <% ligne[:fuites].each do |fuite| %>
+                <td class="text-right pl-4 whitespace-nowrap <%= "text-carmin font-semibold" if ligne[:noirci] %>"><%= fuite %></td>
+              <% end %>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="border-l-2 border-carmin pl-4 flex flex-col gap-2">
+      <h3 class="font-semibold">Comment lire ce tableau sans se tromper</h3>
+      <% mesures.comparaison[:lecture].each do |paragraphe| %>
+        <p class="text-graphite text-sm leading-relaxed"><%= paragraphe %></p>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-5">
+    <h2 class="text-2xl font-semibold">Ce qui ne marche pas</h2>
+    <div class="flex flex-col">
+      <div class="border-t border-lisere py-4 flex flex-col gap-1">
+        <h3 class="font-semibold">Les montants nus dans un tableau de facture</h3>
+        <p class="text-graphite text-sm leading-relaxed">Un « 200.00 » isolé n'est pas toujours vu quand son en-tête « Montant » est plusieurs lignes plus haut. Masquer tout nombre à deux décimales reviendrait à masquer aussi les numéros de version et les quantités.</p>
+      </div>
+      <div class="border-t border-lisere py-4 flex flex-col gap-1">
+        <h3 class="font-semibold">Le sur-masquage</h3>
+        <p class="text-graphite text-sm leading-relaxed"><%= mesures.limites[:sur_masquage] %></p>
+      </div>
+      <div class="border-t border-lisere py-4 flex flex-col gap-1">
+        <h3 class="font-semibold">Les jours abrégés</h3>
+        <p class="text-graphite text-sm leading-relaxed">« mar. » et « jeu. » ne sont pas reconnus dans les dates. La date elle-même est masquée, seul le préfixe passe.</p>
+      </div>
+      <div class="border-t border-b border-lisere py-4 flex flex-col gap-1">
+        <h3 class="font-semibold">Le français d'abord</h3>
+        <p class="text-graphite text-sm leading-relaxed">Des formats étrangers sont couverts parce qu'ils apparaissent dans des documents français : téléphones, adresses, dates. Ce n'est pas un modèle multilingue et nous ne prétendons pas le contraire.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-4">
+    <h2 class="text-2xl font-semibold">Reproduire ces chiffres</h2>
+    <p class="leading-relaxed">
+      L'outil qui calcule le taux de fuite est publié avec notre jeu de
+      mesures. Il compare un fichier de documents annotés, les nôtres ou les
+      vôtres, à ce qu'un détecteur a masqué. Noirci en ligne de commande
+      donne ces positions avec <code class="font-mono">noirci detect --json</code>.
+    </p>
+    <pre class="carte p-4 overflow-x-auto text-sm font-mono"><% if mesures.depot_public %>python -m bench.detect.run mes_documents.jsonl --detector noirci<% else %>python -m harness.score mes_documents.jsonl predictions.jsonl<% end %></pre>
+    <ul class="flex flex-col gap-2 break-words">
+      <% if mesures.depot_public %>
+        <li><%= link_to "Le code et l'outil de mesure", mesures.liens[:depot], class: "text-carmin underline" %></li>
+      <% end %>
+      <li><%= link_to "Le modèle", mesures.liens[:modele], class: "text-carmin underline" %></li>
+      <li><%= link_to "Le jeu de mesures publié", mesures.liens[:jeu_de_mesures], class: "text-carmin underline" %></li>
+    </ul>
+  </section>
+
+  <div>
+    <%= link_to "Essayer sur votre texte", racine_path(anchor: "essai"), class: "bouton" %>
+  </div>
+</div>

@@ -1,0 +1,569 @@
+{
+ "_": "Fichier genere par engine/parite/generer_regles.py. Ne pas editer.",
+ "motifs": [
+  {
+   "type": "IBAN",
+   "m": "\\b[A-Z]{2}\\d{2}(?: ?[A-Z0-9]{4}){2,7}(?: ?[A-Z0-9]{1,3})?\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "NIR",
+   "m": "\\b[12](?: ?\\d{2}){2} ?(?:\\d{2}|2A|2B)(?: ?\\d{3}){2} ?\\d{2}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "SIRET",
+   "m": "\\b\\d{3} ?\\d{3} ?\\d{3} ?\\d{5}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "TVA",
+   "m": "\\bFR ?\\d{2} ?\\d{3} ?\\d{3} ?\\d{3}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "SIREN",
+   "m": "\\b\\d{3} ?\\d{3} ?\\d{3}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "CARD",
+   "m": "\\b\\d{4}(?: ?\\d{4}){3}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "EMAIL",
+   "m": "\\b[\\w.+-]+@[\\w-]+\\.[\\w.]{1,10}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "PLATE",
+   "m": "\\b[A-Z]{2}-\\d{3}-[A-Z]{2}\\b",
+   "i": true,
+   "contexte": null
+  },
+  {
+   "type": "CADASTRE",
+   "m": "\\bsection [A-Z]{1,2} n° ?\\d{1,3}\\b",
+   "i": true,
+   "contexte": null
+  },
+  {
+   "type": "ADDRESS",
+   "m": "\\b(?:CS|BP|TSA|CEDEX) ?\\d{2,6}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "IP",
+   "m": "\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "PHONE",
+   "m": "(?:\\+33|0033) ?[1-9](?:[ .]?\\d{2}){4}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "PHONE",
+   "m": "\\b0[1-9](?:[ .]\\d{2}){4}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "PHONE",
+   "m": "\\+ ?\\d{2,3} ?\\(0\\) ?\\d(?:[ .]?\\d{2,3}){3,5}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "PHONE",
+   "m": "\\+ ?\\d{2,3}(?:[ .]?\\d{2,3}){4,6}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "PHONE",
+   "m": "\\+ ?\\d{2,3} ?\\d(?:[ .]?\\d{2}){4}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "PHONE",
+   "m": "\\+ ?\\d{2,3}(?:[ .]\\d{2,4}){3,5}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "URL",
+   "m": "\\bhttps?://[^\\s<>\\\"')\\]]+",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "URL",
+   "m": "\\bwww\\.[\\w.-]+\\.[a-z]{2,6}\\b",
+   "i": true,
+   "contexte": null
+  },
+  {
+   "type": "URL",
+   "m": "\\b(?<![@\\w.])[a-z0-9][a-z0-9-]*(?:\\.[a-z0-9][a-z0-9-]*)*\\.(?:fr|com|net|org|io|dev|app|eu|be|ch|lu|ca|ai|co|me|tech|cloud|info|biz|shop|store|agency|studio|solutions|consulting)\\b(?:/[^\\s<>\\\"')\\]]*[^\\s<>\\\"')\\].,;:!?])?",
+   "i": true,
+   "contexte": null
+  },
+  {
+   "type": "PHONE",
+   "m": "\\(\\+ ?\\d{1,3}\\) ?\\d(?:[ .]?\\d{2,3}){3,5}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "PHONE",
+   "m": "\\b\\d{3}-\\d{3}-\\d{4}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "PHONE",
+   "m": "\\+ ?\\d{2,3}(?: \\d{1,4}){3,6}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "REF",
+   "m": "\\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\b",
+   "i": true,
+   "contexte": null
+  },
+  {
+   "type": "DATE",
+   "m": "\\b\\d{1,2}[/.]\\d{1,2}[/.]\\d{2,4}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "DATE",
+   "m": "\\b\\d{1,2}/\\d{1,2}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "DATE",
+   "m": "\\b\\d{1,2}\\.\\d{1,2}\\b",
+   "i": false,
+   "contexte": "\\ble\\b|\\bdu\\b|\\bau\\b|\\bdès\\b|avant|depuis|jusqu"
+  },
+  {
+   "type": "DATE",
+   "m": "\\b(?:19|20)\\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])(?:T\\d{2}:\\d{2}(?::\\d{2}(?:\\.\\d{1,6})?)?(?:Z|[+-]\\d{2}:?\\d{2})?)?(?![\\w-])",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "DATE",
+   "m": "\\b\\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) \\d{4}\\b",
+   "i": true,
+   "contexte": null
+  },
+  {
+   "type": "DATE",
+   "m": "\\b(?:janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre) \\d{4}\\b",
+   "i": true,
+   "contexte": null
+  },
+  {
+   "type": "DATE",
+   "m": "\\b(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche) \\d{1,2}(?: (?:janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre))?\\b",
+   "i": true,
+   "contexte": null
+  },
+  {
+   "type": "DATE",
+   "m": "\\b\\d{1,2}(?:er)? (?:janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre) \\d{4}\\b",
+   "i": true,
+   "contexte": null
+  },
+  {
+   "type": "DATE",
+   "m": "\\b\\d{1,2}(?:er)? (?:janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre)\\b",
+   "i": true,
+   "contexte": null
+  },
+  {
+   "type": "DATE",
+   "m": "\\b\\d{1,2} ?[-–—] ?\\d{1,2} (?:janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre)\\b",
+   "i": true,
+   "contexte": null
+  },
+  {
+   "type": "DATE",
+   "m": "\\b(?:janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre)\\b",
+   "i": true,
+   "contexte": null
+  },
+  {
+   "type": "DATE",
+   "m": "(?<![-/\\w])(?:19|20)\\d{2}(?![-/\\d])",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "AMOUNT",
+   "m": "(?:€|euros?\\b|EUR\\b|CHF\\b|\\$|USD\\b|£|GBP\\b)\\s?-?\\s?(?:\\d{1,3}(?:[ .' ]\\d{3})+|\\d+|X)(?:[.,]\\d{1,3}|\\.-{1,2})?(?:\\s?(?:[kKmM]|[Mm]illions?|[Mm]illiards?))?",
+   "i": true,
+   "contexte": null
+  },
+  {
+   "type": "AMOUNT",
+   "m": "\\b(?:\\d{1,3}(?:[ .' ]\\d{3})+|\\d+)(?:[.,]\\d{1,3})?(?:\\s?(?:[kKmM]|[Mm]illions?|[Mm]illiards?))?\\s?(?:€|euros?\\b|EUR\\b|CHF\\b|\\$|USD\\b|£|GBP\\b)",
+   "i": true,
+   "contexte": null
+  },
+  {
+   "type": "AMOUNT",
+   "m": "\\b(?:\\d{1,3}(?:[ .' ]\\d{3})+|\\d+)(?:[.,]\\d{1,2})?(?:\\s?(?:[kKmM]|[Mm]illions?|[Mm]illiards?))?\\s?(?:a|à|-|–|—|et)\\s?(?:\\d{1,3}(?:[ .' ]\\d{3})+|\\d+)(?:[.,]\\d{1,2})?(?:\\s?(?:[kKmM]|[Mm]illions?|[Mm]illiards?))?\\s?(?:€|euros?\\b|EUR\\b|CHF\\b|\\$|USD\\b|£|GBP\\b)",
+   "i": true,
+   "contexte": null
+  },
+  {
+   "type": "AMOUNT",
+   "m": "(?:€|euros?\\b|EUR\\b|CHF\\b|\\$|USD\\b|£|GBP\\b)\\s?(?:\\d{1,3}(?:[ .' ]\\d{3})+|\\d+)(?:[.,]\\d{1,3})?\\s?/\\s?(?:mois|an|jour|semaine|h|heure|utilisateur|poste)\\b",
+   "i": true,
+   "contexte": null
+  },
+  {
+   "type": "AMOUNT",
+   "m": "\\b\\d{1,3}(?:[.,]\\d{1,3})? ?(?:[Mm]illions?|[Mm]illiards?)\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "AMOUNT",
+   "m": "\\b\\d{1,3}(?:[ .']\\d{3})*[.,]\\d{2}\\b",
+   "i": false,
+   "contexte": "montant|prix|total|facture|co[uû]t|tarif|solde|HT\\b|TTC\\b|honoraires|acompte|remise|net\\b|TVA\\b|\\bpar mois\\b|\\bmensuel"
+  },
+  {
+   "type": "ADDRESS",
+   "m": "\\b(?:[Bb][âaÂA]timent|B[ÂA]TIMENT|[Bb][âa]t\\.?|B[ÂA]T\\.?|[Ee]scalier|ESCALIER|[Hh]all|HALL|[Ll]ot|LOT)(?: ?\\d{1,4}[A-Za-z]?| [A-Z]\\d{0,3})\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "ADDRESS",
+   "m": "\\b(?:[Ii]mmeuble|IMMEUBLE|[Rr][ée]sidence|R[ÉE]SIDENCE) [A-ZÀ-Þ][\\w-]{0,12}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "ADDRESS",
+   "m": "\\b(?:rue|avenue|av\\.|boulevard|bd\\.?|chemin|impasse|all[ée]e|place|route|quai|cours|square|villa|passage|sentier|faubourg)\\s+[A-ZÀ-Þ][\\wÀ-ÿ'’-]*(?:[ -](?:de|du|des|la|le)|[ -][A-ZÀ-Þ][\\wÀ-ÿ'’-]*)*\\s+\\d{1,4}[a-zA-Z]?\\b",
+   "i": true,
+   "contexte": null
+  },
+  {
+   "type": "ADDRESS",
+   "m": "\\b\\d{1,4}\\s?[/-]\\s?\\d{1,4}(?:,)? (?:rue|avenue|av\\.|boulevard|bd\\.?|chemin|impasse|all[ée]e|place|route|quai|cours|square|villa|passage|sentier|faubourg)\\b[^\\n,;]{0,40}",
+   "i": true,
+   "contexte": null
+  },
+  {
+   "type": "ADDRESS",
+   "m": "\\b(?:CP|BP|Case postale|Bo[îi]te postale)\\s?\\d{1,5}\\b",
+   "i": true,
+   "contexte": null
+  },
+  {
+   "type": "ADDRESS",
+   "m": "\\b[A-Z]{1,2}\\d[A-Z\\d]? ?\\d[A-Z]{2}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "ADDRESS",
+   "m": "\\b(?:AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC) \\d{5}(?:-\\d{4})?\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "ADDRESS",
+   "m": "\\b\\d{1,5} (?:[NSEW]{1,2} )?[\\w'-]+(?:st|nd|rd|th)? (?:Street|St\\.?|Avenue|Ave\\.?|Road|Rd\\.?|Drive|Dr\\.?|Lane|Ln\\.?|Boulevard|Blvd\\.?|Way|Court|Ct\\.?|Place|Pl\\.?)(?!\\w)(?:,? (?:Suite|Ste\\.?|Apt\\.?|Unit|Floor|Fl\\.?) ?#? ?[\\w-]+)?",
+   "i": true,
+   "contexte": null
+  },
+  {
+   "type": "ADDRESS",
+   "m": "\\b(?:\\d{1,4}(?:-\\d{1,4})?\\s?(?i:bis|ter)?\\s*,?\\s+)?(?i:rue|avenue|av\\.|boulevard|bd|chemin|impasse|all[ée]e|place|quai|route|cours|square|passage|sente|villa|hameau|faubourg|lotissement|r[ée]sidence)\\s+(?:de\\s+la\\s+|de\\s+l[’']\\s?|du\\s+|des\\s+|de\\s+|d[’']\\s?|la\\s+|le\\s+|les\\s+)?[A-ZÀ-ÖØ-Þ][\\w'’-]*(?:\\s+(?:de\\s+la\\s+|de\\s+l[’']\\s?|du\\s+|des\\s+|de\\s+|d[’']\\s?|la\\s+|le\\s+|les\\s+)?[A-ZÀ-ÖØ-Þ][\\w'’-]*){0,3}",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "ADDRESS",
+   "m": "(?i:lieu-dit)\\s+(?:de\\s+la\\s+|de\\s+l[’']\\s?|du\\s+|des\\s+|de\\s+|d[’']\\s?|la\\s+|le\\s+|les\\s+)?[A-ZÀ-ÖØ-Þ][\\w'’-]*(?:\\s+(?:de\\s+la\\s+|de\\s+l[’']\\s?|du\\s+|des\\s+|de\\s+|d[’']\\s?|la\\s+|le\\s+|les\\s+)?[A-ZÀ-ÖØ-Þ][\\w'’-]*){0,3}",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "ADDRESS",
+   "m": "\\b\\d{1,4},? ?(?i:grande rue)\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "ADDRESS",
+   "m": "\\b\\d{1,4}(?: ?bis| ?ter)?(?: [A-ZÀ-ÖØ-Þ][\\w'’-]*| (?:de\\s+la\\s+|de\\s+l[’']\\s?|du\\s+|des\\s+|de\\s+|d[’']\\s?|la\\s+|le\\s+|les\\s+)){1,4}",
+   "i": false,
+   "contexte": "siège social|si[eè]ge\\b|demeurant|domicili|adresse|r[eé]sidant|\\bsis(?:e)?\\b|habite|logement|\\bbien\\b|\\bau\\b|livr|exp[eé]di"
+  },
+  {
+   "type": "COMPANY",
+   "m": "(?i:(?:dénomination|denomination|raison sociale)(?:\\s+sociale)?\\s*:\\s*)([^\\n]{2,60}?)(?=\\.(?:\\s|$)|,|\\n|$)",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "COMPANY",
+   "m": "\\b[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ0-9-]{2,}\\.(?:FR|COM)\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "COMPANY",
+   "m": "\\b(?:[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ0-9&'-]{1,} |[A-ZÀ-ÖØ-Þ][\\w'’-]* ){1,4}(?:S\\.A\\.S\\.U?|S\\.A\\.R\\.L\\.|S\\.A\\.|SARL|SASU|SAS|SA|SCI|EURL|SNC|SELARL)(?!\\w)",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "COMPANY",
+   "m": "\\b(?!(?:SIREN|SIRET|RCS|TVA|IBAN|NIR|BIC|URSSAF|DREETS|CSE)\\b)[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ0-9&'-]{1,}(?: [A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ0-9&'-]{1,}){0,3}",
+   "i": false,
+   "contexte": "soci[eé]t[eé]|agence|entreprise|[eé]tablissements?|maison|cabinet|\\bchez\\b|\\bst[eé]\\b"
+  },
+  {
+   "type": "COMPANY",
+   "m": "\\b([A-ZÀ-ÖØ-Þ][\\w'’-]*(?: [A-ZÀ-ÖØ-Þ][\\w'’-]*){0,3}|[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ0-9&'-]{1,}(?: [A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ0-9&'-]{1,}){0,3})(?=, soci[eé]t[eé] (?:par|à|a|anonyme|civile|en))",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "ADDRESS",
+   "m": "\\b(?:0[1-9]|[1-9]\\d)\\d{3}[ ][A-ZÀ-ÖØ-Þ][\\w'’-]*(?:[- ][A-ZÀ-ÖØ-Þ][\\w'’-]*){0,2}",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "ADDRESS",
+   "m": "\\b(?:0[1-9]|[1-9]\\d)\\d{3}(?=\\s*(?:$|\\n|[|/,-]))",
+   "i": false,
+   "contexte": "adresse|si[eè]ge|bureaux?|agence|site|locaux|cedex|\\bCS\\b|\\bBP\\b|rue|avenue|boulevard|chemin|place|route|\\|"
+  },
+  {
+   "type": "SECRET",
+   "m": "(?i:(?:mot de passe|passe|password|pwd|pass|secret|token|api[_ -]?key|cl[eé] api|client[_ -]?secret|passphrase)\\s*(?:est|:|=)\\s*)[\\\"']?([^\\s\\\"'<>,;]{6,80})",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "USERAGENT",
+   "m": "Mozilla/\\d[^\\n]{10,200}",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "USERAGENT",
+   "m": "\\b(?:curl|Wget|PostmanRuntime|python-requests|okhttp|axios)/[\\d.]+",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "MAC",
+   "m": "\\b(?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "IPV6",
+   "m": "\\b(?:[0-9A-Fa-f]{1,4}:){2,7}[0-9A-Fa-f]{1,4}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "SECRET",
+   "m": "\\b(?:sk|pk|rk)_(?:live|test)_[A-Za-z0-9]{16,}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "SECRET",
+   "m": "\\bgh[pousr]_[A-Za-z0-9]{30,}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "SECRET",
+   "m": "\\bAKIA[0-9A-Z]{16}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "SECRET",
+   "m": "\\bASIA[0-9A-Z]{16}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "SECRET",
+   "m": "\\beyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "SECRET",
+   "m": "\\b[0-9a-f]{32,64}\\b",
+   "i": false,
+   "contexte": "cl[eé]|key|token|secret|hash|signature|empreinte|md5|sha"
+  },
+  {
+   "type": "AGE",
+   "m": "\\b\\d{1,3} ans\\b",
+   "i": false,
+   "contexte": "[aâ]g[eé]|ann[eé]es|naissance|salari|candidat|patient|enfant|\\best\\b|\\ba\\b"
+  },
+  {
+   "type": "AGE",
+   "m": "(?i:[aâ]ge\\s*(?::|est de)\\s*)(\\d{1,3})\\b",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "ACCOUNT",
+   "m": "(?i:(?:compte|account)\\s*(?:bancaire\\s*)?(?:n°|no|num[eé]ro|#|:)\\s*)([0-9]{6,17})",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "PHONE",
+   "m": "\\b0[1-9]\\d{8}\\b",
+   "i": false,
+   "contexte": "t[eé]l|portable|mobile|fixe|appel|joign|rappel|contact|num[eé]ro|\\bau\\b"
+  },
+  {
+   "type": "REF",
+   "m": "\\b\\d{4,8}\\b",
+   "i": false,
+   "contexte": "matricule|police|contrat|dossier|r[eé]f[eé]rence|r[eé]f\\.|abonn|adh[eé]rent|client|sinistre|avenant"
+  },
+  {
+   "type": "RG",
+   "m": "\\b\\d{2}/\\d{5}\\b",
+   "i": false,
+   "contexte": "\\bRG\\b|r[oô]le|r[eé]pertoire|dossier|tribunal|jugement|instance|enr[oô]l|audience|greffe|affaire|contentieux"
+  },
+  {
+   "type": "PLATE",
+   "m": "\\b\\d{3} [A-Z]{3} \\d{2}\\b",
+   "i": false,
+   "contexte": "immatricul|v[eé]hicule|plaque"
+  }
+ ],
+ "fenetre_contexte": 30,
+ "commune_candidat": {
+  "m": "\\b[A-ZÀ-ÖØ-ÞŒ][\\wÀ-ÿœŒ']*(?:-[\\wÀ-ÿœŒ']+|[ ][A-ZÀ-ÖØ-ÞŒ][\\wÀ-ÿœŒ']*){0,5}",
+  "i": false
+ },
+ "commune_contexte": {
+  "m": "(?:\\bà\\b|\\bde\\b|\\bsur\\b|commune|ville|mairie|greffe|tribunal|domicili|demeurant|\\b\\d{5}\\b)\\s*$",
+  "i": true
+ },
+ "commune_fenetre": 25,
+ "titres": "(?:M\\.|Mme|Mlle|Me|Dr|Monsieur|Madame|Maître|Maitre)",
+ "liste": {
+  "m": "[A-ZÀ-ÖØ-Þ][\\wÀ-ÿ&'’.-]*(?:[ -][A-ZÀ-ÖØ-Þ0-9][\\wÀ-ÿ&'’.-]*){0,2}(?:\\s*,\\s*[A-ZÀ-ÖØ-Þ][\\wÀ-ÿ&'’.-]*(?:[ -][A-ZÀ-ÖØ-Þ0-9][\\wÀ-ÿ&'’.-]*){0,2})*(?:\\s*,\\s*|\\s+(?:et|ou)\\s+)[A-ZÀ-ÖØ-Þ][\\wÀ-ÿ&'’.-]*(?:[ -][A-ZÀ-ÖØ-Þ0-9][\\wÀ-ÿ&'’.-]*){0,2}",
+  "i": false
+ },
+ "separateur": {
+  "m": "\\s*,\\s*|\\s+(?:et|ou)\\s+",
+  "i": false
+ },
+ "mots_liste": [
+  "aussi",
+  "bien",
+  "bonjour",
+  "bonsoir",
+  "cordialement",
+  "donc",
+  "encore",
+  "enfin",
+  "ensuite",
+  "jamais",
+  "madame",
+  "mais",
+  "merci",
+  "monsieur",
+  "non",
+  "ok",
+  "oui",
+  "puis",
+  "salut",
+  "toujours",
+  "voila"
+ ],
+ "types_repetes": [
+  "COMPANY",
+  "CITY",
+  "ADDRESS"
+ ],
+ "types_enumeration": [
+  "COMPANY"
+ ],
+ "casse_suspecte": {
+  "m": "\\b[^\\W\\d_]+\\b",
+  "i": false
+ },
+ "apres_montant": {
+  "m": "\\s*(?:€|EUR\\b|euros?\\b|HT\\b|TTC\\b|k€|%)",
+  "i": false
+ },
+ "noirci_types": [
+  "ACCOUNT",
+  "ADDRESS",
+  "AMOUNT",
+  "CADASTRE",
+  "CARD",
+  "CITY",
+  "COMPANY",
+  "DATE",
+  "DATE_BIRTH",
+  "EMAIL",
+  "IBAN",
+  "IP",
+  "IPV6",
+  "MAC",
+  "NIR",
+  "PERSON",
+  "PHONE",
+  "PLATE",
+  "REF",
+  "RG",
+  "SECRET",
+  "SIREN",
+  "SIRET",
+  "TVA",
+  "URL"
+ ],
+ "noirci_confirme": {},
+ "jointures": " ',-./ ’",
+ "dossier_modele": "noirci",
+ "fenetre_modele": 380,
+ "recouvrement": 64
+}

@@ -1,0 +1,27 @@
+[package]
+name = "noirci"
+version = "0.2.0"
+edition = "2021"
+description = "Pseudonymisation reversible de textes francais, en local"
+license = "MIT"
+
+[dependencies]
+fancy-regex = "0.16"
+ndarray = "0.17.2"
+# api-23 et pas davantage : macOS Intel s'arrete a ONNX Runtime 1.23.
+# Sans copy-dylibs : il panique avec l'arborescence de build des cargo recents
+ort = { version = "2.0.0-rc.13", default-features = false, features = [
+    "std", "ndarray", "api-23", "download-binaries", "tls-native",
+] }
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# sans esaxx_fast : utile au seul entrainement, et son C++ lie le runtime
+# statique, incompatible avec ONNX Runtime sous Windows
+tokenizers = { version = "0.23.1", default-features = false, features = ["onig"] }
+unicode-normalization = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true

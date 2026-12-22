@@ -1,0 +1,293 @@
+name: Binaires
+
+# Verifie la parite des trois moteurs, compile et TESTE le binaire sur cinq
+# cibles, puis publie les archives et leurs empreintes dans une release.
+# Declenche par une etiquette v*, ou a la main (sans publication hors
+# etiquette : les archives restent en artefacts du run).
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  HF: https://noirci.5000.dev/telechargements/modele/v15
+
+jobs:
+  # La reference Python n'a pas derive des vecteurs figes, et Ruby les suit.
+  parite:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 3.3.3
+
+      - name: Dependances
+        run: |
+          pip install numpy onnxruntime==1.28.0 tokenizers==0.22.2
+          gem install onnxruntime -v 0.11.9 --no-document
+          gem install tokenizers -v 0.7.0 --no-document
+
+      - name: Modele
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # meme provenance que le deploiement : la release nommee par MODELE,
+        # sinon le site ; l'empreinte est verifiee dans les deux cas
+        run: |
+          dossier="models/$(python -c 'from engine.parite.generer_regles import dossier_modele as d; print(d())')"
+          mkdir -p "$dossier"
+          if [ -f MODELE ]; then
+            gh release download "$(cat MODELE)" -D "$dossier" -p model_int8.onnx -p tokenizer.json -p config.json \
+              || echo "release du modele introuvable, repli sur le site"
+          fi
+          for f in model_int8.onnx tokenizer.json config.json; do
+            [ -s "$dossier/$f" ] || curl -fsSL --retry 3 -o "$dossier/$f" "$HF/$f"
+          done
+          if [ -f modele.sha256 ]; then
+            empreintes="$PWD/modele.sha256"
+            (cd "$dossier" && { sha256sum -c "$empreintes" 2>/dev/null || shasum -a 256 -c "$empreintes"; })
+          fi
+
+      - name: Regles et donnees a jour
+        run: python engine/parite/generer_regles.py --verifier
+
+      - name: La reference donne toujours les vecteurs
+        run: python engine/parite/generer_vecteurs.py --verifier
+
+      - name: Ruby
+        env:
+          NOIRCI_EXIGE_MODELE: "1"
+          NOIRCI_TOLERE_CALCUL: "1"
+        run: |
+          ruby engine/ruby/test_parity_detect.rb
+          ruby engine/ruby/test_parity.rb
+          ruby engine/ruby/test_vecteurs.rb
+
+  compiler:
+    needs: parite
+    strategy:
+      fail-fast: false
+      matrix:
+        # Toutes les cibles lient la bibliotheque ONNX Runtime OFFICIELLE,
+        # livree a cote du binaire. Celle que la crate ort lie en statique ne
+        # donne pas les memes etiquettes que la reference (mesure le
+        # 22/12/2026 : 19 documents differents sur 592), exige glibc 2.38 et
+        # n'existe pas pour macOS Intel.
+        include:
+          # compile sur 22.04 pour que le binaire reste sous glibc 2.36
+          - cible: x86_64-unknown-linux-gnu
+            os: ubuntu-22.04
+            ort: onnxruntime-linux-x64-1.28.0
+            ort_version: "1.28.0"
+            ort_fichier: onnxruntime-linux-x64-1.28.0.tgz
+            ort_sha256: a3e1b79d7bb1bf09696ce675f49e4064e6c81f6202b8225624fff0e93f8d6407
+          - cible: aarch64-unknown-linux-gnu
+            os: ubuntu-22.04-arm
+            ort: onnxruntime-linux-aarch64-1.28.0
+            ort_version: "1.28.0"
+            ort_fichier: onnxruntime-linux-aarch64-1.28.0.tgz
+            ort_sha256: e15ff8b5d85afe6c144d97c6fd432254bf76a219daaf17658087d6ecb3e8f0bb
+          - cible: aarch64-apple-darwin
+            os: macos-15
+            ort: onnxruntime-osx-arm64-1.28.0
+            ort_version: "1.28.0"
+            ort_fichier: onnxruntime-osx-arm64-1.28.0.tgz
+            ort_sha256: 1268b359718099bde2cedb55787f182a130067bc4f31e8c88478c445b850d3d8
+          # Microsoft s'est arrete a la 1.23 pour Intel (d'ou la feature api-23)
+          - cible: x86_64-apple-darwin
+            os: macos-15-intel
+            ort: onnxruntime-osx-x86_64-1.23.2
+            ort_version: "1.23.2"
+            ort_fichier: onnxruntime-osx-x86_64-1.23.2.tgz
+            ort_sha256: d10359e16347b57d9959f7e80a225a5b4a66ed7d7e007274a15cae86836485a6
+          - cible: x86_64-pc-windows-msvc
+            os: windows-2022
+            ort: onnxruntime-win-x64-1.28.0
+            ort_version: "1.28.0"
+            ort_fichier: onnxruntime-win-x64-1.28.0.zip
+            ort_sha256: abef733dacbe2f571547a7150b479b5cb9cc0df22f96c24983a42cadb1b4f8bc
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          test "$(rustc -vV | sed -n 's/^host: //p')" = "${{ matrix.cible }}"
+
+      - name: Modele
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # meme provenance que le deploiement : la release nommee par MODELE,
+        # sinon le site ; l'empreinte est verifiee dans les deux cas
+        run: |
+          dossier=modele-ci
+          mkdir -p "$dossier"
+          if [ -f MODELE ]; then
+            gh release download "$(cat MODELE)" -D "$dossier" -p model_int8.onnx -p tokenizer.json -p config.json \
+              || echo "release du modele introuvable, repli sur le site"
+          fi
+          for f in model_int8.onnx tokenizer.json config.json; do
+            [ -s "$dossier/$f" ] || curl -fsSL --retry 3 -o "$dossier/$f" "$HF/$f"
+          done
+          if [ -f modele.sha256 ]; then
+            empreintes="$PWD/modele.sha256"
+            (cd "$dossier" && { sha256sum -c "$empreintes" 2>/dev/null || shasum -a 256 -c "$empreintes"; })
+          fi
+
+      - name: ONNX Runtime officiel
+        run: |
+          curl -fsSL --retry 3 -o "${{ matrix.ort_fichier }}" \
+            "https://github.com/microsoft/onnxruntime/releases/download/v${{ matrix.ort_version }}/${{ matrix.ort_fichier }}"
+          echo "${{ matrix.ort_sha256 }}  ${{ matrix.ort_fichier }}" | { sha256sum -c - 2>/dev/null || shasum -a 256 -c -; }
+          case "$RUNNER_OS" in
+            Windows)
+              7z x "${{ matrix.ort_fichier }}" >/dev/null
+              echo "ORT_LIB_PATH=$(cygpath -m "$PWD")/${{ matrix.ort }}/lib" >> "$GITHUB_ENV"
+              motif='onnxruntime.dll' ;;
+            *)
+              tar -xzf "${{ matrix.ort_fichier }}"
+              echo "ORT_LIB_PATH=$PWD/${{ matrix.ort }}/lib" >> "$GITHUB_ENV"
+              # le binaire cherche la bibliotheque dans son propre dossier
+              if [ "$RUNNER_OS" = "macOS" ]; then ici='@loader_path'; else ici='$ORIGIN'; fi
+              echo "RUSTFLAGS=-C link-arg=-Wl,-rpath,$ici" >> "$GITHUB_ENV"
+              motif='libonnxruntime*' ;;
+          esac
+          echo "ORT_PREFER_DYNAMIC_LINK=1" >> "$GITHUB_ENV"
+          # pour les tests : la bibliotheque a cote du binaire et des tests
+          mkdir -p cli/target/release/deps
+          for d in cli/target/release cli/target/release/deps; do
+            cp -a "${{ matrix.ort }}"/lib/$motif "$d/"
+          done
+
+      - name: Compiler
+        working-directory: cli
+        run: cargo build --release --locked
+
+      - name: Tester
+        working-directory: cli
+        env:
+          NOIRCI_MODELE_TEST: ${{ github.workspace }}/modele-ci
+          NOIRCI_FILS: "2"
+          NOIRCI_TOLERE_CALCUL: "1"
+        run: cargo test --release --locked
+
+      - name: Archiver
+        run: |
+          nom="noirci-${GITHUB_REF_NAME//\//-}-${{ matrix.cible }}"
+          mkdir -p "paquet/$nom" sortie
+          cp LICENSE NOTICE "paquet/$nom/"
+          cp cli/README.md "paquet/$nom/LISEZMOI.md"
+          cp "${{ matrix.ort }}/LICENSE" "paquet/$nom/LICENSE-onnxruntime"
+          # la bibliotheque sous le nom que le binaire reclame
+          case "$RUNNER_OS" in
+            Windows)
+              cp cli/target/release/noirci.exe "$ORT_LIB_PATH/onnxruntime.dll" "paquet/$nom/"
+              (cd paquet && 7z a "../sortie/$nom.zip" "$nom")
+              ;;
+            *)
+              case "$RUNNER_OS" in
+                Linux) lib=libonnxruntime.so.1 ;;
+                # le nom change d'une version a l'autre (1.23.2, puis 1) : on
+                # demande au binaire lequel il reclame
+                macOS) lib="$(otool -L cli/target/release/noirci | grep -oE 'libonnxruntime[^ ]*\.dylib' | head -1)" ;;
+              esac
+              cp cli/target/release/noirci "paquet/$nom/"
+              cp -L "$ORT_LIB_PATH/$lib" "paquet/$nom/"
+              tar -czf "sortie/$nom.tar.gz" -C paquet "$nom"
+              ;;
+          esac
+
+      # l'archive telle qu'un utilisateur la recoit : deballee ailleurs, sans
+      # aucune variable de compilation
+      - name: Essayer l'archive
+        env:
+          NOIRCI_MODELE: ${{ github.workspace }}/modele-ci
+        run: |
+          unset LD_LIBRARY_PATH ORT_LIB_PATH
+          mkdir essai && cd essai
+          case "$RUNNER_OS" in
+            Windows) 7z x ../sortie/*.zip >/dev/null ;;
+            *) tar -xzf ../sortie/*.tar.gz ;;
+          esac
+          mv noirci-* essai-noirci
+          echo "Claire Baudry, de la société Verrerie Delaunay, écrit à claire@exemple-metier.fr." \
+            | ./essai-noirci/noirci mask --table table.json > masque.txt
+          cat masque.txt
+          grep -q PERSON_1 masque.txt
+          grep -q EMAIL_1 masque.txt
+          ! grep -q Baudry masque.txt
+
+      - name: Glibc exigee (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          for f in essai/essai-noirci/noirci essai/essai-noirci/libonnxruntime.so.1; do
+            max=$(objdump -T "$f" | grep -oE 'GLIBC_[0-9.]+' | sed 's/GLIBC_//' | sort -V | tail -1)
+            echo "$f : glibc $max"
+            test "$(printf '%s\n2.36\n' "$max" | sort -V | tail -1)" = "2.36"
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.cible }}
+          path: sortie/*
+          if-no-files-found: error
+
+  # Verifie sur la distribution elle-meme, pas seulement sur les symboles.
+  debian12:
+    needs: compiler
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - cible: x86_64-unknown-linux-gnu
+            os: ubuntu-22.04
+          - cible: aarch64-unknown-linux-gnu
+            os: ubuntu-22.04-arm
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.cible }}
+      - name: Lancer sur Debian 12
+        run: |
+          tar -xzf noirci-*.tar.gz && rm noirci-*.tar.gz && mv noirci-* paquet
+          docker run --rm -v "$PWD/paquet:/opt/noirci:ro" debian:12 \
+            sh -c 'echo "claire@exemple-metier.fr" | /opt/noirci/noirci mask --sans-modele | grep -q EMAIL_1'
+
+  publier:
+    needs: [compiler, debian12]
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: sortie
+          merge-multiple: true
+
+      - name: Empreintes
+        working-directory: sortie
+        run: |
+          sha256sum noirci-* > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" sortie/* --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --title "noirci $GITHUB_REF_NAME" --generate-notes

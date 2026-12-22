@@ -1,0 +1,14 @@
+# Taches periodiques, executees par Solid Queue (dans Puma en production,
+# SOLID_QUEUE_IN_PUMA).
+
+production:
+  clear_solid_queue_finished_jobs:
+    command: "SolidQueue::Job.clear_finished_in_batches(sleep_between_batches: 0.3)"
+    schedule: every hour at minute 12
+  # La page de confidentialite promet la destruction des tables expirees.
+  purger_les_tables_expirees:
+    command: "Coffre.purger"
+    schedule: every hour at minute 5
+  purger_les_sessions_expirees:
+    command: "Session.purger"
+    schedule: every day at 4am

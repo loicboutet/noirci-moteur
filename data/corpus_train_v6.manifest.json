@@ -1,0 +1,8 @@
+{
+  "file": "data/corpus_train_v6.jsonl",
+  "segments": 131325,
+  "sha256": "c40fe7baf3545bfce8ac7644e754f7859256c7b31a0aa9f28b494489c8d8d0fb",
+  "composition": "100k metier v6 (dont 310 squelettes 'correspondance' : signatures, societes tierces en prose, comptes rendus nominatifs, fils longs) + WikiNER ORG x3",
+  "cible": "COMPANY en prose et fins de documents longs (audit emails reels)",
+  "train_len": "MAX_LEN porte a 384 tokens"
+}

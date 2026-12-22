@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <% titre = content_for(:titre) || "Noirci, anonymisez vos documents avant de les donner à une IA" %>
+    <% description = content_for(:description) || "Noirci remplace les noms, adresses et coordonnées de vos documents avant que vous les envoyiez à une IA, puis les remet dans la réponse. Essai gratuit, sans carte." %>
+    <% canonique = request.base_url + request.path %>
+    <meta charset="utf-8">
+    <title><%= titre %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="<%= description %>">
+    <link rel="canonical" href="<%= canonique %>">
+    <% if content_for?(:hors_index) %><meta name="robots" content="noindex"><% end %>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Noirci">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="<%= titre %>">
+    <meta property="og:description" content="<%= description %>">
+    <meta property="og:url" content="<%= canonique %>">
+    <meta property="og:image" content="<%= request.base_url %>/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= yield :head %>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <header class="border-b border-lisere">
+      <div class="mx-auto max-w-5xl px-6 py-4 flex items-baseline justify-between gap-4 flex-wrap">
+        <%= link_to racine_path, class: "text-xl font-semibold no-underline text-encre" do %>
+          N<span class="bg-encre text-encre rounded-[1px] px-[0.1em]">oir</span>ci
+        <% end %>
+        <nav class="flex items-center gap-x-5 gap-y-2 flex-wrap text-sm" style="font-family: ui-sans-serif, system-ui, sans-serif;">
+          <%= link_to "Télécharger", telechargements_path, class: "text-graphite hover:text-encre no-underline" %>
+          <%= link_to "Mesures", mesures_path, class: "text-graphite hover:text-encre no-underline" %>
+          <% if connecte? %>
+            <%= link_to "Mon espace", tableau_de_bord_path, class: "text-graphite hover:text-encre no-underline" %>
+            <%= button_to "Déconnexion", deconnexion_path, method: :delete, class: "text-graphite hover:text-encre bg-transparent border-0 cursor-pointer text-sm p-0" %>
+          <% else %>
+            <%= link_to "Connexion", connexion_path, class: "text-graphite hover:text-encre no-underline" %>
+            <%= link_to "Créer un compte", inscription_path, class: "bouton" %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+
+    <% if flash[:notice] || flash[:alert] %>
+      <div class="mx-auto max-w-5xl px-6 pt-4 w-full">
+        <p class="carte px-4 py-3 text-sm <%= flash[:alert] ? "border-carmin text-carmin" : "" %>">
+          <%= flash[:notice] || flash[:alert] %>
+        </p>
+      </div>
+    <% end %>
+
+    <main class="flex-1"><%= yield %></main>
+
+    <footer class="border-t border-lisere mt-16">
+      <div class="mx-auto max-w-5xl px-6 py-10 text-sm text-graphite flex flex-col gap-2 break-words" style="font-family: ui-sans-serif, system-ui, sans-serif;">
+        <p><strong class="text-encre">Noirci</strong> est développé par 5000.dev, qui livre des applications métier sur mesure par briques de deux semaines.</p>
+        <p>Vous pouvez aussi l'installer chez vous et ne jamais nous envoyer une ligne de texte.</p>
+        <nav class="flex gap-x-5 gap-y-1 flex-wrap pt-3" aria-label="Informations légales">
+          <%= link_to "Mentions légales", mentions_legales_path, class: "text-graphite hover:text-encre" %>
+          <%= link_to "Confidentialité", confidentialite_path, class: "text-graphite hover:text-encre" %>
+          <%= link_to "Conditions d'utilisation", conditions_path, class: "text-graphite hover:text-encre" %>
+          <% if Paiement.actif? %>
+            <%= link_to "Conditions de vente", conditions_de_vente_path, class: "text-graphite hover:text-encre" %>
+          <% end %>
+          <%= link_to "Modèle", mesures.liens[:modele], class: "text-graphite hover:text-encre" %>
+          <% if mesures.depot_public %>
+            <%= link_to "Code source", mesures.liens[:depot], class: "text-graphite hover:text-encre" %>
+          <% end %>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

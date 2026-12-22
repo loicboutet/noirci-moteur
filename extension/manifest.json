@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "Noirci",
+  "version": "0.2.0",
+  "description": "Retire les données personnelles de vos textes avant de les envoyer à une IA, et les remet dans la réponse.",
+  "default_locale": "fr",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "contextMenus",
+    "clipboardWrite",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://noirci.5000.dev/telechargements/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "cross_origin_embedder_policy": { "value": "require-corp" },
+  "cross_origin_opener_policy": { "value": "same-origin" },
+  "background": {
+    "service_worker": "src/arriere_plan.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://chat.mistral.ai/*",
+        "https://www.perplexity.ai/*"
+      ],
+      "js": [
+        "src/py.js",
+        "src/motifs.js",
+        "src/moteur.js",
+        "src/contenu.js"
+      ],
+      "css": [
+        "src/contenu.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "src/fenetre.html",
+    "default_title": "Noirci",
+    "default_icon": {
+      "16": "icones/16.png",
+      "32": "icones/32.png",
+      "48": "icones/48.png",
+      "128": "icones/128.png"
+    }
+  },
+  "icons": {
+    "16": "icones/16.png",
+    "32": "icones/32.png",
+    "48": "icones/48.png",
+    "128": "icones/128.png"
+  }
+}

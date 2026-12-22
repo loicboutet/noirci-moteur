@@ -1,0 +1,9 @@
+# Inference : detection + scoring. C'est tout ce qu'il faut pour reproduire
+# les chiffres du README. Pas de torch, pas de transformers.
+onnxruntime==1.28.0
+tokenizers==0.22.2
+numpy==2.5.1
+
+# Generation de corpus synthetique et de valeurs a checksum valide
+# (bench/pii/, bench/synth/). Inutile pour la seule mesure.
+Faker==40.36.0

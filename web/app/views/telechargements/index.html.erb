@@ -1,0 +1,164 @@
+<% content_for :titre, "Télécharger Noirci" %>
+<% content_for :description, "Le binaire en ligne de commande avec son modèle, l'extension navigateur. Vos textes restent sur votre machine. Licence MIT." %>
+
+<%
+  def poids(octets) = "#{(octets / 1_000_000.0).round(1).to_s.tr('.', ',')} Mo"
+%>
+
+<div class="mx-auto max-w-3xl px-6 py-16 flex flex-col gap-14">
+
+  <header class="flex flex-col gap-4">
+    <span class="etiquette">Télécharger</span>
+    <h1 class="text-4xl font-semibold">Installez Noirci chez vous</h1>
+    <p class="text-lg text-graphite leading-relaxed">
+      Vos textes sont traités sur votre machine et n'en sortent pas. Aucun
+      compte à créer. Licence MIT.
+    </p>
+  </header>
+
+  <% if @paquets.empty? %>
+    <p class="carte border-carmin p-4">
+      Les paquets ne sont pas disponibles sur cette instance.
+    </p>
+  <% else %>
+
+  <section class="flex flex-col gap-5">
+    <div class="flex flex-col gap-2">
+      <h2 class="text-2xl font-semibold">Ligne de commande</h2>
+      <p class="text-graphite leading-relaxed">
+        Un outil local, pensé pour s'intercaler dans le flux d'un agent comme
+        Claude Code : ce qui part chez le fournisseur du modèle est masqué,
+        ce qui revient est restauré.
+      </p>
+    </div>
+
+    <div class="carte p-5 flex flex-col gap-3" style="border-color: var(--color-carmin);">
+      <span class="etiquette">Le paquet complet</span>
+      <div class="flex items-baseline justify-between gap-4 flex-wrap">
+        <%= link_to "Télécharger noirci (Linux x86-64)", @paquets[:complet]["chemin"], class: "bouton" %>
+        <span class="font-mono text-sm text-graphite"><%= poids(@paquets[:complet]["octets"]) %></span>
+      </div>
+      <p class="text-sm text-graphite">
+        Le binaire, sa bibliothèque de calcul et le modèle dans une seule
+        archive. Vous décompressez, vous lancez, il n'y a rien à régler.
+        Linux assez récent requis (Debian 12, Ubuntu 22.04 ou plus).
+      </p>
+      <p class="font-mono text-xs text-graphite break-all">sha256 <%= @paquets[:complet]["sha256"] %></p>
+    </div>
+
+    <pre class="carte p-4 overflow-x-auto text-sm font-mono">tar xzf noirci-complet-linux-x86_64.tar.gz
+cd noirci &amp;&amp; ./installer.sh          <span class="text-graphite"># optionnel, pour l'avoir dans le PATH</span>
+
+noirci mask --table /tmp/t.json &lt; question.txt | mon-agent | \
+  noirci unmask --table /tmp/t.json</pre>
+
+    <details class="text-sm">
+      <summary class="cursor-pointer text-graphite" style="font-family: ui-sans-serif, system-ui, sans-serif;">
+        Télécharger le modèle seul
+      </summary>
+      <div class="mt-4 flex flex-col gap-4">
+        <div class="carte p-4 flex flex-col gap-2">
+          <div class="flex items-baseline justify-between gap-3 flex-wrap">
+            <%= link_to "Modèle seul", @paquets[:modele]["chemin"], class: "text-carmin underline" %>
+            <span class="font-mono text-graphite"><%= poids(@paquets[:modele]["octets"]) %></span>
+          </div>
+          <p class="text-graphite">
+            À placer dans un dossier <code class="font-mono">modele/</code> à côté du
+            binaire, ou à désigner par <code class="font-mono">NOIRCI_MODELE</code>.
+            Utile pour changer de modèle sans retélécharger le reste.
+          </p>
+          <p class="font-mono text-xs text-graphite break-all">sha256 <%= @paquets[:modele]["sha256"] %></p>
+        </div>
+      </div>
+    </details>
+
+    <% systemes = { macos_arm: "macOS, puces Apple", macos_intel: "macOS, Intel", windows: "Windows 64 bits", linux_arm: "Linux ARM 64 bits" }.select { |cle, _| @paquets[cle] } %>
+    <% if systemes.any? %>
+      <div class="flex flex-col gap-3">
+        <h3 class="text-lg font-semibold">Autres systèmes</h3>
+        <p class="text-sm text-graphite">
+          Ces archives ne contiennent pas le modèle : téléchargez-le ci-dessus et
+          placez-le dans un dossier <code class="font-mono">modele/</code> à côté du binaire.
+          Elles ne sont pas signées, macOS et Windows vous demanderont de confirmer
+          au premier lancement.
+        </p>
+        <ul class="flex flex-col gap-3">
+          <% systemes.each do |cle, nom| %>
+            <li class="carte p-4 flex flex-col gap-1">
+              <div class="flex items-baseline justify-between gap-3 flex-wrap">
+                <%= link_to nom, @paquets[cle]["chemin"], class: "text-carmin underline" %>
+                <span class="font-mono text-sm text-graphite"><%= poids(@paquets[cle]["octets"]) %></span>
+              </div>
+              <span class="font-mono text-xs text-graphite break-all">sha256 <%= @paquets[cle]["sha256"] %></span>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    <% else %>
+      <p class="text-sm text-graphite border-l-2 border-carmin pl-4">
+        Seule la version Linux x86-64 est disponible ici pour l'instant.
+      </p>
+    <% end %>
+  </section>
+
+  <section class="flex flex-col gap-5">
+    <div class="flex flex-col gap-2">
+      <h2 class="text-2xl font-semibold">Extension navigateur</h2>
+      <p class="text-graphite leading-relaxed">
+        Signale les données personnelles dans ce que vous vous apprêtez à
+        envoyer à ChatGPT, Claude, Gemini, Mistral ou Perplexity, et remet
+        les vraies valeurs dans la réponse. Elle ne masque jamais toute
+        seule : elle prévient, vous décidez.
+      </p>
+    </div>
+    <div class="carte p-5 flex flex-col gap-3">
+      <div class="flex items-baseline justify-between gap-4 flex-wrap">
+        <%= link_to "Télécharger pour Chrome et Edge", @paquets[:extension]["chemin"], class: "bouton" %>
+        <span class="font-mono text-sm text-graphite"><%= poids(@paquets[:extension]["octets"]) %></span>
+      </div>
+      <p class="text-sm text-graphite">
+        Pour Chrome et Edge. Décompressez, puis dans
+        <code class="font-mono">chrome://extensions</code>, activez le mode
+        développeur et choisissez « Charger l'extension non empaquetée ».
+        Pour reconnaître les noms, l'extension vous propose ensuite de
+        télécharger le modèle (<%= mesures.modele[:taille] %>), une seule fois ; sans lui, elle
+        ne repère que les coordonnées et les identifiants, et vous le dit.
+      </p>
+      <p class="font-mono text-xs text-graphite break-all">sha256 <%= @paquets[:extension]["sha256"] %></p>
+      <% if (firefox = @paquets[:extension_firefox]) %>
+        <p class="text-sm text-graphite">
+          <%= link_to "Version Firefox", firefox["chemin"], class: "text-carmin underline" %>
+          (<%= poids(firefox["octets"]) %>), à charger depuis
+          <code class="font-mono">about:debugging</code>. Elle n'a pas encore été
+          essayée aussi largement que la version Chrome.
+        </p>
+        <p class="font-mono text-xs text-graphite break-all">sha256 <%= firefox["sha256"] %></p>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-4">
+    <h2 class="text-2xl font-semibold">Le modèle coûte cher à charger</h2>
+    <p class="leading-relaxed">
+      <%= mesures.outils[:chargement_modele] %>. Sur un appel isolé c'est acceptable, pour un
+      agent qui appelle en boucle c'est rédhibitoire. Le mode résident garde
+      le modèle en mémoire et retombe à <%= mesures.outils[:appel_resident] %> par
+      appel.
+    </p>
+    <pre class="carte p-4 overflow-x-auto text-sm font-mono">noirci serve
+{"action":"mask","texte":"Bonjour Claire Baudry, clé AKIAIOSFODNN7EXAMPLE."}
+{"texte":"Bonjour PERSON_1, clé SECRET_1.","jetons":{…}}</pre>
+  </section>
+
+  <section class="flex flex-col gap-4">
+    <h2 class="text-2xl font-semibold">La même détection partout</h2>
+    <p class="leading-relaxed">
+      Le service, la ligne de commande et l'extension appliquent les mêmes
+      règles et le même modèle. Une série de textes de contrôle, rejouée à
+      chaque version, vérifie que leurs résultats concordent. Dans le
+      navigateur, le calcul est plus lent et quelques découpages diffèrent.
+      <%= link_to "Voir la méthode et les mesures", mesures_path, class: "text-carmin underline" %>.
+    </p>
+  </section>
+  <% end %>
+</div>

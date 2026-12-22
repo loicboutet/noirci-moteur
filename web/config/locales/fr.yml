@@ -1,0 +1,27 @@
+fr:
+  date:
+    formats:
+      default: "%d/%m/%Y"
+      short: "%d/%m"
+  time:
+    formats:
+      default: "%d/%m/%Y %H:%M"
+      short: "%d/%m à %H:%M"
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      blank: "doit être rempli"
+      invalid: "n'est pas valide"
+      taken: "est déjà utilisée"
+      too_short: "est trop court (%{count} caractères au minimum)"
+      too_long: "est trop long (%{count} caractères au maximum)"
+      password_too_long: "est trop long"
+      required: "doit être renseigné"
+  activerecord:
+    attributes:
+      compte:
+        email: "L'adresse électronique"
+        mot_de_passe: "Le mot de passe"
+    errors:
+      messages:
+        record_invalid: "Validation impossible : %{errors}"

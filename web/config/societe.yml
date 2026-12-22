@@ -1,0 +1,15 @@
+# L'editeur du site, repris tel quel des mentions legales de 5000.dev.
+# Les champs vides ne sont pas connus : la page ne les affiche pas, ne pas les
+# remplir sans source.
+raison_sociale: LLNSB
+nom_commercial: 5000.dev
+forme: SASU
+capital: "100 euros"
+siege: "14 avenue de l'Opéra, 75001 Paris"
+siret: "892 087 271 00011"
+rcs: "Paris B 892 087 271"
+tva: FR09892087271
+contact: loic@5000.dev
+tribunal: Paris
+directeur_publication: "Loïc Boutet"
+hebergeur: "OVH SAS, 2 rue Kellermann, 59100 Roubaix, France"

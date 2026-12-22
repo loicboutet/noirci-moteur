@@ -1,0 +1,21 @@
+<% content_for :titre, "Connexion à Noirci" %>
+<% content_for :hors_index, "oui" %>
+<div class="mx-auto max-w-md px-6 py-16 flex flex-col gap-6">
+  <h1 class="text-3xl font-semibold">Connexion</h1>
+
+  <%= form_with url: connexion_path, class: "flex flex-col gap-4" do |f| %>
+    <label class="flex flex-col gap-1.5">
+      <span class="etiquette">Adresse électronique</span>
+      <%= f.email_field :email, class: "champ", autofocus: true, autocomplete: "email" %>
+    </label>
+    <label class="flex flex-col gap-1.5">
+      <span class="etiquette">Mot de passe</span>
+      <%= f.password_field :mot_de_passe, class: "champ", autocomplete: "current-password" %>
+    </label>
+    <%= f.submit "Se connecter", class: "bouton" %>
+  <% end %>
+
+  <p class="text-sm text-graphite">
+    Pas encore de compte ? <%= link_to "Créez-en un", inscription_path, class: "text-carmin underline" %>.
+  </p>
+</div>

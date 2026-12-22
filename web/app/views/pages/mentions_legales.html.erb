@@ -1,0 +1,34 @@
+<% content_for :titre, "Mentions légales, Noirci" %>
+<% content_for :description, "Éditeur du site Noirci." %>
+
+<div class="mx-auto max-w-3xl px-6 py-16 flex flex-col gap-8 break-words">
+  <h1 class="text-4xl font-semibold">Mentions légales</h1>
+
+  <section class="flex flex-col gap-2">
+    <h2 class="text-2xl font-semibold">Éditeur</h2>
+    <p><%= societe.raison_sociale %> (<%= societe.nom_commercial %>), <%= societe.forme %> au capital de <%= societe.capital %></p>
+    <p>Siège social : <%= societe.siege %></p>
+    <p>SIRET : <%= societe.siret %></p>
+    <p>RCS : <%= societe.rcs %></p>
+    <p>TVA intracommunautaire : <%= societe.tva %></p>
+    <p>Contact : <%= mail_to societe.contact, class: "underline" %></p>
+    <% if societe.directeur_publication.present? %>
+      <p>Directeur de la publication : <%= societe.directeur_publication %></p>
+    <% end %>
+  </section>
+
+  <% if societe.hebergeur.present? %>
+    <section class="flex flex-col gap-2">
+      <h2 class="text-2xl font-semibold">Hébergeur</h2>
+      <p><%= societe.hebergeur %></p>
+    </section>
+  <% end %>
+
+  <section class="flex flex-col gap-2">
+    <h2 class="text-2xl font-semibold">Propriété intellectuelle</h2>
+    <p>
+      Le modèle et les outils téléchargeables de Noirci sont distribués sous
+      licence MIT, dont le texte est joint à chaque archive.
+    </p>
+  </section>
+</div>

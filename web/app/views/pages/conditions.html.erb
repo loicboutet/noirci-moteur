@@ -1,0 +1,61 @@
+<% content_for :titre, "Conditions d'utilisation, Noirci" %>
+<% content_for :description, "Les règles d'usage du service en ligne Noirci." %>
+
+<div class="mx-auto max-w-3xl px-6 py-16 flex flex-col gap-10 break-words">
+  <header class="flex flex-col gap-3">
+    <h1 class="text-4xl font-semibold">Conditions d'utilisation</h1>
+    <p class="text-graphite">
+      Le service est édité par <%= societe.raison_sociale %> (<%= societe.nom_commercial %>).
+      Voir les <%= link_to "mentions légales", mentions_legales_path, class: "underline" %>.
+    </p>
+  </header>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-2xl font-semibold">Le service</h2>
+    <p>
+      Noirci remplace dans un texte les données personnelles qu'il détecte par
+      des étiquettes, puis remet les valeurs dans la réponse. Il propose un
+      essai sans compte et une API avec clé.
+    </p>
+    <p>
+      <strong>La détection n'est pas infaillible.</strong> Des données peuvent
+      passer, et des mots anodins être masqués : les taux mesurés sont publiés
+      sur la <%= link_to "page Mesures", mesures_path, class: "underline" %>.
+      Vous restez responsable de ce que vous envoyez à des tiers : relisez le
+      texte masqué.
+    </p>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-2xl font-semibold">Limites</h2>
+    <ul class="list-disc pl-5 flex flex-col gap-1">
+      <li><%= nombre(Compte::OFFERT_PAR_MOIS) %> mots offerts par compte et par mois civil, non reportés.</li>
+      <li><%= nombre(Moteur::TEXTE_MAX) %> caractères au maximum par appel à l'API, <%= nombre(EssaisController::PLAFOND) %> pour l'essai.</li>
+      <li><%= V1::BaseController::APPELS_PAR_COMPTE %> appels par minute et par compte.</li>
+    </ul>
+    <p>
+      Gardez vos clés secrètes et révoquez celles qui ont fuité. Un compte qui
+      contourne les limites ou gêne le service peut être désactivé.
+    </p>
+  </section>
+
+  <% if Paiement.actif? %>
+    <section class="flex flex-col gap-3">
+      <h2 class="text-2xl font-semibold">Achat de mots</h2>
+      <ul class="list-disc pl-5 flex flex-col gap-1">
+        <% Pack.tous.each do |pack| %>
+          <li><%= nombre(pack.mots) %> mots : <%= euros(pack.centimes) %> TTC, paiement unique par Stripe.</li>
+        <% end %>
+      </ul>
+      <p>
+        Les achats suivent nos <%= link_to "conditions de vente", conditions_de_vente_path, class: "underline" %>.
+        Une question sur un achat : <%= mail_to societe.contact, class: "underline" %>.
+      </p>
+    </section>
+  <% end %>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-2xl font-semibold">Droit applicable</h2>
+    <p>Droit français. Tribunal compétent : <%= societe.tribunal %>.</p>
+  </section>
+</div>

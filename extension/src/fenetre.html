@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Noirci</title>
+<link rel="stylesheet" href="fenetre.css">
+</head>
+<body>
+  <header>
+    <h1>N<em>oir</em>ci</h1>
+    <p>Votre texte ne quitte pas votre machine.</p>
+  </header>
+
+  <section aria-labelledby="titre-modele">
+    <h2 id="titre-modele">Reconnaissance des noms</h2>
+    <p id="etat-modele" class="etat">Vérification…</p>
+    <p id="alerte-modele" class="alerte" hidden>
+      Sans le modèle, les noms de personnes et de sociétés ne sont <strong>pas</strong> masqués.
+      Les coordonnées, identifiants, clés d'API et adresses le sont.
+    </p>
+    <progress id="progression" max="1" value="0" hidden></progress>
+    <button id="telecharger" type="button" class="principal" hidden></button>
+    <button id="supprimer" type="button" class="lien" hidden>Supprimer le modèle</button>
+  </section>
+
+  <section aria-labelledby="titre-essai">
+    <h2 id="titre-essai">Masquer un texte</h2>
+    <textarea id="entree" rows="5" placeholder="Collez votre texte ici"></textarea>
+    <button id="masquer" type="button" class="principal">Masquer</button>
+    <div id="resultat" hidden>
+      <p id="bilan" class="etat"></p>
+      <p id="alerte-resultat" class="alerte" hidden></p>
+      <textarea id="sortie" rows="5" readonly aria-label="Texte masqué"></textarea>
+      <button id="copier" type="button">Copier</button>
+    </div>
+  </section>
+
+  <details id="bloc-restaurer">
+    <summary>Remettre les vraies valeurs</summary>
+    <textarea id="reponse" rows="4" placeholder="Collez la réponse de l'IA"></textarea>
+    <button id="restaurer" type="button">Restaurer</button>
+    <textarea id="restaure" rows="4" readonly aria-label="Réponse restaurée"></textarea>
+    <p id="inconnus" class="alerte" hidden></p>
+  </details>
+
+  <details>
+    <summary>Mes mots à masquer</summary>
+    <p>Un par ligne : votre société, vos clients, vos projets. « Claire Baudry = PERSON » précise le type.</p>
+    <textarea id="vocabulaire" rows="3"></textarea>
+  </details>
+
+  <footer>
+    <span><span id="nombre">0</span> correspondances en mémoire</span>
+    <button id="oublier" type="button" class="lien">Tout oublier</button>
+  </footer>
+<script src="fenetre.js"></script>
+</body>
+</html>

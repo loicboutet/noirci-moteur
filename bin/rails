@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Delegue a l'application, qui vit dans web/. Le depot n'est pas une
+# application Rails a la racine : il porte aussi le harness Python, le
+# moteur Ruby, le binaire Rust et l'extension.
+#
+# On bascule le repertoire courant : Rails cherche son Rakefile et sa
+# config la ou il est lance, pas la ou est son binstub.
+cd "$(dirname "$0")/../web"
+exec bin/rails "$@"

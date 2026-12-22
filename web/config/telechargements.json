@@ -1,0 +1,22 @@
+{
+  "complet": {
+    "chemin": "/telechargements/binaire/noirci-complet-linux-x86_64.tar.gz",
+    "octets": 180044408,
+    "sha256": "c2ebee39fb99ba8523f6d115cbda4c522f328fa0bb94eddfd21258eb6eb7e8d7"
+  },
+  "modele": {
+    "chemin": "/telechargements/modele/noirci-modele.tar.gz",
+    "octets": 169956105,
+    "sha256": "9a6053cae00446aaf4d3859ac95e12e057a521a34ba9fa1b4b680f7ab2e58d60"
+  },
+  "extension": {
+    "chemin": "/telechargements/extension/noirci-chrome.zip",
+    "octets": 157810,
+    "sha256": "7687497bb5628a51a9b41cfdac0d19a1c67057b3c6bbcc40d75e1bee1f42eba1"
+  },
+  "extension_firefox": {
+    "chemin": "/telechargements/extension/noirci-firefox.zip",
+    "octets": 157810,
+    "sha256": "7687497bb5628a51a9b41cfdac0d19a1c67057b3c6bbcc40d75e1bee1f42eba1"
+  }
+}

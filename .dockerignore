@@ -1,0 +1,45 @@
+# Le contexte de construction est la racine du depot, qui porte bien plus
+# que l'application. On n'envoie au demon Docker que le necessaire.
+#
+# TOUS les motifs sont ancres par un / initial. Sans ancrage, « models/ »
+# excluait aussi web/app/models/ : l'application se construisait sans ses
+# modeles ActiveRecord et ne le disait qu'a la premiere requete qui en
+# touchait un. Un motif non ancre est une mine.
+
+/.git
+/.gitignore
+**/.DS_Store
+
+# Recherche et entrainement : rien de tout cela ne tourne en production.
+/bench
+/doc
+/publication
+/data/*
+!/data/gazetteer_communes.txt
+!/data/tools_grand_public.txt
+/extension/node_modules
+/extension/dist
+/extension/vendor
+/extension/donnees
+
+# Modeles ONNX (17 Go) : celui de production est telecharge depuis Hugging
+# Face pendant la construction.
+/models
+
+# Artefacts regenerables.
+/cli/target
+/web/tmp
+/web/log
+/web/storage
+/web/node_modules
+/web/public/assets
+/web/public/telechargements
+/web/db/*.sqlite3*
+
+# Secrets : jamais dans une image.
+/web/config/master.key
+**/.env
+
+# Environnements locaux.
+/.venv
+**/__pycache__

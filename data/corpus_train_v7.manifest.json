@@ -1,0 +1,8 @@
+{
+  "file": "data/corpus_train_v7.jsonl",
+  "segments": 140075,
+  "sha256": "1c9dcc630e60a3eab3889e34e1310345bf8165c901e513df86e2e4ddd3750fc3",
+  "composition": "corpus v6 + WikiNER ORG x3 + 875 documents a PROSE REELLE (37 vrais documents annotes a la main, valeurs substituees par des valeurs reelles de nos pools, 25 variantes chacun) sur-echantillonnes x10",
+  "securite": "aucune valeur client : substitution verifiee, 7 residus non identifiants (grandes villes, nom de mois)",
+  "cible": "COMPANY en prose reelle (170 mentions annotees, 96 ratees par le detecteur)"
+}

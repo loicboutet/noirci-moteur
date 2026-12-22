@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* Le nom dit « noirci » : la matiere du produit, c'est l'encre qui recouvre.
+   D'ou un noir a biais bleu plutot qu'un gris neutre, un papier, et le
+   carmin des tampons « confidentiel » en accent, employe avec parcimonie. */
+@theme {
+  --color-encre: #16181F;
+  --color-papier: #E9E7E2;
+  --color-graphite: #5A5D66;
+  --color-lisere: #CFCBC3;
+  --color-carmin: #A31D2C;
+  --color-surface: #F3F1ED;
+
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  body {
+    background: var(--color-papier);
+    color: var(--color-encre);
+    font-family: var(--font-serif);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+}
+
+@layer components {
+  .etiquette {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--color-graphite);
+  }
+  .bouton {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.65rem 1.25rem;
+    background: var(--color-encre);
+    color: var(--color-papier);
+    border: 1px solid var(--color-encre);
+    border-radius: 2px;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .bouton:hover { background: transparent; color: var(--color-encre); }
+  .bouton:focus-visible { outline: 2px solid var(--color-carmin); outline-offset: 2px; }
+  .bouton-discret {
+    background: transparent;
+    color: var(--color-encre);
+    border: 1px solid var(--color-lisere);
+  }
+  .bouton-discret:hover { border-color: var(--color-encre); background: transparent; }
+  .champ {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    background: white;
+    border: 1px solid var(--color-lisere);
+    border-radius: 2px;
+    font-family: var(--font-serif);
+    font-size: 1rem;
+  }
+  .champ:focus { outline: 2px solid var(--color-encre); outline-offset: -1px; }
+  .jeton {
+    font-family: var(--font-mono);
+    font-size: 0.8125em;
+    background: var(--color-encre);
+    color: var(--color-papier);
+    padding: 0.05em 0.3em;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .carte { background: white; border: 1px solid var(--color-lisere); }
+}

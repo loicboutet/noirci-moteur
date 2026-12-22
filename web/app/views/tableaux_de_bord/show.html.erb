@@ -1,0 +1,166 @@
+<% content_for :titre, "Mon espace Noirci" %>
+<% content_for :hors_index, "oui" %>
+<% if @cle_creee %>
+  <%# pas d'instantane Turbo d'une page qui montre la cle %>
+  <% content_for :head do %><meta name="turbo-cache-control" content="no-cache"><% end %>
+<% end %>
+
+<div class="mx-auto max-w-5xl px-6 py-12 flex flex-col gap-12">
+
+  <% if params[:paiement] == "recu" %>
+    <p class="carte p-4 text-sm">
+      Paiement transmis. Les mots s'ajoutent à votre réserve dès que Stripe le
+      confirme : rechargez la page dans un instant.
+    </p>
+  <% end %>
+
+  <% if @cle_creee %>
+    <div class="carte border-carmin p-5 flex flex-col gap-3">
+      <span class="etiquette">Votre nouvelle clé, affichée une seule fois</span>
+      <code class="font-mono text-sm bg-surface border border-lisere px-3 py-2 break-all"><%= @cle_creee %></code>
+      <p class="text-sm text-graphite">
+        Copiez-la maintenant. Nous n'en gardons que l'empreinte, donc nous ne
+        pourrons pas vous la réafficher. Si vous la perdez, révoquez-la et
+        créez-en une autre.
+      </p>
+    </div>
+  <% end %>
+
+  <section class="flex flex-col gap-5">
+    <h1 class="text-3xl font-semibold">Mon espace</h1>
+    <% reserve = Paiement.actif? || @compte.credits_mots.positive? %>
+    <div class="grid gap-px bg-lisere border border-lisere <%= reserve ? "sm:grid-cols-3" : "sm:grid-cols-2" %>">
+      <div class="bg-papier p-5 flex flex-col gap-1">
+        <span class="font-mono text-3xl tabular-nums"><%= number_with_delimiter(@compte.offert_restant, delimiter: " ") %></span>
+        <span class="text-sm text-graphite">mots offerts restants ce mois</span>
+      </div>
+      <% if reserve %>
+        <div class="bg-papier p-5 flex flex-col gap-1">
+          <span class="font-mono text-3xl tabular-nums"><%= nombre(@compte.credits_mots) %></span>
+          <span class="text-sm text-graphite">mots achetés en réserve</span>
+        </div>
+      <% end %>
+      <div class="bg-papier p-5 flex flex-col gap-1">
+        <span class="font-mono text-3xl tabular-nums"><%= number_with_delimiter(@consommation_mois, delimiter: " ") %></span>
+        <span class="text-sm text-graphite">mots consommés ce mois</span>
+      </div>
+    </div>
+  </section>
+
+  <% if Paiement.actif? %>
+    <section class="flex flex-col gap-4">
+      <h2 class="text-2xl font-semibold">Acheter des mots</h2>
+      <%= form_with url: achats_path, class: "flex flex-col gap-4", data: { turbo: false } do |f| %>
+        <label class="flex gap-2 items-start text-sm">
+          <%= check_box_tag :accepte, "1", false, required: true, class: "mt-1" %>
+          <span>
+            J'achète pour mon activité professionnelle et j'accepte les
+            <%= link_to "conditions de vente", conditions_de_vente_path, class: "underline" %>.
+          </span>
+        </label>
+        <div class="flex gap-4 flex-wrap">
+          <% Pack.tous.each do |pack| %>
+            <%= f.button "#{nombre(pack.mots)} mots, #{euros(pack.centimes)} TTC", type: "submit",
+                  name: "pack", value: pack.cle, class: "bouton bouton-discret" %>
+          <% end %>
+        </div>
+      <% end %>
+      <p class="text-sm text-graphite">
+        Paiement unique sur la page de Stripe, facture envoyée par mail. Les mots achetés ne sont
+        entamés qu'une fois l'offre gratuite du mois épuisée.
+      </p>
+    </section>
+  <% end %>
+
+  <section class="flex flex-col gap-5">
+    <div class="flex items-baseline justify-between gap-4 flex-wrap">
+      <h2 class="text-2xl font-semibold">Mes clés d'API</h2>
+      <%= form_with url: cles_path, class: "flex gap-2 items-center flex-wrap" do |f| %>
+        <%= f.text_field :libelle, class: "champ py-1.5 text-sm w-48", placeholder: "Nom de la clé" %>
+        <%= f.submit "Créer une clé", class: "bouton bouton-discret" %>
+      <% end %>
+    </div>
+
+    <% if @cles.any? %>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-lisere">
+              <th class="text-left py-2 pr-4 etiquette">Nom</th>
+              <th class="text-left py-2 pr-4 etiquette">Clé</th>
+              <th class="text-left py-2 pr-4 etiquette hidden sm:table-cell">Dernier usage</th>
+              <th class="py-2 etiquette"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @cles.each do |cle| %>
+              <tr class="border-b border-lisere">
+                <td class="py-3 pr-4"><%= cle.libelle %></td>
+                <td class="py-3 pr-4 font-mono text-xs"><%= cle.apercu %></td>
+                <td class="py-3 pr-4 text-graphite hidden sm:table-cell">
+                  <%= cle.derniere_utilisation ? l(cle.derniere_utilisation, format: :short) : "jamais utilisée" %>
+                </td>
+                <td class="py-3 text-right">
+                  <%= button_to "Révoquer", cle_path(cle), method: :delete,
+                        form: { data: { turbo_confirm: "Révoquer #{cle.libelle} ? Les appels qui l'utilisent cesseront de fonctionner." } },
+                        class: "text-carmin bg-transparent border-0 cursor-pointer text-sm p-0 underline" %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p class="text-graphite">Aucune clé active. Créez-en une pour appeler l'API.</p>
+    <% end %>
+  </section>
+
+  <section class="flex flex-col gap-5">
+    <h2 class="text-2xl font-semibold">Derniers appels</h2>
+    <% if @recentes.any? %>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-lisere">
+              <th class="text-left py-2 pr-4 etiquette">Quand</th>
+              <th class="text-left py-2 pr-4 etiquette">Route</th>
+              <th class="text-right py-2 etiquette">Mots</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @recentes.each do |c| %>
+              <tr class="border-b border-lisere">
+                <td class="py-2 pr-4 text-graphite"><%= l(c.created_at, format: :short) %></td>
+                <td class="py-2 pr-4 font-mono text-xs"><%= c.route %></td>
+                <td class="py-2 text-right font-mono tabular-nums"><%= number_with_delimiter(c.mots, delimiter: " ") %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-sm text-graphite">
+        On enregistre un volume et une route. Jamais le contenu de vos documents.
+      </p>
+    <% else %>
+      <p class="text-graphite">Aucun appel pour le moment.</p>
+    <% end %>
+  </section>
+
+  <section class="flex flex-col gap-4 border-t border-lisere pt-8">
+    <h2 class="text-2xl font-semibold">Supprimer mon compte</h2>
+    <p class="text-graphite max-w-2xl">
+      Votre compte, vos clés, vos tables de correspondance et votre journal
+      d'usage sont supprimés aussitôt. C'est définitif.<% if @compte.achats.any? %>
+      La trace de vos achats est conservée pour la comptabilité, sans lien
+      avec votre compte.<% end %>
+    </p>
+    <%= form_with url: compte_path, method: :delete, class: "flex gap-2 items-end flex-wrap",
+          data: { turbo_confirm: "Supprimer définitivement votre compte ?" } do |f| %>
+      <label class="flex flex-col gap-1.5">
+        <span class="etiquette">Votre mot de passe</span>
+        <%= f.password_field :mot_de_passe, class: "champ w-64 max-w-full", autocomplete: "current-password", required: true %>
+      </label>
+      <%= f.submit "Supprimer mon compte", class: "bouton bouton-discret text-carmin" %>
+    <% end %>
+  </section>
+</div>

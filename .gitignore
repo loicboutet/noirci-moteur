@@ -1,0 +1,76 @@
+
+.agents/
+AGENTS.md
+api/.env
+api/log/
+api/storage/
+api/tmp/
+.claude/
+CLAUDE.local.md
+CLAUDE.md
+.codex/
+# Config workspace (symlinks locaux)
+data/corpus_metier_v5.jsonl
+data/corpus_metier_v6.jsonl
+data/corpus_train_*.jsonl
+data/corpus_train_v11.jsonl
+data/corpus_train_v12.jsonl
+data/corpus_train_v13.jsonl
+data/corpus_train_v4.jsonl
+data/corpus_train_v5.jsonl
+data/corpus_train_v6.jsonl
+data/corpus_train_v7.jsonl
+data/corpus_train_v8.jsonl
+data/corpus_wikiner_train.jsonl
+data/external/
+data/gazetteer_sirene.db
+data/gazetteer_sirene*.txt
+data/pred_*.jsonl
+data/private/
+# Dumps de predictions (artefacts intermediaires de mesure)
+.mcp.json
+# ANCRE. Sans le / initial, ce motif ignorait aussi web/app/models/ : les
+# cinq modeles ActiveRecord de l'application n'ont jamais ete commites, et
+# personne ne l'a vu jusqu'au premier deploiement en production. Un motif
+# non ancre dans un .gitignore frappe a toutes les profondeurs.
+/models/
+.nexrai/
+node_modules/
+.opencode/
+playwright-report/
+__pycache__/
+.pytest_cache/
+# Python (bench)
+# Rails (api/)
+test-results/
+tmp/brick-code-video/
+tmp/brick-promo-video/
+tmp/brick-video/
+.venv/
+
+# Rails (web/)
+web/storage/
+web/log/
+web/tmp/
+web/.env
+web/db/*.sqlite3*
+
+# Rust
+cli/target/
+
+# Paquets de telechargement : regeneres par bin/empaqueter
+web/public/telechargements/
+
+# Cle de dechiffrement des identifiants Rails : JAMAIS versionnee
+web/config/master.key
+
+# Gemfile a la racine : lien vers web/, pour que l'outil de demarrage
+# trouve de quoi faire bundle install. Ce n'est pas un fichier du projet.
+/Gemfile
+/Gemfile.lock
+
+# ai4privacy : licence restrictive, evaluation interne seulement. Jamais redistribue.
+data/bench_ai4p*
+/modele-ci/
+data/tiers/
+/binaires-ci/

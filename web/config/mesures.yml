@@ -1,0 +1,84 @@
+# Tous les chiffres mesures affiches par le site, et les adresses de
+# publication. C'est le seul fichier a changer quand une mesure est refaite :
+# les pages ne contiennent aucun chiffre de mesure en dur.
+# Produits par bench.detect.run --detector noirci (et ner seul pour la
+# comparaison) sur les jeux de bench/real/tiers.py. Reserves : README, section
+# Resultats.
+
+# Le code public : un instantane de ce depot, fabrique par bin/publier-source.
+depot_public: true
+
+liens:
+  depot: https://github.com/loicboutet/noirci-moteur
+  # Hugging Face sert encore la v14 : remettre https://huggingface.co/5000dev/noirci
+  # quand la v15 y sera publiee.
+  modele: /telechargements
+  jeu_de_mesures: https://huggingface.co/datasets/5000dev/noirci-bench
+
+date: "22 décembre 2026"
+
+modele:
+  version: "v15"
+  taille: "188 Mo"
+
+# Pipeline complet, celui du site et de la ligne de commande.
+jeux:
+  - nom: "Décisions de justice et comptes rendus médicaux"
+    nature: "355 extraits de vrais documents français (noms fictifs réinsérés), annotés par des humains dans le projet européen MAPA. D'autres documents de cette collection ont servi à entraîner le modèle ; entraîné sans eux, il laisse passer 2,8 %."
+    entites: "1 828"
+    fuite: "1,9 %"
+    personnes: "0,8 %"
+    sur_masquage: "26,9 %"
+  - nom: "Messages courts, formats du monde entier"
+    nature: "500 messages synthétiques en français du jeu french-pii-eval, écrits par d'autres : mots de passe, comptes, téléphones et adresses étrangers. Le jeu le plus éloigné de nos documents habituels."
+    entites: "1 240"
+    fuite: "5,6 %"
+    personnes: "2,2 %"
+    sur_masquage: "39,8 %"
+  - nom: "Documents financiers"
+    nature: "352 documents synthétiques du jeu Gretel (contrats, relevés, fichiers d'échange). Notre plus mauvais résultat, en partie parce que ce jeu compte comme noms des mots comme « Veuillez » ou « Le Freelance ». Sa partie apprentissage a servi à l'entraînement."
+    entites: "2 058"
+    fuite: "11,0 %"
+    personnes: "14,9 %"
+    sur_masquage: "40,9 %"
+  - nom: "Annonces légales et documents d'entreprise"
+    nature: "60 annonces BODACC et 20 documents rédigés à la main, notre propre jeu. Il ressemble à ce que le modèle a appris : à lire comme un contrôle, pas comme une preuve."
+    entites: "657"
+    fuite: "0,0 %"
+    personnes: "0,0 %"
+    sur_masquage: "6,7 %"
+  - nom: "Phrases de Wikipédia"
+    nature: "1 700 phrases, hors du monde de l'entreprise. D'autres phrases de la même source ont servi à l'entraînement."
+    entites: "2 703"
+    fuite: "2,7 %"
+    personnes: "0,5 %"
+    sur_masquage: "16,4 %"
+
+note_sur_masquage: "« Masqué en trop » est la part du texte masqué que le jeu n'avait pas annotée. Ce n'est pas toujours une erreur : ces jeux ne signalent pas les montants, les références ou certaines dates, que Noirci masque exprès."
+
+# Chaque modele seul, meme outil de mesure, memes documents.
+comparaison:
+  colonnes: ["Justice et médical", "Messages courts", "Financier"]
+  lignes:
+    - { nom: "Noirci v15", fuites: ["2,2 %", "5,7 %", "11,9 %"], noirci: true }
+    - { nom: "nym-pii-multilingual", fuites: ["6,7 %", "6,9 %", "29,7 %"] }
+    - { nom: "bardsai eu-pii v3", fuites: ["8,3 %", "8,1 %", "35,3 %"] }
+    - { nom: "GLiNER2 PII", fuites: ["12,4 %", "13,4 %", "25,6 %"] }
+    - { nom: "Noirci v14 (août 2026)", fuites: ["15,5 %", "8,0 %", "26,8 %"] }
+    - { nom: "camembert-ner", fuites: ["39,6 %", "43,5 %", "55,0 %"] }
+    - { nom: "Solstrel EU pro", fuites: ["40,8 %", "18,1 %", "non mesuré"] }
+    - { nom: "Anonym-IA V2", fuites: ["48,8 %", "30,4 %", "60,8 %"] }
+    - { nom: "OpenAI privacy-filter", fuites: ["61,1 %", "24,4 %", "43,6 %"] }
+    - { nom: "tabularis eu-pii-safeguard", fuites: ["65,9 %", "14,7 %", "65,0 %"] }
+    - { nom: "camembert-pii-fr-v2", fuites: ["90,2 %", "1,0 % *", "59,6 %"] }
+  lecture:
+    - "Plusieurs de ces modèles ne cherchent pas les noms d'organisations, ou visent surtout l'anglais. Ils sont pénalisés ici pour ce qu'ils n'ont jamais prétendu faire : la conclusion est « meilleur pour des documents français », pas « meilleur dans l'absolu »."
+    - "Nous avons un avantage sur la première et la troisième colonne : d'autres documents des mêmes collections ont servi à l'entraînement de Noirci. Entraîné sans ceux de la première, il y laisse passer 3,1 %, toujours devant, mais en masquant davantage."
+    - "* Ce modèle a été entraîné sur la partie apprentissage du jeu des messages courts, d'où son score. Chaque modèle est lancé avec ses réglages par défaut et un décodage simple ; ses auteurs feraient peut-être mieux."
+
+limites:
+  sur_masquage: "Noirci préfère masquer trop que trop peu : une date anodine, un nom de région, une institution peuvent être remplacés. Ça gêne parfois la réponse de l'IA, sans rien exposer."
+
+outils:
+  chargement_modele: "Environ une seconde"
+  appel_resident: "quelques dixièmes de seconde"

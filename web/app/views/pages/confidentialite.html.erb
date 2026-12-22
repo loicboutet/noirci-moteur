@@ -1,0 +1,100 @@
+<% content_for :titre, "Confidentialité, Noirci" %>
+<% content_for :description, "Ce que Noirci conserve, combien de temps, et ce qu'il n'écrit jamais." %>
+
+<div class="mx-auto max-w-3xl px-6 py-16 flex flex-col gap-10 break-words">
+  <header class="flex flex-col gap-3">
+    <h1 class="text-4xl font-semibold">Politique de confidentialité</h1>
+    <p class="text-graphite">
+      Responsable du traitement : <%= societe.raison_sociale %> (<%= societe.nom_commercial %>),
+      <%= societe.siege %>. Contact : <%= mail_to societe.contact, class: "underline" %>.
+    </p>
+  </header>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-2xl font-semibold">Vos textes</h2>
+    <p>
+      Les textes envoyés à l'essai ou à l'API sont traités en mémoire, sur le
+      serveur qui fait tourner le service, puis oubliés. Ni le texte d'origine
+      ni le texte masqué ne sont enregistrés, et les paramètres des requêtes
+      ne sont pas écrits dans les journaux. Le service n'envoie vos textes à
+      aucun tiers.
+    </p>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-2xl font-semibold">Les tables de correspondance</h2>
+    <p>
+      Une table associe chaque étiquette (PERSON_1) à la valeur retirée. Elle
+      contient donc des données personnelles.
+    </p>
+    <ul class="list-disc pl-5 flex flex-col gap-1">
+      <li>Essai en ligne : la table est renvoyée à votre navigateur, rien n'est enregistré.</li>
+      <li>API, mode sans état (<code class="font-mono">sans_etat=1</code>) : la table vous est renvoyée, rien n'est enregistré.</li>
+      <li>
+        API, mode par défaut : la table est enregistrée chiffrée,
+        <%= Coffre::DUREE_PAR_DEFAUT.in_hours.to_i %> heures par défaut et
+        <%= Coffre::DUREE_MAX.in_days.to_i %> jours au plus selon la durée que
+        vous demandez. Elle n'est plus lisible par l'API à l'échéance, et elle
+        est détruite par une purge lancée toutes les heures. Vous pouvez la
+        détruire avant (<code class="font-mono">DELETE /v1/restore/reference</code>).
+      </li>
+    </ul>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-2xl font-semibold">Votre compte</h2>
+    <ul class="list-disc pl-5 flex flex-col gap-1">
+      <li>Adresse électronique, et une empreinte de votre mot de passe (jamais le mot de passe).</li>
+      <li>Vos clés d'API : leur nom, leurs premiers caractères, une empreinte et la date du dernier usage.</li>
+      <li>Vos sessions : adresse IP et navigateur, <%= Session::DUREE.in_days.to_i %> jours, puis suppression.</li>
+      <li>Journal d'usage : date, route appelée, clé utilisée et nombre de mots. Aucun contenu.</li>
+      <% if Paiement.actif? %>
+        <li>
+          Achats : pack, montant, date et référence du paiement. La carte
+          bancaire est saisie chez Stripe, qui reçoit aussi votre adresse
+          électronique et vos coordonnées de facturation ; nous ne voyons
+          pas la carte.
+        </li>
+      <% end %>
+    </ul>
+    <p>
+      Ces données servent à fournir le service et à en limiter les abus. Elles
+      sont conservées tant que le compte existe.
+    </p>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-2xl font-semibold">Journaux, limites et cookies</h2>
+    <p>
+      Le serveur journalise pour chaque requête l'adresse IP, la page ou la
+      route appelée, l'heure, le résultat et la durée. Pour limiter les abus,
+      des compteurs par adresse IP sont gardés quelques minutes à une heure.
+    </p>
+    <p>
+      Les seuls cookies sont techniques : la session du site et, si vous êtes
+      connecté, le cookie de connexion. Aucun outil de mesure d'audience ni de
+      publicité.
+    </p>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-2xl font-semibold">Vos droits</h2>
+    <p>
+      Vous pouvez supprimer votre compte depuis
+      <%= link_to "votre espace", tableau_de_bord_path, class: "underline" %> :
+      clés, tables, sessions et journal d'usage sont effacés aussitôt<% if Paiement.actif? %>,
+      les pièces d'achat étant conservées pour la comptabilité<% end %>. Pour
+      accéder à vos données, les rectifier ou exercer un autre droit, écrivez à
+      <%= mail_to societe.contact, class: "underline" %>. Vous pouvez aussi
+      saisir la CNIL.
+    </p>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-2xl font-semibold">Outils à installer</h2>
+    <p>
+      La ligne de commande et l'extension fonctionnent sur votre machine et ne
+      nous envoient rien.
+    </p>
+  </section>
+</div>

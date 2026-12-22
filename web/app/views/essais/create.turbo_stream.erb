@@ -1,0 +1,39 @@
+<%= turbo_stream.update "resultat-essai" do %>
+  <% if @erreur %>
+    <p class="border border-carmin text-carmin px-4 py-3 text-sm">
+      <%= @erreur %>
+    </p>
+  <% else %>
+    <div class="flex flex-col gap-4 border-t border-lisere pt-5">
+      <div class="flex items-baseline justify-between gap-4 flex-wrap">
+        <span class="etiquette">Ce que l'IA verrait</span>
+        <span class="text-sm text-graphite" style="font-family: ui-sans-serif, system-ui, sans-serif;">
+          <%= @resultat[:entites] %> donnée<%= "s" if @resultat[:entites] > 1 %> retirée<%= "s" if @resultat[:entites] > 1 %>
+          · <%= @resultat[:mots] %> mots
+        </span>
+      </div>
+
+      <div class="bg-surface border border-lisere p-4 leading-loose whitespace-pre-wrap"><%# decoupe puis assemble : le texte du visiteur est echappe tel quel, chevrons compris. Colle aux balises : les espaces comptent %><%= safe_join(@resultat[:masque].split(/(\b[A-Z][A-Z_]*_\d+\b)/).map.with_index { |morceau, i| i.odd? ? tag.span(morceau, class: "jeton") : morceau }) %></div>
+
+      <% if @resultat[:entites].positive? %>
+        <details class="text-sm">
+          <summary class="cursor-pointer text-graphite" style="font-family: ui-sans-serif, system-ui, sans-serif;">
+            Voir la correspondance, celle qui reste chez vous
+          </summary>
+          <div class="mt-3 grid gap-1 sm:grid-cols-2">
+            <% @resultat[:correspondances].each do |jeton, valeur| %>
+              <div class="flex gap-2 items-baseline">
+                <span class="jeton"><%= jeton %></span>
+                <span class="text-graphite truncate"><%= valeur %></span>
+              </div>
+            <% end %>
+          </div>
+        </details>
+      <% else %>
+        <p class="text-sm text-graphite" style="font-family: ui-sans-serif, system-ui, sans-serif;">
+          Aucune donnée personnelle trouvée dans ce texte. C'est aussi un résultat.
+        </p>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

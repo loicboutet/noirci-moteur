@@ -1,0 +1,39 @@
+{
+  "file": "data/corpus_train_100k.jsonl",
+  "commande": "python -m bench.synth.build --split train --n 100000 --seed 42 --out data/corpus_train_100k.jsonl",
+  "sha256": "ebd1f101beefd88928a14a60f512d4b0a8ef66a6ce9a02ed68170b5f1d5faa4f",
+  "segments": 100000,
+  "bruites_ocr": 29861,
+  "entites_total": 610263,
+  "domaines": {
+    "immobilier": 15385,
+    "email_client": 15377,
+    "compta": 15339,
+    "juridique": 15328,
+    "rh": 15325,
+    "assurance_banque": 15304,
+    "negatif": 7942
+  },
+  "entites_par_type": {
+    "PERSON": 146398,
+    "AMOUNT": 73276,
+    "DATE": 63210,
+    "COMPANY": 58082,
+    "CITY": 56404,
+    "ADDRESS": 35718,
+    "IBAN": 35450,
+    "PHONE": 29575,
+    "EMAIL": 28356,
+    "DATE_BIRTH": 15668,
+    "NIR": 9574,
+    "RG": 9178,
+    "CADASTRE": 9174,
+    "PLATE": 9091,
+    "SIRET": 8817,
+    "CARD": 7808,
+    "IP": 6041,
+    "SIREN": 4926,
+    "TVA": 3517
+  },
+  "usage": "entrainement (fine-tune futur). JAMAIS pour l'evaluation : templates du pool TRAIN uniquement, l'eval utilise le pool EVAL disjoint (bench_v1)."
+}

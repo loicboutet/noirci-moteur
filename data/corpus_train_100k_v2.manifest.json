@@ -1,0 +1,30 @@
+{
+  "file": "data/corpus_train_100k_v2.jsonl",
+  "commande": "python -m bench.synth.build --split train --n 100000 --seed 43 --out data/corpus_train_100k_v2.jsonl",
+  "sha256": "e1403f77bbd2908ab43db39e24094afdd2c091ec6700b5bb58813b0375c97c42",
+  "segments": 100000,
+  "entites_total": 611105,
+  "entites_par_type": {
+    "PERSON": 147048,
+    "AMOUNT": 73049,
+    "DATE": 62258,
+    "CITY": 58544,
+    "COMPANY": 58213,
+    "ADDRESS": 36332,
+    "IBAN": 34354,
+    "PHONE": 29088,
+    "EMAIL": 28066,
+    "DATE_BIRTH": 15773,
+    "NIR": 9576,
+    "CADASTRE": 9278,
+    "PLATE": 9124,
+    "RG": 9098,
+    "SIRET": 8409,
+    "CARD": 7621,
+    "SIREN": 6089,
+    "IP": 6071,
+    "TVA": 3114
+  },
+  "remplace": "corpus_train_100k (v1) — generateurs enrichis des remontees reelles 2026-07-28 : montants point/EUR, lieux-dits, plages de numeros, marques MAJUSCULES/sigles/domaines, Nom-Prenom etat civil, villes St-, boilerplate annonces legales",
+  "usage": "entrainement uniquement (pool TRAIN). Eval = bench_v2 (pool EVAL disjoint)."
+}

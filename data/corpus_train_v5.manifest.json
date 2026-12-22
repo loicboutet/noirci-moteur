@@ -1,0 +1,7 @@
+{
+  "file": "data/corpus_train_v5.jsonl",
+  "composition": "100k metier (refs etiquetes REF, seed 45) + WikiNER-gold avec phrases ORG sur-echantillonnees x3",
+  "segments": 131325,
+  "sha256": "2317c516f8365e76d8df5bb481f1468a4997a5117be5143de11e28e3144f0b82",
+  "conventions": "auditees et validees 2026-07-29 (type REF actif)"
+}

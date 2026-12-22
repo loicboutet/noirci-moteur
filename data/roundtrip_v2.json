@@ -1,0 +1,1036 @@
+{
+ "summary": {
+  "n": 100,
+  "llm_ok": 100,
+  "prompts_avec_fuite": 7,
+  "valeurs_fuitees": [
+   "Courtois",
+   "I.F.E.",
+   "J.D.S.",
+   "JOUBERT",
+   "Lemaître",
+   "MEYER\nTRANSPORTS",
+   "POIRIER"
+  ],
+  "reponses_avec_jetons_inconnus": 0,
+  "jetons_inconnus": [],
+  "reponses_avec_jetons_non_restaures": 0,
+  "taux_restauration_moyen": 0.9905
+ },
+ "results": [
+  {
+   "id": "eval-email_client-001402",
+   "n_tokens": 7,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 7,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-assurance_banque-000587",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-juridique-000816",
+   "n_tokens": 10,
+   "leaked_in_prompt": [
+    "MEYER\nTRANSPORTS"
+   ],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 10,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-juridique-001464",
+   "n_tokens": 10,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 10,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-rh-001190",
+   "n_tokens": 7,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 7,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-juridique-000066",
+   "n_tokens": 10,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 10,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-assurance_banque-001049",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-immobilier-000573",
+   "n_tokens": 10,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 10,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-juridique-001458",
+   "n_tokens": 10,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 10,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-compta-000121",
+   "n_tokens": 9,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 9,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-email_client-000364",
+   "n_tokens": 8,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 8,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-juridique-000264",
+   "n_tokens": 10,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 10,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-assurance_banque-000845",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-rh-001058",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-immobilier-000567",
+   "n_tokens": 9,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 9,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-juridique-000864",
+   "n_tokens": 10,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 10,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-immobilier-001221",
+   "n_tokens": 9,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 8,
+   "unused": 1,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-email_client-000238",
+   "n_tokens": 4,
+   "leaked_in_prompt": [
+    "Lemaître"
+   ],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 4,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-rh-001292",
+   "n_tokens": 10,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 9,
+   "unused": 1,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-assurance_banque-000029",
+   "n_tokens": 7,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 7,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-assurance_banque-000503",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-rh-000920",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-assurance_banque-000641",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-rh-000422",
+   "n_tokens": 7,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 7,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-juridique-000882",
+   "n_tokens": 11,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 11,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-email_client-000370",
+   "n_tokens": 4,
+   "leaked_in_prompt": [
+    "JOUBERT"
+   ],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 4,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-assurance_banque-000167",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-assurance_banque-000323",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-immobilier-001389",
+   "n_tokens": 9,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 9,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-rh-001388",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-juridique-001002",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-rh-000296",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-rh-000308",
+   "n_tokens": 7,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 7,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-immobilier-000003",
+   "n_tokens": 9,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 9,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-assurance_banque-000011",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-email_client-000484",
+   "n_tokens": 5,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 5,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-immobilier-000501",
+   "n_tokens": 8,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 8,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-rh-000386",
+   "n_tokens": 7,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 7,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-immobilier-000387",
+   "n_tokens": 8,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 8,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-immobilier-000663",
+   "n_tokens": 9,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 9,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-rh-000716",
+   "n_tokens": 7,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 7,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-assurance_banque-000461",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-assurance_banque-001211",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-email_client-001408",
+   "n_tokens": 7,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 7,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-compta-000475",
+   "n_tokens": 10,
+   "leaked_in_prompt": [
+    "I.F.E."
+   ],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 9,
+   "unused": 1,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-assurance_banque-000455",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-assurance_banque-000869",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-assurance_banque-000683",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-rh-000050",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-juridique-000822",
+   "n_tokens": 8,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 7,
+   "unused": 1,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-assurance_banque-000935",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-rh-000338",
+   "n_tokens": 9,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 9,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-juridique-000606",
+   "n_tokens": 9,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 9,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-compta-000151",
+   "n_tokens": 7,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 7,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-email_client-000754",
+   "n_tokens": 7,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 7,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-assurance_banque-000689",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-juridique-001356",
+   "n_tokens": 10,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 10,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-email_client-001318",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-juridique-000006",
+   "n_tokens": 10,
+   "leaked_in_prompt": [
+    "POIRIER"
+   ],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 10,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-compta-001339",
+   "n_tokens": 11,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 11,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-compta-000769",
+   "n_tokens": 9,
+   "leaked_in_prompt": [
+    "J.D.S."
+   ],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 9,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-immobilier-000153",
+   "n_tokens": 7,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 7,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-assurance_banque-000707",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-immobilier-000807",
+   "n_tokens": 10,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 10,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-immobilier-000699",
+   "n_tokens": 9,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 9,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-rh-001082",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-juridique-000720",
+   "n_tokens": 10,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 10,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-rh-000428",
+   "n_tokens": 10,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 9,
+   "unused": 1,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-immobilier-001083",
+   "n_tokens": 8,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 8,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-immobilier-001065",
+   "n_tokens": 9,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 9,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-rh-000410",
+   "n_tokens": 10,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 8,
+   "unused": 2,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-rh-000134",
+   "n_tokens": 9,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 9,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-juridique-000588",
+   "n_tokens": 9,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 9,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-email_client-000052",
+   "n_tokens": 7,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 7,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-email_client-000814",
+   "n_tokens": 7,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 7,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-juridique-000912",
+   "n_tokens": 8,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 8,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-compta-000043",
+   "n_tokens": 7,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 7,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-juridique-001236",
+   "n_tokens": 7,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 7,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-compta-000943",
+   "n_tokens": 9,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 9,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-email_client-000832",
+   "n_tokens": 9,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 8,
+   "unused": 1,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-immobilier-000855",
+   "n_tokens": 8,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 8,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-assurance_banque-001301",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-immobilier-000021",
+   "n_tokens": 10,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 10,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-juridique-001020",
+   "n_tokens": 9,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 9,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-compta-000109",
+   "n_tokens": 7,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 7,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-juridique-000420",
+   "n_tokens": 11,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 11,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-juridique-001404",
+   "n_tokens": 11,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 11,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-email_client-000454",
+   "n_tokens": 8,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 8,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-compta-000277",
+   "n_tokens": 10,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 10,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-rh-000566",
+   "n_tokens": 10,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 9,
+   "unused": 1,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-immobilier-001041",
+   "n_tokens": 10,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 10,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-email_client-000784",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-compta-001153",
+   "n_tokens": 9,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 9,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-rh-000806",
+   "n_tokens": 10,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 10,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-immobilier-001179",
+   "n_tokens": 11,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 11,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-compta-000577",
+   "n_tokens": 5,
+   "leaked_in_prompt": [
+    "Courtois"
+   ],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 5,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-email_client-001042",
+   "n_tokens": 10,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 10,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-juridique-000252",
+   "n_tokens": 9,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 9,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-assurance_banque-001325",
+   "n_tokens": 6,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 6,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  },
+  {
+   "id": "eval-compta-000835",
+   "n_tokens": 8,
+   "leaked_in_prompt": [],
+   "reply_empty": false,
+   "unknown_tokens": [],
+   "restored": 8,
+   "unused": 0,
+   "tokens_left_after_restore": []
+  }
+ ]
+}

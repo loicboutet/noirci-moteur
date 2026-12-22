@@ -1,0 +1,758 @@
+[
+ {
+  "id": "cas-001",
+  "text": "Facture de 1 250,00 € HT pour la prestation.",
+  "spans": [
+   [
+    "AMOUNT",
+    "1 250,00 €"
+   ]
+  ]
+ },
+ {
+  "id": "cas-002",
+  "text": "Le devis monte a 30K€ et l'enveloppe totale a 847 M€.",
+  "spans": [
+   [
+    "AMOUNT",
+    "30K€"
+   ],
+   [
+    "AMOUNT",
+    "847 M€"
+   ]
+  ]
+ },
+ {
+  "id": "cas-003",
+  "text": "Abonnement CHF 49.- par utilisateur, soit CHF 8'450 sur l'annee.",
+  "spans": [
+   [
+    "AMOUNT",
+    "CHF 49.-"
+   ],
+   [
+    "AMOUNT",
+    "CHF 8'450"
+   ]
+  ]
+ },
+ {
+  "id": "cas-004",
+  "text": "Budget compris entre 20 a 30 k€ selon le perimetre.",
+  "spans": [
+   [
+    "AMOUNT",
+    "20 a 30 k€"
+   ]
+  ]
+ },
+ {
+  "id": "cas-005",
+  "text": "Fourchette 1 600-1 700 € pour la version longue.",
+  "spans": [
+   [
+    "AMOUNT",
+    "1 600-1 700 €"
+   ]
+  ]
+ },
+ {
+  "id": "cas-006",
+  "text": "Tarif CHF 49/mois, sans engagement.",
+  "spans": [
+   [
+    "AMOUNT",
+    "CHF 49/mois"
+   ]
+  ]
+ },
+ {
+  "id": "cas-007",
+  "text": "Levee de 6,4 Millions annoncee ce matin.",
+  "spans": [
+   [
+    "AMOUNT",
+    "6,4 Millions"
+   ]
+  ]
+ },
+ {
+  "id": "cas-008",
+  "text": "Solde du compte : 0,105 € apres arrondi.",
+  "spans": [
+   [
+    "AMOUNT",
+    "0,105 €"
+   ]
+  ]
+ },
+ {
+  "id": "cas-009",
+  "text": "Montant total 200.00 sur la ligne de facture.",
+  "spans": [
+   [
+    "AMOUNT",
+    "200.00"
+   ]
+  ]
+ },
+ {
+  "id": "cas-010",
+  "text": "Reglement de 261,99 EUR effectue hier.",
+  "spans": [
+   [
+    "AMOUNT",
+    "261,99 EUR"
+   ]
+  ]
+ },
+ {
+  "id": "cas-011",
+  "text": "Le prix affiche est de 5000 € HT, pas 5000 tout court.",
+  "spans": [
+   [
+    "AMOUNT",
+    "5000 €"
+   ],
+   [
+    "ADDRESS",
+    "5000 tout court"
+   ]
+  ]
+ },
+ {
+  "id": "cas-012",
+  "text": "Rendez-vous le 17 juin pour la revue de projet.",
+  "spans": [
+   [
+    "DATE",
+    "17 juin"
+   ]
+  ]
+ },
+ {
+  "id": "cas-013",
+  "text": "On se cale courant juillet, avant la fermeture.",
+  "spans": [
+   [
+    "DATE",
+    "juillet"
+   ]
+  ]
+ },
+ {
+  "id": "cas-014",
+  "text": "Le contrat court depuis 2025 et jusqu'en 2026.",
+  "spans": [
+   [
+    "DATE",
+    "2025"
+   ],
+   [
+    "DATE",
+    "2026"
+   ]
+  ]
+ },
+ {
+  "id": "cas-015",
+  "text": "Reunion du 12/07 confirmee par le client.",
+  "spans": [
+   [
+    "DATE",
+    "12/07"
+   ]
+  ]
+ },
+ {
+  "id": "cas-016",
+  "text": "Signature le 31 mai 2026 chez le notaire.",
+  "spans": [
+   [
+    "DATE",
+    "31 mai 2026"
+   ]
+  ]
+ },
+ {
+  "id": "cas-017",
+  "text": "Seminaire du 3-6 avril a Lyon.",
+  "spans": [
+   [
+    "DATE",
+    "3-6 avril"
+   ]
+  ]
+ },
+ {
+  "id": "cas-018",
+  "text": "Le dossier 2025-0042 a ete ouvert en 2025.",
+  "spans": [
+   [
+    "REF",
+    "2025"
+   ],
+   [
+    "REF",
+    "0042"
+   ],
+   [
+    "DATE",
+    "2025"
+   ]
+  ]
+ },
+ {
+  "id": "cas-019",
+  "text": "Echeance au 01/09, relance prevue le 15/09.",
+  "spans": [
+   [
+    "DATE",
+    "01/09"
+   ],
+   [
+    "DATE",
+    "15/09"
+   ]
+  ]
+ },
+ {
+  "id": "cas-020",
+  "text": "Livraison prevue lundi 20 juillet 2026 au plus tard.",
+  "spans": [
+   [
+    "DATE",
+    "lundi 20 juillet"
+   ],
+   [
+    "DATE",
+    "2026"
+   ]
+  ]
+ },
+ {
+  "id": "cas-021",
+  "text": "Voir app.exemple-metier.fr pour la demonstration.",
+  "spans": [
+   [
+    "URL",
+    "app.exemple-metier.fr"
+   ]
+  ]
+ },
+ {
+  "id": "cas-022",
+  "text": "La console est sur console.fournisseur.ai/chat, acces restreint.",
+  "spans": [
+   [
+    "URL",
+    "console.fournisseur.ai/chat"
+   ]
+  ]
+ },
+ {
+  "id": "cas-023",
+  "text": "Documentation complete : https://docs.exemple.fr/guide/installation",
+  "spans": [
+   [
+    "URL",
+    "https://docs.exemple.fr/guide/installation"
+   ]
+  ]
+ },
+ {
+  "id": "cas-024",
+  "text": "Ancien site www.exemple-ancien.com toujours en ligne.",
+  "spans": [
+   [
+    "URL",
+    "www.exemple-ancien.com"
+   ]
+  ]
+ },
+ {
+  "id": "cas-025",
+  "text": "Le fichier rapport.pdf est joint, ainsi que archive.tar.gz.",
+  "spans": []
+ },
+ {
+  "id": "cas-026",
+  "text": "Joignable au 06 12 34 56 78 en journee.",
+  "spans": [
+   [
+    "PHONE",
+    "06 12 34 56 78"
+   ]
+  ]
+ },
+ {
+  "id": "cas-027",
+  "text": "Numero international (+33) 6 30 00 77 92 pour l'etranger.",
+  "spans": [
+   [
+    "PHONE",
+    "(+33) 6 30 00 77 92"
+   ]
+  ]
+ },
+ {
+  "id": "cas-028",
+  "text": "Ligne belge + 32 2 808 66 05 pour le support.",
+  "spans": [
+   [
+    "PHONE",
+    "+ 32 2 808 66 05"
+   ]
+  ]
+ },
+ {
+  "id": "cas-029",
+  "text": "Contact US : 954-765-6254 aux heures ouvrees.",
+  "spans": [
+   [
+    "PHONE",
+    "954-765-6254"
+   ]
+  ]
+ },
+ {
+  "id": "cas-030",
+  "text": "Standard au +33 1 87 40 49 32 poste 12.",
+  "spans": [
+   [
+    "PHONE",
+    "+33 1 87 40 49 32"
+   ]
+  ]
+ },
+ {
+  "id": "cas-031",
+  "text": "Locaux au 33, rue de Labbe a Paris.",
+  "spans": [
+   [
+    "ADDRESS",
+    "33, rue de Labbe"
+   ]
+  ]
+ },
+ {
+  "id": "cas-032",
+  "text": "Siege social : 7 avenue Luce Marchal, 75011 Paris.",
+  "spans": [
+   [
+    "ADDRESS",
+    "7 avenue Luce Marchal"
+   ],
+   [
+    "ADDRESS",
+    "75011 Paris"
+   ]
+  ]
+ },
+ {
+  "id": "cas-033",
+  "text": "Bureaux au 28 / 32 Boulevard de Grenelle.",
+  "spans": [
+   [
+    "ADDRESS",
+    "28 / 32 Boulevard de Grenelle."
+   ]
+  ]
+ },
+ {
+  "id": "cas-034",
+  "text": "Livrer au Batiment 430, entree principale.",
+  "spans": [
+   [
+    "ADDRESS",
+    "Batiment 430"
+   ]
+  ]
+ },
+ {
+  "id": "cas-035",
+  "text": "Adresse postale : BP 12045 CEDEX 3.",
+  "spans": [
+   [
+    "ADDRESS",
+    "12045 CEDEX"
+   ]
+  ]
+ },
+ {
+  "id": "cas-036",
+  "text": "Notre antenne suisse : Rue Galilee 4, CP 418.",
+  "spans": [
+   [
+    "ADDRESS",
+    "Rue Galilee 4"
+   ],
+   [
+    "ADDRESS",
+    "CP 418"
+   ]
+  ]
+ },
+ {
+  "id": "cas-037",
+  "text": "Bureau de Miami : 2875 NE 191st Street, Suite # 600.",
+  "spans": [
+   [
+    "ADDRESS",
+    "2875 NE 191st Street, Suite # 600"
+   ]
+  ]
+ },
+ {
+  "id": "cas-038",
+  "text": "Correspondance a Londres, W1B 3HH, Royaume-Uni.",
+  "spans": [
+   [
+    "ADDRESS",
+    "W1B 3HH"
+   ]
+  ]
+ },
+ {
+  "id": "cas-039",
+  "text": "Filiale a Austin TX 78701 depuis janvier.",
+  "spans": [
+   [
+    "ADDRESS",
+    "TX 78701"
+   ],
+   [
+    "DATE",
+    "janvier"
+   ]
+  ]
+ },
+ {
+  "id": "cas-040",
+  "text": "IBAN du compte : FR7682113815635002643542726 pour le virement.",
+  "spans": [
+   [
+    "IBAN",
+    "FR7682113815635002643542726"
+   ]
+  ]
+ },
+ {
+  "id": "cas-041",
+  "text": "Numero SIRET 316 053 057 04008 pour la facturation.",
+  "spans": [
+   [
+    "SIRET",
+    "316 053 057 04008"
+   ]
+  ]
+ },
+ {
+  "id": "cas-042",
+  "text": "TVA intracommunautaire FR18 889076394 sur la facture.",
+  "spans": [
+   [
+    "TVA",
+    "FR18 889076394"
+   ]
+  ]
+ },
+ {
+  "id": "cas-043",
+  "text": "SIREN 504 622 184 enregistre au RCS.",
+  "spans": [
+   [
+    "SIREN",
+    "504 622 184"
+   ]
+  ]
+ },
+ {
+  "id": "cas-044",
+  "text": "Carte 5103 4346 0513 9498 refusee par la banque.",
+  "spans": [
+   [
+    "CARD",
+    "5103 4346 0513 9498"
+   ]
+  ]
+ },
+ {
+  "id": "cas-045",
+  "text": "NIR 1 28 11 82 597 971 66 du dossier salarie.",
+  "spans": [
+   [
+    "NIR",
+    "1 28 11 82 597 971 66"
+   ]
+  ]
+ },
+ {
+  "id": "cas-046",
+  "text": "Section AB n° 42 au cadastre communal.",
+  "spans": [
+   [
+    "CADASTRE",
+    "Section AB n° 42"
+   ]
+  ]
+ },
+ {
+  "id": "cas-047",
+  "text": "User-Agent Mozilla/5.0 (Windows NT 10.0; Win64; x64) build/512 releve.",
+  "spans": [
+   [
+    "USERAGENT",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) build/512 releve."
+   ]
+  ]
+ },
+ {
+  "id": "cas-048",
+  "text": "Adresse IPv6 2001:0db8:85a3:0000:0000:8a2e:0370:7334 attribuee.",
+  "spans": [
+   [
+    "IPV6",
+    "2001:0db8:85a3:0000:0000:8a2e:0370:7334"
+   ]
+  ]
+ },
+ {
+  "id": "cas-049",
+  "text": "Ecrire a contact@exemple-metier.fr pour toute question.",
+  "spans": [
+   [
+    "EMAIL",
+    "contact@exemple-metier.fr"
+   ]
+  ]
+ },
+ {
+  "id": "cas-050",
+  "text": "Vehicule immatricule AB-123-CD gare devant.",
+  "spans": [
+   [
+    "PLATE",
+    "AB-123-CD"
+   ]
+  ]
+ },
+ {
+  "id": "cas-051",
+  "text": "Serveur en 192.168.1.254 sur le reseau interne.",
+  "spans": [
+   [
+    "IP",
+    "192.168.1.254"
+   ]
+  ]
+ },
+ {
+  "id": "cas-052",
+  "text": "Adresse MAC 3C:22:FB:1A:2B:3C relevee sur le switch.",
+  "spans": [
+   [
+    "MAC",
+    "3C:22:FB:1A:2B:3C"
+   ]
+  ]
+ },
+ {
+  "id": "cas-053",
+  "text": "Reference technique 5b2a63ad-6fe0-4d5b-9079-315bf821a4cb.",
+  "spans": [
+   [
+    "REF",
+    "5b2a63ad-6fe0-4d5b-9079-315bf821a4cb"
+   ]
+  ]
+ },
+ {
+  "id": "cas-054",
+  "text": "Le mot de passe est Tr0ubadour-2026 pour la recette.",
+  "spans": [
+   [
+    "SECRET",
+    "Tr0ubadour-2026"
+   ]
+  ]
+ },
+ {
+  "id": "cas-055",
+  "text": "Cle Stripe pk_live_51HxYzAbCdEfGhIjKlMnOpQr a revoquer.",
+  "spans": [
+   [
+    "SECRET",
+    "pk_live_51HxYzAbCdEfGhIjKlMnOpQr"
+   ]
+  ]
+ },
+ {
+  "id": "cas-056",
+  "text": "Token github ghp_AbCdEfGhIjKlMnOpQrStUvWxYz0123456789 expose.",
+  "spans": [
+   [
+    "SECRET",
+    "ghp_AbCdEfGhIjKlMnOpQrStUvWxYz0123456789"
+   ]
+  ]
+ },
+ {
+  "id": "cas-057",
+  "text": "Cle AWS AKIAIOSFODNN7EXAMPLE a revoquer immediatement.",
+  "spans": [
+   [
+    "SECRET",
+    "AKIAIOSFODNN7EXAMPLE"
+   ]
+  ]
+ },
+ {
+  "id": "cas-058",
+  "text": "Denomination sociale : Ateliers Reunis du Nord",
+  "spans": [
+   [
+    "COMPANY",
+    "Ateliers Reunis du Nord"
+   ]
+  ]
+ },
+ {
+  "id": "cas-059",
+  "text": "Contrat signe avec MENUISERIE DUVAL SARL le mois dernier.",
+  "spans": [
+   [
+    "COMPANY",
+    "MENUISERIE DUVAL SARL"
+   ]
+  ]
+ },
+ {
+  "id": "cas-060",
+  "text": "Prestataire retenu : EXEMPLE-METIER.FR pour l'hebergement.",
+  "spans": [
+   [
+    "URL",
+    "EXEMPLE-METIER.FR"
+   ]
+  ]
+ },
+ {
+  "id": "cas-061",
+  "text": "Votre numero de dossier 4457821 est actif.",
+  "spans": [
+   [
+    "REF",
+    "4457821"
+   ]
+  ]
+ },
+ {
+  "id": "cas-062",
+  "text": "Affaire RG 22/04519 devant le tribunal.",
+  "spans": [
+   [
+    "RG",
+    "22/04519"
+   ]
+  ]
+ },
+ {
+  "id": "cas-063",
+  "text": "Le candidat a 42 ans et vit en region.",
+  "spans": [
+   [
+    "AGE",
+    "42 ans"
+   ]
+  ]
+ },
+ {
+  "id": "cas-064",
+  "text": "La version 2.14 corrige le bug de calcul.",
+  "spans": []
+ },
+ {
+  "id": "cas-065",
+  "text": "Il reste 200 tickets ouverts sur le tracker.",
+  "spans": []
+ },
+ {
+  "id": "cas-066",
+  "text": "Le ratio est de 2/3 sur cet echantillon.",
+  "spans": [
+   [
+    "DATE",
+    "2/3"
+   ]
+  ]
+ },
+ {
+  "id": "cas-067",
+  "text": "Section 3 du document, paragraphe 12.",
+  "spans": []
+ },
+ {
+  "id": "cas-068",
+  "text": "Bonjour, la facture de 1 250,00 € est due le 31/08. Contact : compta@exemple-metier.fr ou 01 45 67 89 10.",
+  "spans": [
+   [
+    "AMOUNT",
+    "1 250,00 €"
+   ],
+   [
+    "DATE",
+    "31/08"
+   ],
+   [
+    "EMAIL",
+    "compta@exemple-metier.fr"
+   ],
+   [
+    "PHONE",
+    "01 45 67 89 10"
+   ]
+  ]
+ },
+ {
+  "id": "cas-069",
+  "text": "Suite a notre echange du 17 juin, je confirme le budget de 25 k€ pour la brique 2, livrable courant juillet.",
+  "spans": [
+   [
+    "DATE",
+    "17 juin"
+   ],
+   [
+    "AMOUNT",
+    "25 k€"
+   ],
+   [
+    "DATE",
+    "juillet"
+   ]
+  ]
+ },
+ {
+  "id": "cas-070",
+  "text": "Nos bureaux : 12-14 rue des Lilas, 69003 Lyon. Standard 04 78 12 34 56, site www.exemple-lyon.fr",
+  "spans": [
+   [
+    "ADDRESS",
+    "12-14 rue des Lilas"
+   ],
+   [
+    "ADDRESS",
+    "69003 Lyon"
+   ],
+   [
+    "PHONE",
+    "04 78 12 34 56"
+   ],
+   [
+    "URL",
+    "www.exemple-lyon.fr"
+   ]
+  ]
+ }
+]

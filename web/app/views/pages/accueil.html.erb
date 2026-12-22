@@ -1,0 +1,151 @@
+<% content_for :titre, "Noirci, anonymisez vos documents avant de les donner à une IA" %>
+
+<section class="border-b border-lisere">
+  <div class="mx-auto max-w-5xl px-6 py-16 md:py-24 flex flex-col gap-10">
+    <div class="max-w-2xl flex flex-col gap-5">
+      <span class="etiquette">Anonymisation réversible · documents français</span>
+      <h1 class="text-4xl md:text-6xl font-semibold leading-[1.05] tracking-tight">
+        ChatGPT est très utile.<br>Vos clients n'ont rien demandé.
+      </h1>
+      <p class="text-xl text-graphite leading-relaxed">
+        Vous collez un contrat, un devis, un mail dans une IA pour gagner du
+        temps. Les noms, les adresses et les coordonnées de vos clients
+        partent avec. Noirci les remplace avant, et les remet dans la réponse.
+      </p>
+      <p class="text-graphite">
+        La détection n'est pas infaillible : il arrive qu'une donnée passe.
+        Relisez avant d'envoyer, et <%= link_to "regardez nos mesures", mesures_path, class: "text-carmin underline" %>.
+      </p>
+    </div>
+
+    <!-- L'essai est la hero. Une animation scriptee ne prouve rien : ici le
+         visiteur colle SON texte et voit le resultat sur ses propres mots. -->
+    <div class="carte p-6 md:p-8 flex flex-col gap-5" id="essai">
+      <div class="flex items-baseline justify-between gap-4 flex-wrap border-b border-lisere pb-4">
+        <span class="etiquette">Essayez tout de suite, sans compte</span>
+        <span class="text-sm text-graphite" style="font-family: ui-sans-serif, system-ui, sans-serif;">
+          Rien n'est enregistré, pas même la correspondance.
+        </span>
+      </div>
+
+      <%= form_with url: essai_path, id: "formulaire-essai",
+                    class: "flex flex-col gap-4" do |f| %>
+        <%= f.text_area :texte, rows: 7, class: "champ font-serif leading-relaxed",
+              maxlength: EssaisController::PLAFOND,
+              placeholder: "Collez ici un extrait de mail, de contrat ou de compte rendu…",
+              value: "Bonjour Claire,\n\nSuite à notre rendez-vous du 17 juin, je confirme le devis de 25 000 € pour la Verrerie Delaunay.\n\nClaire Baudry suit le dossier, vous pouvez la joindre au 06 12 34 56 78 ou sur c.baudry@verrerie-delaunay.fr.\n\nNos bureaux : 12-14 rue des Lilas, 69003 Lyon." %>
+        <div class="flex items-center gap-4 flex-wrap">
+          <%= f.submit "Anonymiser ce texte", class: "bouton", data: { turbo_submits_with: "Analyse…" } %>
+          <span class="text-sm text-graphite" style="font-family: ui-sans-serif, system-ui, sans-serif;">
+            Jusqu'à <%= nombre(EssaisController::PLAFOND) %> caractères pour l'essai.
+          </span>
+        </div>
+      <% end %>
+
+      <div id="resultat-essai"></div>
+    </div>
+  </div>
+</section>
+
+<section class="border-b border-lisere">
+  <div class="mx-auto max-w-5xl px-6 py-16 flex flex-col gap-10">
+    <div class="max-w-2xl flex flex-col gap-4">
+      <span class="etiquette">Le principe</span>
+      <h2 class="text-3xl font-semibold">Vous gardez l'IA. Vous gardez aussi vos clients.</h2>
+    </div>
+
+    <div class="grid gap-8 md:grid-cols-3">
+      <div class="flex flex-col gap-2">
+        <span class="font-mono text-sm text-carmin">Avant l'envoi</span>
+        <h3 class="text-lg font-semibold">Les données sortent du texte</h3>
+        <p class="text-graphite">
+          Noms, sociétés, adresses, téléphones, IBAN, numéros de sécurité
+          sociale. Chacun est remplacé par une étiquette du même type.
+        </p>
+      </div>
+      <div class="flex flex-col gap-2">
+        <span class="font-mono text-sm text-carmin">Pendant</span>
+        <h3 class="text-lg font-semibold">L'IA travaille normalement</h3>
+        <p class="text-graphite">
+          Elle voit un texte qui a toujours du sens et peut y travailler.
+          Les noms détectés sont remplacés par des étiquettes.
+        </p>
+      </div>
+      <div class="flex flex-col gap-2">
+        <span class="font-mono text-sm text-carmin">Au retour</span>
+        <h3 class="text-lg font-semibold">Les vraies valeurs reviennent</h3>
+        <p class="text-graphite">
+          Vous récupérez la réponse avec les vrais noms remis en place, même
+          si l'IA a mis les étiquettes en gras ou changé leur casse.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="border-b border-lisere bg-surface">
+  <div class="mx-auto max-w-5xl px-6 py-16 flex flex-col gap-8">
+    <div class="max-w-2xl flex flex-col gap-4">
+      <span class="etiquette">À installer chez vous si vous préférez</span>
+      <h2 class="text-3xl font-semibold"><%= mesures.depot_public ? "Tout est publié. Le code, le modèle, et les mesures." : "Le modèle et les mesures sont publics." %></h2>
+      <p class="text-lg text-graphite leading-relaxed">
+        La ligne de commande et l'extension contiennent le moteur complet.
+        Vous pouvez tout faire tourner sur vos machines et ne jamais nous
+        envoyer une ligne de texte.
+        <% if mesures.depot_public %>
+          Le code est sous <%= link_to "licence MIT", mesures.liens[:depot], class: "text-carmin underline" %>.
+        <% end %>
+      </p>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      <div class="carte p-5 flex flex-col gap-2">
+        <h3 class="font-semibold">Le moteur</h3>
+        <p class="text-sm text-graphite">Le même dans le service, la ligne de commande et l'extension, avec des tests qui vérifient que leurs résultats concordent.</p>
+      </div>
+      <div class="carte p-5 flex flex-col gap-2">
+        <h3 class="font-semibold">Le modèle</h3>
+        <p class="text-sm text-graphite"><%= mesures.modele[:taille] %>, tourne sur un processeur ordinaire. Pas de carte graphique, pas d'appel réseau.</p>
+      </div>
+      <div class="carte p-5 flex flex-col gap-2">
+        <h3 class="font-semibold">Les mesures</h3>
+        <p class="text-sm text-graphite">Faites sur des documents publics, pour que vous puissiez refaire le calcul. <%= link_to "Voir le détail", mesures_path, class: "text-carmin underline" %>, y compris ce qui ne marche pas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%= render "tarifs" %>
+
+<section>
+  <div class="mx-auto max-w-5xl px-6 py-16 flex flex-col gap-8">
+    <div class="max-w-2xl flex flex-col gap-4">
+      <span class="etiquette">Pour vos développeurs</span>
+      <h2 class="text-3xl font-semibold">Trois appels, rien à installer</h2>
+    </div>
+
+    <pre class="carte p-5 overflow-x-auto text-sm leading-relaxed font-mono"><span class="text-graphite"># masquer avant d'envoyer à l'IA</span>
+curl -X POST <%= request.base_url %>/v1/anonymize \
+  -H "Authorization: Bearer nrc_..." \
+  --data-urlencode "texte=Bonjour Claire Baudry, le devis de 25 000 € est validé."
+
+<span class="text-carmin">{</span>
+  "texte":         "Bonjour PERSON_1, le devis de AMOUNT_1 est validé.",
+  "entites":       2,
+  "mots_factures": 11,
+  "solde_restant": <%= Compte::OFFERT_PAR_MOIS - 11 %>,
+  "dossier_id":    "c198d5b4-73e0-411c-a3e2-ddf3bd50e546",
+  "expire_le":     "..."
+<span class="text-carmin">}</span></pre>
+
+    <p class="text-sm text-graphite">
+      Le corps peut être envoyé en formulaire, comme ici, ou en JSON.
+      <%= nombre(Moteur::TEXTE_MAX) %> caractères au maximum par appel.
+    </p>
+
+    <div class="flex gap-4 flex-wrap items-center">
+      <%= link_to "Créer un compte gratuit", inscription_path, class: "bouton" %>
+      <%= link_to "Voir les mesures détaillées", mesures_path, class: "bouton bouton-discret" %>
+    </div>
+  </div>
+</section>

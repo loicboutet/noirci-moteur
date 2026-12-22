@@ -1,0 +1,102 @@
+<% content_for :titre, "Conditions de vente, Noirci" %>
+<% content_for :description, "Prix, paiement, remboursement : les règles d'achat de mots sur Noirci." %>
+
+<div class="mx-auto max-w-3xl px-6 py-16 flex flex-col gap-10 break-words">
+  <header class="flex flex-col gap-3">
+    <h1 class="text-4xl font-semibold">Conditions de vente</h1>
+    <p class="text-graphite">
+      Version du <%= Date.parse(Paiement::CONDITIONS).strftime("%d/%m/%Y") %>. Vendeur :
+      <%= societe.raison_sociale %> (<%= societe.nom_commercial %>), <%= societe.forme %> au capital de
+      <%= societe.capital %>, <%= societe.siege %>, RCS <%= societe.rcs %>, TVA <%= societe.tva %>.
+    </p>
+  </header>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-2xl font-semibold">Pour qui</h2>
+    <p>
+      La vente est réservée aux professionnels établis en France, pour les
+      besoins de leur activité. Ces conditions complètent les
+      <%= link_to "conditions d'utilisation", conditions_path, class: "underline" %> du service et
+      s'appliquent à la place des conditions d'achat du client.
+    </p>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-2xl font-semibold">Ce que vous achetez</h2>
+    <p>
+      Des mots à traiter par l'API de Noirci, ajoutés à la réserve de votre
+      compte. Ils sont entamés après les <%= nombre(Compte::OFFERT_PAR_MOIS) %> mots offerts du mois
+      et n'ont pas de date d'expiration. Il n'y a pas d'abonnement ni de
+      renouvellement automatique.
+    </p>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-2xl font-semibold">Prix et paiement</h2>
+    <ul class="list-disc pl-5 flex flex-col gap-1">
+      <% Pack.tous.each do |pack| %>
+        <li><%= nombre(pack.mots) %> mots : <%= euros(pack.centimes) %> toutes taxes comprises, TVA de <%= Paiement::TVA %> % incluse.</li>
+      <% end %>
+    </ul>
+    <p>
+      Le paiement se fait en une fois, par Stripe, au moment de la commande. Les
+      mots sont ajoutés dès que Stripe confirme le paiement, en général en
+      moins d'une minute. La facture part à l'adresse électronique du compte.
+      Un changement de prix ne touche pas les mots déjà achetés.
+    </p>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-2xl font-semibold">Remboursement</h2>
+    <p>
+      Dans les 14 jours qui suivent l'achat, nous remboursons sur demande les
+      mots non utilisés. Si nous arrêtons le service, nous remboursons tous les
+      mots restants, quelle que soit la date d'achat. Supprimer votre compte
+      efface votre réserve : demandez le remboursement avant.
+    </p>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-2xl font-semibold">Ce que nous garantissons, et ce que nous ne garantissons pas</h2>
+    <p>
+      Noirci ne détecte pas tout. Les taux de fuite mesurés sont publiés sur la
+      <%= link_to "page Mesures", mesures_path, class: "underline" %>, et vous devez relire un texte
+      masqué avant de le transmettre. Nous ne garantissons ni une détection
+      complète, ni un service sans interruption.
+    </p>
+    <p>
+      Notre responsabilité est limitée aux dommages directs et au total payé
+      par le client pendant les douze mois qui précèdent. Cette limite ne
+      s'applique pas à une faute lourde ou intentionnelle, ni là où la loi
+      l'interdit.
+    </p>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-2xl font-semibold">Données personnelles des textes</h2>
+    <p>
+      Pour les textes que vous envoyez à l'API, vous êtes responsable du
+      traitement et nous sommes votre sous-traitant (article 28 du RGPD) :
+    </p>
+    <ul class="list-disc pl-5 flex flex-col gap-1">
+      <li>nous les traitons seulement pour masquer et restaurer, sur vos appels ;</li>
+      <li>le texte n'est pas conservé ; la table de correspondance est chiffrée et détruite à l'échéance que vous choisissez, <%= Coffre::DUREE_MAX.in_days.to_i %> jours au plus ;</li>
+      <li>les personnes qui ont accès au serveur sont tenues à la confidentialité ;</li>
+      <li>notre seul sous-traitant pour ces textes est l'hébergeur, <%= societe.hebergeur %> ; nous vous prévenons avant d'en changer, et vous pouvez vous y opposer ;</li>
+      <li>nous vous prévenons sans délai d'une violation de données, et nous vous donnons les éléments utiles à vos obligations et à vos contrôles.</li>
+    </ul>
+    <p>
+      Le détail de ce qui est gardé est dans la
+      <%= link_to "politique de confidentialité", confidentialite_path, class: "underline" %>.
+    </p>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="text-2xl font-semibold">Contact et litiges</h2>
+    <p>
+      Une question ou une réclamation : <%= mail_to societe.contact, class: "underline" %>. Le droit
+      français s'applique. À défaut d'accord, le tribunal de commerce de
+      <%= societe.tribunal %> est compétent.
+    </p>
+  </section>
+</div>

@@ -1,0 +1,42 @@
+{
+  "file": "data/corpus_train_100k_v3.jsonl",
+  "commande": "python -m bench.synth.build --split train --n 100000 --seed 44 --out data/corpus_train_100k_v3.jsonl",
+  "sha256": "3f4f26a7e72025f5e74ab26823d495ce82f62e3043bb24a90d71cdbc7409d98e",
+  "segments": 100000,
+  "entites_total": 679322,
+  "templates": "48 main + 439 squelettes LLM (bench/synth/templates_llm.json), 8 domaines",
+  "domaines": {
+    "sante_social": 11538,
+    "immobilier": 11495,
+    "administratif": 11491,
+    "juridique": 11488,
+    "rh": 11485,
+    "compta": 11480,
+    "assurance_banque": 11479,
+    "email_client": 11476,
+    "negatif": 8068
+  },
+  "entites_par_type": {
+    "DATE": 124531,
+    "PERSON": 120087,
+    "AMOUNT": 90103,
+    "ADDRESS": 58026,
+    "CITY": 44878,
+    "COMPANY": 44344,
+    "IBAN": 28223,
+    "PHONE": 28181,
+    "EMAIL": 27927,
+    "DATE_BIRTH": 17915,
+    "NIR": 16131,
+    "CADASTRE": 12151,
+    "SIREN": 10864,
+    "PLATE": 10596,
+    "SIRET": 9742,
+    "IP": 9517,
+    "RG": 8747,
+    "CARD": 8682,
+    "TVA": 8677
+  },
+  "remplace": "corpus_train_100k_v2",
+  "usage": "entrainement uniquement. Eval = bench_v3 (85 templates du pool EVAL disjoint)."
+}

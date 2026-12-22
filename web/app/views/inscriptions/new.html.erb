@@ -1,0 +1,34 @@
+<% content_for :titre, "Créer un compte Noirci" %>
+<div class="mx-auto max-w-md px-6 py-16 flex flex-col gap-6">
+  <div class="flex flex-col gap-3">
+    <span class="etiquette">Créer un compte</span>
+    <h1 class="text-3xl font-semibold"><%= nombre(Compte::OFFERT_PAR_MOIS) %> mots par mois, sans carte</h1>
+    <p class="text-graphite">Vous recevez une clé d'API tout de suite après.</p>
+  </div>
+
+  <%= form_with model: @compte, url: inscription_path, class: "flex flex-col gap-4" do |f| %>
+    <% if @compte.errors.any? %>
+      <ul class="border border-carmin text-carmin px-4 py-3 text-sm flex flex-col gap-1">
+        <% @compte.errors.full_messages.each do |message| %><li><%= message %></li><% end %>
+      </ul>
+    <% end %>
+    <label class="flex flex-col gap-1.5">
+      <span class="etiquette">Adresse électronique</span>
+      <%= f.email_field :email, class: "champ", autofocus: true, autocomplete: "email" %>
+    </label>
+    <label class="flex flex-col gap-1.5">
+      <span class="etiquette">Mot de passe</span>
+      <%= f.password_field :mot_de_passe, class: "champ", autocomplete: "new-password" %>
+      <span class="text-sm text-graphite">Dix caractères au minimum.</span>
+    </label>
+    <%= f.submit "Créer mon compte", class: "bouton" %>
+    <p class="text-sm text-graphite">
+      En créant un compte, vous acceptez les <%= link_to "conditions d'utilisation", conditions_path, class: "underline" %>.
+      Ce que nous conservons est décrit dans la <%= link_to "politique de confidentialité", confidentialite_path, class: "underline" %>.
+    </p>
+  <% end %>
+
+  <p class="text-sm text-graphite">
+    Déjà un compte ? <%= link_to "Connectez-vous", connexion_path, class: "text-carmin underline" %>.
+  </p>
+</div>

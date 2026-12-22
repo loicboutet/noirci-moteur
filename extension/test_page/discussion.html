@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Discussion de test</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 0; background: #fff; color: #111; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px 16px 200px; }
+  .bulle { border: 1px solid #ddd; border-radius: 10px; padding: 8px 14px; margin: 10px 0; }
+  .ProseMirror, textarea { box-sizing: border-box; width: 100%; min-height: 90px; border: 1px solid #999;
+    border-radius: 10px; padding: 10px 14px; font: inherit; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Discussion de test</h1>
+  <div id="fil"></div>
+  <!-- un editeur riche comme ChatGPT et Claude ; ?champ=textarea pour Mistral -->
+  <div id="prompt-textarea" class="ProseMirror" contenteditable="true" role="textbox" aria-label="Message"></div>
+  <script>
+    if (location.search.includes("textarea")) {
+      const t = document.createElement("textarea");
+      document.getElementById("prompt-textarea").replaceWith(t);
+    }
+    // une reponse arrive, avec du gras au milieu, comme une IA en rendrait
+    window.repondre = (html) => {
+      const d = document.createElement("div");
+      d.className = "bulle";
+      d.innerHTML = html;
+      document.getElementById("fil").appendChild(d);
+    };
+  </script>
+</main>
+</body>
+</html>

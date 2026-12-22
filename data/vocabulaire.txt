@@ -1,0 +1,8 @@
+# Vocabulaire local : les entites que seul ce deploiement connait.
+# Une par ligne, `valeur = TYPE` (TYPE facultatif, COMPANY par defaut).
+# Voir bench/detect/vocabulaire.py pour les regles de match.
+
+5000.dev = COMPANY
+5000 Dev = COMPANY
+5000dev = COMPANY
+5000 = COMPANY

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Lance l'application. Le depot n'est pas une app Rails a la racine : le
+# service vit dans web/. Ecoute sur 0.0.0.0, sinon le proxy ne voit rien.
+set -e
+cd "$(dirname "$0")/../web"
+exec bin/rails server -b 0.0.0.0 -p "${PORT:-3119}"
