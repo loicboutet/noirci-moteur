@@ -8,8 +8,8 @@ Développé par **[5000.dev](https://5000.dev)**. Licence MIT.
 
 | | |
 |---|---|
-| Service et essai en ligne | [noirci.5000.dev](https://noirci.5000.dev) |
-| Modèle | [noirci.5000.dev/telechargements](https://noirci.5000.dev/telechargements) (v15) |
+| Service et essai en ligne | [noirci.fr](https://noirci.fr) |
+| Modèle | [noirci.fr/telechargements](https://noirci.fr/telechargements) (v15) |
 | Benchmark | [huggingface.co/datasets/5000dev/noirci-bench](https://huggingface.co/datasets/5000dev/noirci-bench) |
 
 ## Quatre façons de s'en servir
@@ -74,7 +74,7 @@ nous avons rejoués avec le même outil :
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt datasets huggingface_hub
 mkdir -p models/noirci && for f in model_int8.onnx tokenizer.json config.json; do
-  curl -fL -o models/noirci/$f https://noirci.5000.dev/telechargements/modele/v15/$f; done
+  curl -fL -o models/noirci/$f https://noirci.fr/telechargements/modele/v15/$f; done
 .venv/bin/python -m bench.real.tiers --sortie data/tiers
 .venv/bin/python -m bench.detect.run data/tiers/mapa.jsonl --detector noirci
 ```

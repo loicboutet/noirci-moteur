@@ -125,7 +125,7 @@
     </div>
 
     <pre class="carte p-5 overflow-x-auto text-sm leading-relaxed font-mono"><span class="text-graphite"># masquer avant d'envoyer à l'IA</span>
-curl -X POST <%= request.base_url %>/v1/anonymize \
+curl -X POST <%= adresse_officielle %>/v1/anonymize \
   -H "Authorization: Bearer nrc_..." \
   --data-urlencode "texte=Bonjour Claire Baudry, le devis de 25 000 € est validé."
 

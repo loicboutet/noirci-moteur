@@ -6,7 +6,7 @@
 const NoirciModele = {
   nom: "noirci-pii-v15",
   // adresse versionnee : une extension deja installee garde SON modele
-  url: "https://noirci.5000.dev/telechargements/modele/v15/",
+  url: "https://noirci.fr/telechargements/modele/v15/",
   fichiers: {
     poids: {
       nom: "model_int8.onnx",

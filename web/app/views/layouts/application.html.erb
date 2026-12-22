@@ -3,7 +3,7 @@
   <head>
     <% titre = content_for(:titre) || "Noirci, anonymisez vos documents avant de les donner à une IA" %>
     <% description = content_for(:description) || "Noirci remplace les noms, adresses et coordonnées de vos documents avant que vous les envoyiez à une IA, puis les remet dans la réponse. Essai gratuit, sans carte." %>
-    <% canonique = request.base_url + request.path %>
+    <% canonique = adresse_officielle + request.path %>
     <meta charset="utf-8">
     <title><%= titre %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -16,7 +16,7 @@
     <meta property="og:title" content="<%= titre %>">
     <meta property="og:description" content="<%= description %>">
     <meta property="og:url" content="<%= canonique %>">
-    <meta property="og:image" content="<%= request.base_url %>/og.png">
+    <meta property="og:image" content="<%= adresse_officielle %>/og.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="icon" href="/icon.png" type="image/png">

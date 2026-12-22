@@ -32,6 +32,18 @@ class PagesTest < ActionDispatch::IntegrationTest
     assert_match "<loc>http://www.example.com/mesures</loc>", response.body
   end
 
+  test "une seule adresse officielle, quelle que soit celle du visiteur" do
+    ENV["ADRESSE_OFFICIELLE"] = "https://noirci.fr"
+    get mesures_path
+    assert_select "link[rel=canonical][href=?]", "https://noirci.fr/mesures"
+    get "/sitemap.xml"
+    assert_match "<loc>https://noirci.fr/mesures</loc>", response.body
+    get "/robots.txt"
+    assert_match "Sitemap: https://noirci.fr/sitemap.xml", response.body
+  ensure
+    ENV.delete("ADRESSE_OFFICIELLE")
+  end
+
   test "les pages d'erreur sont en francais et les icones presentes" do
     %w[400 404 406-unsupported-browser 422 500].each do |nom|
       assert_match 'lang="fr"', Rails.public_path.join("#{nom}.html").read, nom

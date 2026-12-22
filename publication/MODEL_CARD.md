@@ -24,7 +24,7 @@ Modèle de reconnaissance d'entités pour **pseudonymiser des documents
 français** avant de les envoyer à un LLM. ONNX int8, 186 Mo, sur processeur.
 
 Développé par [5000.dev](https://5000.dev). Essai en ligne :
-[noirci.5000.dev](https://noirci.5000.dev).
+[noirci.fr](https://noirci.fr).
 
 ## La métrique
 

@@ -29,8 +29,14 @@ refuse() { echo "REFUSE : $1"; echec=1; }
 # le seul AKIA et le seul ghp_ admis sont ceux de la documentation et des tests
 if grep -rIhoE 'AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|hf_[A-Za-z0-9]{30,}|sk_live_[A-Za-z0-9]{16,}|-----BEGIN [A-Z ]*PRIVATE KEY' "$cible" \
    | grep -vE 'AKIAIOSFODNN7EXAMPLE|ghp_AbCdEfGhIjKlMnOpQrStUvWxYz0123456789' | grep -q .; then refuse "motif de secret"; fi
-if [ -f "$racine/data/private/noms_a_ne_pas_publier.txt" ]; then
-  grep -rIlwiFf "$racine/data/private/noms_a_ne_pas_publier.txt" "$cible" | grep -v '/data/' | grep -q . && refuse "nom de client"
+# Un nom de client ou de projet par ligne (jamais versionne). Sans cette liste
+# le controle ne vaut rien : on refuse plutot que de le sauter.
+noms="$racine/data/private/noms_a_ne_pas_publier.txt"
+if [ -s "$noms" ]; then
+  trouves="$(grep -rIlwiFf "$noms" "$cible" | grep -v 'gazetteer_communes.txt' || true)"
+  [ -z "$trouves" ] || refuse "nom de client dans : $trouves"
+else
+  refuse "liste des noms de clients absente : $noms"
 fi
 [ "$echec" = 0 ] || exit 1
 echo "pret : $(find "$cible" -type f | wc -l) fichiers, $(du -sh "$cible" | cut -f1)"

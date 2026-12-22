@@ -41,7 +41,7 @@ Pseudonymiser, sur la machine de l'utilisateur, les textes destinés à un servi
 | `contextMenus` | Entrée « Copier la sélection sans ses données personnelles » sur les sites de discussion pris en charge. |
 | `clipboardWrite` | Écrire ce texte masqué dans le presse-papiers, et le copier quand un champ de saisie refuse d'être modifié. |
 | `offscreen` | Faire tourner le modèle dans un document invisible, hors des pages visitées (Chrome et Edge). |
-| `https://noirci.5000.dev/telechargements/*` | Télécharger le fichier du modèle, à la demande de l'utilisateur. Aucune autre requête n'est faite. |
+| `https://noirci.fr/telechargements/*` | Télécharger le fichier du modèle, à la demande de l'utilisateur. Aucune autre requête n'est faite. |
 | Script sur `chatgpt.com`, `chat.openai.com`, `claude.ai`, `gemini.google.com`, `chat.mistral.ai`, `www.perplexity.ai` | Lire le champ de saisie pour signaler les données personnelles, le remplacer si l'utilisateur le demande, et restaurer les valeurs dans les réponses affichées. |
 | `'wasm-unsafe-eval'` | Exécuter le moteur d'inférence WebAssembly embarqué dans l'extension. |
 
@@ -55,7 +55,7 @@ Texte de la politique de confidentialité :
 
 > L'extension Noirci analyse vos textes dans votre navigateur. Aucun texte, aucune donnée détectée et aucune statistique d'usage ne nous est envoyé, ni à personne d'autre. Il n'y a ni compte ni mesure d'audience.
 >
-> La seule connexion faite par l'extension est le téléchargement du modèle depuis noirci.5000.dev, quand vous le demandez. Notre serveur reçoit alors, comme pour tout téléchargement, votre adresse IP et les informations de votre navigateur, et aucun texte.
+> La seule connexion faite par l'extension est le téléchargement du modèle depuis noirci.fr, quand vous le demandez. Notre serveur reçoit alors, comme pour tout téléchargement, votre adresse IP et les informations de votre navigateur, et aucun texte.
 >
 > La table qui relie les jetons aux vraies valeurs et vos mots à masquer sont enregistrés dans le stockage local de l'extension, sur votre machine, sans chiffrement. Le bouton « Tout oublier » efface la table ; désinstaller l'extension efface tout.
 >
@@ -63,7 +63,7 @@ Texte de la politique de confidentialité :
 
 ## À préparer avant le dépôt
 
-- Politique de confidentialité : `https://noirci.5000.dev/confidentialite#extension`.
+- Politique de confidentialité : `https://noirci.fr/confidentialite#extension`.
 - Des captures 1280 x 800 (signalement, masquage, réponse restaurée, fenêtre).
 - Compte développeur Chrome Web Store, compte Edge, compte addons.mozilla.org.
 - Pour Firefox, les fichiers d'onnxruntime sont minifiés : joindre la version utilisée (voir `package.json`) à la demande de relecture.
