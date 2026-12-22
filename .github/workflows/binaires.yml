@@ -60,6 +60,8 @@ jobs:
         run: python engine/parite/generer_regles.py --verifier
 
       - name: La reference donne toujours les vecteurs
+        env:
+          NOIRCI_TOLERE_CALCUL: "1"
         run: python engine/parite/generer_vecteurs.py --verifier
 
       - name: Ruby

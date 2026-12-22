@@ -100,6 +100,10 @@ def construire(avec_modele):
     return groupes
 
 
+def masques(texte, spans):
+    return {i for d, f, _ in spans for i in range(d, f) if texte[i].isalnum()}
+
+
 def main():
     verifier = "--verifier" in sys.argv
     modele = dossier_modele() / "model_int8.onnx"
@@ -121,10 +125,28 @@ def main():
     fige = json.loads(FICHIER.read_text(encoding="utf-8"))
     avec_modele = avec_modele and fige["modele_sha256"] == empreinte(modele)
     cles = ["sans_modele"] + (["avec_modele"] if avec_modele else [])
-    ecarts = [f"{a['id']} ({k})"
-              for attendu, obtenu in zip(fige["groupes"], construire(avec_modele))
-              for a, b in zip(attendu["cas"], obtenu["cas"])
-              for k in cles if a[k] != b[k] or a["text"] != b["text"]]
+    # Meme regle que test_vecteurs.rb : l'int8 varie d'un processeur a l'autre.
+    # Avec NOIRCI_TOLERE_CALCUL=1 (en CI) et avec modele, on compare les
+    # caracteres masques et on admet deux cas limites, affiches en entier.
+    tolere = os.environ.get("NOIRCI_TOLERE_CALCUL") == "1"
+    ecarts, limites = [], 0
+    for attendu, obtenu in zip(fige["groupes"], construire(avec_modele)):
+        for a, b in zip(attendu["cas"], obtenu["cas"]):
+            if a["text"] != b["text"]:
+                ecarts.append(f"{a['id']} (texte)")
+                continue
+            for k in cles:
+                if a[k] == b[k]:
+                    continue
+                if tolere and k == "avec_modele":
+                    if masques(a["text"], a[k]) == masques(b["text"], b[k]):
+                        print(f"etiquette differente, memes caracteres masques : {a['id']}")
+                        continue
+                    limites += 1
+                    print(f"cas limite {a['id']} : obtenu {b[k]} / fige {a[k]}")
+                    if limites <= 2:
+                        continue
+                ecarts.append(f"{a['id']} ({k})")
     nombre = sum(len(g["cas"]) for g in fige["groupes"])
     if nombre != len(TEXTES) + len(CIBLES) + len(TEXTES_VOCABULAIRE):
         ecarts.append("la liste des cas a change")

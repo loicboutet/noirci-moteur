@@ -24,7 +24,7 @@ Aucun détecteur n'est parfait. Relisez votre texte avant de l'envoyer, surtout 
 
 Vous pouvez ajouter vos propres mots à masquer (votre société, vos clients, vos projets) et essayer le masquage directement dans la fenêtre de l'extension.
 
-Logiciel libre (licence MIT), développé par 5000.dev.
+Logiciel libre (licence MIT), développé par 5000.dev. Code : https://github.com/loicboutet/noirci-moteur
 
 Catégorie : Outils (confidentialité). Langue : français.
 
@@ -63,7 +63,7 @@ Texte de la politique de confidentialité :
 
 ## À préparer avant le dépôt
 
-- Une adresse publique portant la politique de confidentialité ci-dessus.
+- Politique de confidentialité : `https://noirci.5000.dev/confidentialite#extension`.
 - Des captures 1280 x 800 (signalement, masquage, réponse restaurée, fenêtre).
 - Compte développeur Chrome Web Store, compte Edge, compte addons.mozilla.org.
 - Pour Firefox, les fichiers d'onnxruntime sont minifiés : joindre la version utilisée (voir `package.json`) à la demande de relecture.
