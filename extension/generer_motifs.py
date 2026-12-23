@@ -17,7 +17,7 @@ sys.path.insert(0, str(RACINE))
 sys.dont_write_bytecode = True
 
 from bench.detect import gazetteer, ner_onnx, propagation  # noqa: E402
-from bench.detect import regex_layer, vocabulaire  # noqa: E402
+from bench.detect import regex_layer, tools_filter, vocabulaire  # noqa: E402
 
 
 def motif(m: re.Pattern):
@@ -37,6 +37,9 @@ DONNEES = {
     "separateur": motif(propagation._SEP),
     "motsListe": sorted(propagation._MOTS_LISTE),
     "casseSuspecte": motif(ner_onnx._MIXED_CASE),
+    "invraisemblables": {t: motif(p) for t, p in tools_filter.INVRAISEMBLABLES.items()},
+    "motsCourants": sorted(tools_filter.MOTS_COURANTS),
+    "separateurOutils": motif(tools_filter.SEPARATEUR_OUTILS),
     "typesNer": sorted(ner_onnx.NOIRCI_TYPES),
     "confirmationNer": {t: motif(p) for t, p in ner_onnx.NOIRCI_CONFIRM.items()},
     "jointures": "".join(sorted(ner_onnx._JOIN_CHARS)),

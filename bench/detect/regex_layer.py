@@ -128,7 +128,8 @@ _NOMBRE = r"\d{1,3}(?:[ .' ]\d{3})+|\d+"
 _ECHELLE = r"\s?(?:[kKmM]|[Mm]illions?|[Mm]illiards?)"
 
 # devise en tete : « CHF 8'450 », « CHF 49.- », « CHF - 6.00 », « $ 1 200 »
-_p("AMOUNT", rf"(?:{_DEVISE})\s?-?\s?(?:{_NOMBRE}|X)(?:[.,]\d{{1,3}}|\.-{{1,2}})?"
+# jamais au milieu d'un mot : « Docteur Xavier » donnait le montant « eur X »
+_p("AMOUNT", rf"(?<![^\W\d_])(?:{_DEVISE})\s?-?\s?(?:{_NOMBRE}|X(?!\w))(?:[.,]\d{{1,3}}|\.-{{1,2}})?"
              rf"(?:{_ECHELLE})?", flags=re.IGNORECASE)
 # devise en queue, avec echelle optionnelle : « 30K€ », « 847 M€ », « 1 200 € »
 _p("AMOUNT", rf"\b(?:{_NOMBRE})(?:[.,]\d{{1,3}})?(?:{_ECHELLE})?\s?(?:{_DEVISE})",
@@ -138,7 +139,7 @@ _p("AMOUNT", rf"\b(?:{_NOMBRE})(?:[.,]\d{{1,2}})?(?:{_ECHELLE})?\s?"
              rf"(?:a|à|-|–|—|et)\s?(?:{_NOMBRE})(?:[.,]\d{{1,2}})?"
              rf"(?:{_ECHELLE})?\s?(?:{_DEVISE})", flags=re.IGNORECASE)
 # periodicite collee au montant : « CHF 49/mois », « 1 200 € par an »
-_p("AMOUNT", rf"(?:{_DEVISE})\s?(?:{_NOMBRE})(?:[.,]\d{{1,3}})?\s?/\s?"
+_p("AMOUNT", rf"(?<![^\W\d_])(?:{_DEVISE})\s?(?:{_NOMBRE})(?:[.,]\d{{1,3}})?\s?/\s?"
              rf"(?:mois|an|jour|semaine|h|heure|utilisateur|poste)\b", flags=re.IGNORECASE)
 # echelle ecrite en toutes lettres sans devise : « 6,4 Millions »
 _p("AMOUNT", r"\b\d{1,3}(?:[.,]\d{1,3})? ?(?:[Mm]illions?|[Mm]illiards?)\b")
@@ -159,7 +160,8 @@ _p("ADDRESS", r"\b(?:[Ii]mmeuble|IMMEUBLE|[Rr][ée]sidence|R[ÉE]SIDENCE) [A-ZÀ
 _VOIE = (r"rue|avenue|av\.|boulevard|bd\.?|chemin|impasse|all[ée]e|place|"
          r"route|quai|cours|square|villa|passage|sentier|faubourg")
 # ordre suisse et belge : le numero SUIT le nom de voie (« Rue Galilee 4 »)
-_p("ADDRESS", rf"\b(?:{_VOIE})\s+[A-ZÀ-Þ][\wÀ-ÿ'’-]*(?:[ -](?:de|du|des|la|le)"
+# (« mise en place depuis mardi 27 » n'est pas une place)
+_p("ADDRESS", rf"(?<!\ben )\b(?:{_VOIE})\s+[A-ZÀ-Þ][\wÀ-ÿ'’-]*(?:[ -](?:de|du|des|la|le)"
               rf"|[ -][A-ZÀ-Þ][\wÀ-ÿ'’-]*)*\s+\d{{1,4}}[a-zA-Z]?\b",
    flags=re.IGNORECASE)
 # numero double a la francaise : « 28 / 32 Boulevard », « 12-14 rue »
@@ -256,7 +258,10 @@ _p("USERAGENT", r"\b(?:curl|Wget|PostmanRuntime|python-requests|okhttp|axios)/[\
 
 # adresses techniques
 _p("MAC", r"\b(?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}\b")
-_p("IPV6", r"\b(?:[0-9A-Fa-f]{1,4}:){2,7}[0-9A-Fa-f]{1,4}\b")
+# huit groupes, ou une forme abregee par « :: ». Trois groupes suffisaient :
+# le minutage « 00:33:09 » d'une reunion devenait une adresse.
+_p("IPV6", r"\b(?:[0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4}\b")
+_p("IPV6", r"\b(?=[0-9A-Fa-f:]*\d)(?:[0-9A-Fa-f]{1,4}:){1,6}(?::[0-9A-Fa-f]{1,4}){1,6}\b")
 
 # identifiants opaques : cles et jetons longs (base64/hex) annonces ou nus
 _p("SECRET", r"\b(?:sk|pk|rk)_(?:live|test)_[A-Za-z0-9]{16,}\b")

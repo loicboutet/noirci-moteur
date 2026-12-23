@@ -455,7 +455,24 @@
     return donnees.outils.has(v.split(" ")[0]) && v.split(" ").length <= 2;
   }
 
-  const filtrer = (spans) => spans.filter((s) => !(s.type === "COMPANY" && estOutil(s.valeur)));
+  const invraisemblables = Object.fromEntries(Object.entries(M.invraisemblables)
+    .map(([type, [source, ic]]) => [type, P.motif(source, ic, "")]));
+  const motsCourants = new Set(M.motsCourants);
+  const separateurOutils = P.motif(M.separateurOutils[0], M.separateurOutils[1]);
+
+  // Vrai si la valeur ne peut pas etre une donnee du type annonce : une heure
+  // n'est pas une date, « HT » n'est pas un montant.
+  function invraisemblable({ type, valeur }) {
+    if (invraisemblables[type] && invraisemblables[type].test(valeur)) return true;
+    if (type === "COMPANY" && motsCourants.has(normOutil(valeur))) return true;
+    if (type !== "COMPANY" && type !== "URL") return false;
+    // « Outlook, Teams, Copilot » : une liste d'outils n'est pas un nom
+    const noms = valeur.split(separateurOutils).filter((n) => n.trim());
+    return noms.length > 1 && noms.every((n) => estOutil(n) || motsCourants.has(normOutil(n)));
+  }
+
+  const filtrer = (spans) => spans.filter((s) =>
+    !(s.type === "COMPANY" && estOutil(s.valeur)) && !invraisemblable(s));
 
   // --- assemblage ----------------------------------------------------------
 
@@ -523,7 +540,8 @@
       proteger(erreurs, "vocabulaire", () => coucheVocabulaire(texte)),
       duModele === null
         ? proteger(erreurs, "civilités", () => coucheCivilite(texte))
-        : duModele,
+        // avant le decoupage : une fausse URL ne doit pas entamer le nom voisin
+        : duModele.filter((s) => !invraisemblable(s)),
       proteger(erreurs, "communes", () => coucheCommunes(texte)),
     ];
     for (const source of sources) {

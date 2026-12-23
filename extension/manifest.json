@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Noirci",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Retire les données personnelles de vos textes avant de les envoyer à une IA, et les remet dans la réponse.",
   "default_locale": "fr",
   "minimum_chrome_version": "116",

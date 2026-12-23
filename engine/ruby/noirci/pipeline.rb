@@ -75,6 +75,8 @@ module Noirci
         type = e[:tag] || e[:type]
         value = e[:text] || e[:value]
         next unless TYPES_MODELE.include?(type) || CONFIRMATIONS[type]&.match?(value)
+        # avant le decoupage : une fausse URL ne doit pas entamer le nom voisin
+        next if ToolsFilter.invraisemblable?(type, value)
 
         { start: e[:start], end: e[:end], type: type, value: value }
       end

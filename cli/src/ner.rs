@@ -105,7 +105,8 @@ impl Ner {
                     Some(indice) => correspond(indice, &s.valeur)?,
                     None => false,
                 };
-            if confiance {
+            // avant le decoupage : une fausse URL ne doit pas entamer le nom voisin
+            if confiance && !crate::outils::invraisemblable(&s) {
                 gardes.push(s);
             }
         }

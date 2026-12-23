@@ -47,6 +47,13 @@ CIBLES = [
     "Call +44 20 7946 0958 or +1 (415) 555-0132, budget $4,500 and £300, due 12-Mar-2026.",
     "NIR 2 93 07 75 116 001 87, carte 4111 1111 1111 1111, IP 10.0.0.12, secret token=abcDEF_123456.",
     "Bonjour, ici la Straße et le café Œuf-en-Ternois près de St-Malo, surface 45 m².",
+    # ce qui ne doit plus etre masque (23/12/2026), a cote de ce qui doit le rester
+    "Réunion vendredi à 14h30 avec Hélène Fauré, ou lundi matin, dans deux semaines, pendant 45 minutes.",
+    "00:33:09 Julien Mercier : on se revoit jeudi 5 à 10h, puis le 8 et le 14/12.\n00:34:15 Hélène Fauré : 11:00 AM me va.",
+    "Tarif HT de 1 200 € /mois, TTC en sus, 20 à 200 salariés, remise de 75 %.",
+    "Nous utilisons Outlook, Teams et Copilot, une API, un MCP et Rails ; le CODIR valide avec API Restauration.",
+    "Docteur Xavier Perrot, conventionné secteur 1, valeur 10, budget EUR 250.",
+    "La mise en place depuis mardi 27 continue place Bellecour 12 ; IPv6 2001:db8::8a2e:370:7334.",
     REMPLISSAGE + "Bien à vous, Aurélien Kermarrec, société Tissages Le Goff, 06 12 34 56 78.",
 ]
 

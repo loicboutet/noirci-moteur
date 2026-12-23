@@ -35,15 +35,15 @@ masqués**. Masquer « Jean » dans « Jean Dupont » compte comme une fuite.
 
 | Jeu | Données | Fuite | Dont personnes | Masqué en trop |
 |---|---|---|---|---|
-| Décisions de justice et comptes rendus médicaux | 1 828 | **1,9 %** | 0,8 % | 26,9 % |
-| Messages courts, formats du monde entier | 1 240 | **5,6 %** | 2,2 % | 39,8 % |
-| Documents financiers | 2 058 | **11,0 %** | 14,9 % | 40,9 % |
-| Annonces légales et documents d'entreprise | 657 | **0,0 %** | 0,0 % | 6,7 % |
-| Phrases de Wikipédia | 2 703 | **2,7 %** | 0,5 % | 16,4 % |
+| Décisions de justice et comptes rendus médicaux | 1 828 | **1,9 %** | 0,8 % | 26,3 % |
+| Messages courts, formats du monde entier | 1 240 | **5,4 %** | 1,9 % | 39,3 % |
+| Documents financiers | 2 058 | **12,3 %** | 16,0 % | 39,6 % |
+| Annonces légales et documents d'entreprise | 657 | **0,0 %** | 0,0 % | 6,5 % |
+| Phrases de Wikipédia | 2 703 | **3,0 %** | 0,5 % | 16,3 % |
 
 - **Décisions de justice et comptes rendus médicaux** : 355 extraits de vrais documents français (noms fictifs réinsérés), annotés par des humains dans le projet européen MAPA. D'autres documents de cette collection ont servi à entraîner le modèle ; entraîné sans eux, il laisse passer 2,8 %.
 - **Messages courts, formats du monde entier** : 500 messages synthétiques en français du jeu french-pii-eval, écrits par d'autres : mots de passe, comptes, téléphones et adresses étrangers. Le jeu le plus éloigné de nos documents habituels.
-- **Documents financiers** : 352 documents synthétiques du jeu Gretel (contrats, relevés, fichiers d'échange). Notre plus mauvais résultat, en partie parce que ce jeu compte comme noms des mots comme « Veuillez » ou « Le Freelance ». Sa partie apprentissage a servi à l'entraînement.
+- **Documents financiers** : 352 documents synthétiques du jeu Gretel (contrats, relevés, fichiers d'échange). Notre plus mauvais résultat, en partie parce que ce jeu compte comme noms des mots comme « Veuillez » ou « Le Freelance », et comme dates des heures et des durées que Noirci laisse en clair. Sa partie apprentissage a servi à l'entraînement.
 - **Annonces légales et documents d'entreprise** : 60 annonces BODACC et 20 documents rédigés à la main, notre propre jeu. Il ressemble à ce que le modèle a appris : à lire comme un contrôle, pas comme une preuve.
 - **Phrases de Wikipédia** : 1 700 phrases, hors du monde de l'entreprise. D'autres phrases de la même source ont servi à l'entraînement.
 

@@ -1,6 +1,6 @@
 {
   "name": "noirci-extension",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "description": "Extension navigateur Noirci : pseudonymisation locale avant envoi à une IA.",
   "license": "MIT",

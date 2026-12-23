@@ -15,7 +15,7 @@ liens:
   modele: /telechargements
   jeu_de_mesures: https://huggingface.co/datasets/5000dev/noirci-bench
 
-date: "22 décembre 2026"
+date: "23 décembre 2026"
 
 modele:
   version: "v15"
@@ -28,31 +28,31 @@ jeux:
     entites: "1 828"
     fuite: "1,9 %"
     personnes: "0,8 %"
-    sur_masquage: "26,9 %"
+    sur_masquage: "26,3 %"
   - nom: "Messages courts, formats du monde entier"
     nature: "500 messages synthétiques en français du jeu french-pii-eval, écrits par d'autres : mots de passe, comptes, téléphones et adresses étrangers. Le jeu le plus éloigné de nos documents habituels."
     entites: "1 240"
-    fuite: "5,6 %"
-    personnes: "2,2 %"
-    sur_masquage: "39,8 %"
+    fuite: "5,4 %"
+    personnes: "1,9 %"
+    sur_masquage: "39,3 %"
   - nom: "Documents financiers"
-    nature: "352 documents synthétiques du jeu Gretel (contrats, relevés, fichiers d'échange). Notre plus mauvais résultat, en partie parce que ce jeu compte comme noms des mots comme « Veuillez » ou « Le Freelance ». Sa partie apprentissage a servi à l'entraînement."
+    nature: "352 documents synthétiques du jeu Gretel (contrats, relevés, fichiers d'échange). Notre plus mauvais résultat, en partie parce que ce jeu compte comme noms des mots comme « Veuillez » ou « Le Freelance », et comme dates des heures et des durées que Noirci laisse en clair. Sa partie apprentissage a servi à l'entraînement."
     entites: "2 058"
-    fuite: "11,0 %"
-    personnes: "14,9 %"
-    sur_masquage: "40,9 %"
+    fuite: "12,3 %"
+    personnes: "16,0 %"
+    sur_masquage: "39,6 %"
   - nom: "Annonces légales et documents d'entreprise"
     nature: "60 annonces BODACC et 20 documents rédigés à la main, notre propre jeu. Il ressemble à ce que le modèle a appris : à lire comme un contrôle, pas comme une preuve."
     entites: "657"
     fuite: "0,0 %"
     personnes: "0,0 %"
-    sur_masquage: "6,7 %"
+    sur_masquage: "6,5 %"
   - nom: "Phrases de Wikipédia"
     nature: "1 700 phrases, hors du monde de l'entreprise. D'autres phrases de la même source ont servi à l'entraînement."
     entites: "2 703"
-    fuite: "2,7 %"
+    fuite: "3,0 %"
     personnes: "0,5 %"
-    sur_masquage: "16,4 %"
+    sur_masquage: "16,3 %"
 
 note_sur_masquage: "« Masqué en trop » est la part du texte masqué que le jeu n'avait pas annotée. Ce n'est pas toujours une erreur : ces jeux ne signalent pas les montants, les références ou certaines dates, que Noirci masque exprès."
 
@@ -77,7 +77,7 @@ comparaison:
     - "* Ce modèle a été entraîné sur la partie apprentissage du jeu des messages courts, d'où son score. Chaque modèle est lancé avec ses réglages par défaut et un décodage simple ; ses auteurs feraient peut-être mieux."
 
 limites:
-  sur_masquage: "Noirci préfère masquer trop que trop peu : une date anodine, un nom de région, une institution peuvent être remplacés. Ça gêne parfois la réponse de l'IA, sans rien exposer."
+  sur_masquage: "Noirci préfère masquer trop que trop peu : une date anodine, un nom de région, une institution peuvent être remplacés. Les heures, les durées, les jours seuls et les sigles courants restent en clair. Ça gêne parfois la réponse de l'IA, sans rien exposer."
 
 outils:
   chargement_modele: "Environ une seconde"

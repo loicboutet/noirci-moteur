@@ -41,7 +41,84 @@ def est_outil(valeur: str) -> bool:
     return racine in _set() and len(v.split()) <= 2
 
 
+# --- ce qui ne peut pas etre une donnee (retour de Loic, 23/12/2026) --------
+#
+# La v15 fuit moins que la v14 parce qu'elle masque plus large : heures,
+# durees, « vendredi », « HT », minutages de reunion. Sur cent vrais documents,
+# pres d'un quart du texte masque l'etait pour rien. Ces motifs decrivent la
+# valeur ENTIERE ; une valeur qui porte autre chose (« le 8 », « jeudi 5 »,
+# « 50 ») reste masquee : dans le doute on masque.
+_JOUR = (r"(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|lun|mar|mer|jeu|ven|sam|dim|"
+         r"monday|tuesday|wednesday|thursday|friday|saturday|sunday)\.?")
+_HEURE = (r"\d{1,2} ?(?:heures?|h|:) ?(?:[0-5]\d)?(?::[0-5]\d)?(?: ?(?:am|pm))?|\d{1,2} ?(?:am|pm)")
+_COMBIEN = (r"\d{1,3}(?:[.,/]\d{1,2})?|une?|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|quinze|"
+            r"vingt|trente|quelques|plusieurs")
+_UNITE = (r"ans?|ann[ée]es?|mois|semaines?|jours? ouvr[ée]s?|jours?|heures?|minutes?|min|mn|secondes?|"
+          r"sec|d[ée]cennies?|si[èe]cles?|trimestres?|years?|months?|weeks?|days?|hours?|seconds?")
+_MOMENT = (r"matin[ée]es?|matins?|midi|apr[èe]s[- ]midi|soir[ée]es?|soirs?|nuits?|minuit|"
+           r"aujourd['’]hui|demain|hier|week[- ]?end")
+_LIAISON = (r"cette|cet|ces|ce|les|le|la|l|il|y|ya|dans|depuis|pendant|vers|entre|des|de|du|d|[àa]|"
+            r"et|ou|au|prochaine?s?|derni[èe]re?s?|pr[ée]c[ée]dente?s?|suivante?s?|premi[èe]re?|quinzaine")
+_ENTRE = r"[\s,;'’–—-]"
+_BORD = r"[\s.,;:()«»\"'’+–—-]*"
+
+INVRAISEMBLABLES = {
+    # heure, duree, jour ou moment seuls : aucun jour du calendrier
+    "DATE": re.compile(
+        rf"^{_BORD}(?:(?:{_JOUR}|{_HEURE}|(?:{_COMBIEN})[ -]?(?:{_UNITE})|{_UNITE}|{_MOMENT}|{_LIAISON})"
+        rf"(?:{_ENTRE}+|(?={_BORD}$)))+{_BORD}$", re.IGNORECASE),
+    # ni chiffre ni devise (« HT », « /mois »), un taux, un effectif
+    "AMOUNT": re.compile(
+        r"^(?:(?![\s\S]*(?:euro|dollar|franc|livre|centime|[€$£]))[^\d]*"
+        r"|\d[\d., ]*(?:%|(?:[àa] \d+ )?(?:salari[ée]s?|personnes?|employ[ée]s?|collaborateurs?)))$",
+        re.IGNORECASE),
+    # une adresse web porte un point, une barre ou un deux-points
+    "URL": re.compile(r"^[^\d.:/@_-]*$"),
+    # « image001.png@01D8C864.EE3BF060 » : l'image d'une signature
+    "EMAIL": re.compile(r"^image\d+\.(?:png|jpe?g|gif)@[0-9A-F]+(?:\.[0-9A-F]+)*$", re.IGNORECASE),
+    # « 00:33:09 » : le minutage d'un enregistrement
+    "IP": re.compile(r"^\d{1,2}(?::[0-5]\d){1,2}$"),
+    "IPV6": re.compile(r"^\d{1,2}(?::[0-5]\d){1,2}$"),
+    "MAC": re.compile(r"^\d{1,2}(?::[0-5]\d){1,2}$"),
+}
+
+# Mots courants, sigles et techniques que le modele prend pour des societes.
+# Compares a la valeur ENTIERE : « API » sort, « API Restauration » reste. Pas
+# de forme juridique : « Societe » peut etre le bord de « Societe Untel ».
+MOTS_COURANTS = frozenset(m.strip() for m in """
+api, app, apps, ia, ai, iot, mcp, ux, ui, rh, dsi, codir, comex, sav, crm, erp, kpi, seo, sea,
+saas, b2b, b2c, cv, pme, tpe, eti, ht, ttc, tva, rgpd, csv, json, html, css, sql, http, https,
+url, post, get, faq, cgv, cgu, usb, wifi, gps, sms, autres, maison, maisons, boite, summary, resume,
+architecture, migrations, reunion, introduction, conclusion, annexe, annexes, contexte,
+objectifs, planning, budget, rails, ruby, ruby on rails, python, java, javascript, typescript,
+php, laravel, django, symfony, react, react native, node js, next js, vue js, angular, flutter,
+kotlin, swift, mysql, postgresql, postgres, sqlite, redis, mongodb, mariadb, kubernetes,
+terraform, nginx, progressive web app, power bi, tableau, snowflake, databricks, bigquery,
+metabase, looker, heroku, vercel, netlify, cloudflare, supabase, firebase, sentry, grafana,
+datadog, jenkins, drive, meet, chat gpt, deepl, grammarly, fireflies, leexi, otter ai, webex,
+skype, pinterest, reddit, twitch, we transfer, codex, autocad, revit, sketchup,
+filemaker, cac 40, restaurant, hotel, magasin, store, grossiste, fournisseur, client
+""".split(","))
+SEPARATEUR_OUTILS = re.compile(r",|/|&|\bet\b")
+
+
+def invraisemblable(span: dict) -> bool:
+    """Vrai si la valeur ne peut pas etre une donnee du type annonce."""
+    v, etype = span["value"], span["type"]
+    motif = INVRAISEMBLABLES.get(etype)
+    if motif and motif.search(v):
+        return True
+    if etype == "COMPANY" and _norm(v) in MOTS_COURANTS:
+        return True
+    if etype in ("COMPANY", "URL"):
+        # « Outlook, Teams, Copilot » : une liste d'outils n'est pas un nom
+        noms = [n for n in SEPARATEUR_OUTILS.split(v) if n.strip()]
+        return len(noms) > 1 and all(est_outil(n) or _norm(n) in MOTS_COURANTS for n in noms)
+    return False
+
+
 def filtrer(spans: list[dict]) -> list[dict]:
-    """Retire les COMPANY qui sont des outils grand public."""
+    """Retire les outils grand public et ce qui ne peut pas etre une donnee."""
     return [s for s in spans
-            if not (s["type"] == "COMPANY" and est_outil(s["value"]))]
+            if not (s["type"] == "COMPANY" and est_outil(s["value"]))
+            and not invraisemblable(s)]

@@ -7,7 +7,7 @@
 
 use fancy_regex::{Regex, RegexBuilder};
 use serde::Deserialize;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashSet};
 use std::sync::OnceLock;
 
 const BRUT: &str = include_str!("donnees/regles.json");
@@ -43,6 +43,9 @@ struct Fichier {
     types_enumeration: Vec<String>,
     casse_suspecte: Entree,
     apres_montant: Entree,
+    invraisemblables: BTreeMap<String, Entree>,
+    mots_courants: Vec<String>,
+    separateur_outils: Entree,
     noirci_types: Vec<String>,
     noirci_confirme: BTreeMap<String, Entree>,
     jointures: String,
@@ -72,6 +75,10 @@ pub struct Regles {
     pub types_enumeration: Vec<String>,
     pub casse_suspecte: Regex,
     pub apres_montant: Regex,
+    /// valeurs qui ne peuvent pas etre une donnee, par type
+    pub invraisemblables: BTreeMap<String, Regex>,
+    pub mots_courants: HashSet<String>,
+    pub separateur_outils: Regex,
     pub noirci_types: Vec<String>,
     pub noirci_confirme: BTreeMap<String, Regex>,
     pub jointures: Vec<char>,
@@ -172,6 +179,13 @@ pub fn regles() -> &'static Regles {
             types_enumeration: f.types_enumeration,
             casse_suspecte: motif(&f.casse_suspecte),
             apres_montant: motif(&f.apres_montant),
+            invraisemblables: f
+                .invraisemblables
+                .iter()
+                .map(|(t, e)| (t.clone(), motif(e)))
+                .collect(),
+            mots_courants: f.mots_courants.into_iter().collect(),
+            separateur_outils: motif(&f.separateur_outils),
             noirci_types: f.noirci_types,
             noirci_confirme: f
                 .noirci_confirme

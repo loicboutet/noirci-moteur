@@ -35,7 +35,7 @@ except ImportError:
 os.environ.pop("NOIRCI_MODELE_NOM", None)
 
 from bench.detect import (gazetteer, ner_onnx, propagation,  # noqa: E402
-                          regex_layer, vocabulaire)
+                          regex_layer, tools_filter, vocabulaire)
 
 def dossier_modele():
     """Le nom du dossier du modele n'est ecrit qu'a UN endroit, la reference
@@ -80,6 +80,9 @@ def regles():
         "types_enumeration": _defaut(propagation.propagate_enumerations, "types"),
         "casse_suspecte": _motif(ner_onnx._MIXED_CASE),
         "apres_montant": _motif(vocabulaire._APRES_MONTANT),
+        "invraisemblables": {t: _motif(p) for t, p in tools_filter.INVRAISEMBLABLES.items()},
+        "mots_courants": sorted(tools_filter.MOTS_COURANTS),
+        "separateur_outils": _motif(tools_filter.SEPARATEUR_OUTILS),
         "noirci_types": sorted(ner_onnx.NOIRCI_TYPES),
         "noirci_confirme": {t: _motif(p) for t, p in ner_onnx.NOIRCI_CONFIRM.items()},
         "jointures": "".join(sorted(ner_onnx._JOIN_CHARS)),

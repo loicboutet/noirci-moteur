@@ -255,4 +255,6 @@ def detect_noirci(text: str) -> list[dict]:
             kept.append(s)
         elif s["type"] in NOIRCI_CONFIRM and NOIRCI_CONFIRM[s["type"]].search(s["value"]):
             kept.append(s)
-    return kept
+    # avant le decoupage : une fausse URL ne doit pas entamer le nom voisin
+    from bench.detect.tools_filter import invraisemblable
+    return [s for s in kept if not invraisemblable(s)]
