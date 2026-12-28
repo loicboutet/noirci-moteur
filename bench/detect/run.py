@@ -209,6 +209,7 @@ def _noirci(text):
     from bench.detect import gazetteer, ner_onnx, vocabulaire
     from bench.detect.propagation import (propagate, propagate_enumerations,
                                           propagate_exact)
+    from bench.detect.precision import preciser
     from bench.detect.tools_filter import filtrer
 
     spans = regex_layer.detect(text)
@@ -216,12 +217,14 @@ def _noirci(text):
     for s in spans:
         occupied.update(range(s["start"], s["end"]))
     # le vocabulaire local passe en premier : c'est une connaissance certaine
-    for source in (vocabulaire.detect(text), ner_onnx.detect_noirci(text),
-                   gazetteer.detect(text)):
+    indices = vocabulaire.detect(text) + ner_onnx.detect_noirci(text)
+    for source in (indices, gazetteer.detect(text)):
         for s in source:
             for piece in _clip(s, occupied, text):
                 occupied.update(range(piece["start"], piece["end"]))
                 spans.append(piece)
+    # avant la propagation : « Avril » rendu a « Jean Avril » doit l'ancrer
+    preciser(text, spans, indices)
     spans.extend(propagate(text, spans))
     spans.extend(propagate_exact(text, spans))
     spans.extend(propagate_enumerations(text, spans))
@@ -276,11 +279,16 @@ def main():
     ap = argparse.ArgumentParser(description="Detection + scoring sur un gold JSONL")
     ap.add_argument("gold")
     ap.add_argument("--detector", choices=DETECTORS, default="regex")
+    ap.add_argument("--avec-pays", action="store_true",
+                    help="garder les pays dans la reference (bench/harness/perimetre.py)")
     ap.add_argument("--out", help="fichier predictions JSONL (optionnel)")
     args = ap.parse_args()
 
     detector = DETECTORS[args.detector]
     gold = load_jsonl(args.gold)
+    if not args.avec_pays:
+        from bench.harness.perimetre import sans_pays
+        gold = {i: sans_pays(d) for i, d in gold.items()}
     preds = {
         doc_id: {"id": doc_id, "entities": detector(doc["text"])}
         for doc_id, doc in gold.items()

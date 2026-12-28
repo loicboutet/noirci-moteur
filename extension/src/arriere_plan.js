@@ -41,7 +41,15 @@ const lire = async (cle, defaut) => (await chrome.storage.local.get(cle))[cle] ?
 
 let secours = null;
 
+// les dates et les montants ordinaires restent en clair, sauf si la case de la
+// fenetre est cochee
 async function analyser(texte) {
+  const resultat = await detecter(texte);
+  if (!await lire("masquerDatesMontants", false)) resultat.spans = Noirci.sansDatesNiMontants(resultat.spans);
+  return resultat;
+}
+
+async function detecter(texte) {
   const vocabulaire = await lire("vocabulaire", "");
   try {
     return await moteur({ type: "analyser", texte, vocabulaire });

@@ -15,6 +15,13 @@
 
       <div class="bg-surface border border-lisere p-4 leading-loose whitespace-pre-wrap"><%# decoupe puis assemble : le texte du visiteur est echappe tel quel, chevrons compris. Colle aux balises : les espaces comptent %><%= safe_join(@resultat[:masque].split(/(\b[A-Z][A-Z_]*_\d+\b)/).map.with_index { |morceau, i| i.odd? ? tag.span(morceau, class: "jeton") : morceau }) %></div>
 
+      <% if @resultat[:en_clair].positive? %>
+        <p class="text-sm text-graphite" style="font-family: ui-sans-serif, system-ui, sans-serif;">
+          <%= @resultat[:en_clair] > 1 ? "#{@resultat[:en_clair]} dates ou montants laissés" : "1 date ou montant laissé" %> en clair.
+          Cochez la case au-dessus pour les masquer aussi.
+        </p>
+      <% end %>
+
       <% if @resultat[:entites].positive? %>
         <details class="text-sm">
           <summary class="cursor-pointer text-graphite" style="font-family: ui-sans-serif, system-ui, sans-serif;">

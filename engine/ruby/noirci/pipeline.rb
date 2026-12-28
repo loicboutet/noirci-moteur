@@ -6,6 +6,7 @@ require_relative "gazetteer"
 require_relative "propagation"
 require_relative "vocabulaire"
 require_relative "tools_filter"
+require_relative "precision"
 require_relative "anonymizer"
 
 # Port exact du detecteur « noirci » de bench/detect/run.py, celui dont les
@@ -41,8 +42,8 @@ module Noirci
 
       # le vocabulaire local passe avant le modele : c'est une connaissance
       # certaine, elle doit ancrer la propagation plutot que la subir
-      sources = [@vocabulaire.detect(text), ner_spans(text),
-                 Gazetteer.detect_cities(text)]
+      indices = @vocabulaire.detect(text) + ner_spans(text)
+      sources = [indices, Gazetteer.detect_cities(text)]
       sources.each do |source|
         source.each do |s|
           clip(s, occupied, chars, text).each do |piece|
@@ -51,6 +52,9 @@ module Noirci
           end
         end
       end
+
+      # avant la propagation : « Avril » rendu a « Jean Avril » doit l'ancrer
+      Precision.preciser(text, spans, indices)
 
       spans.concat(Propagation.persons(text, spans))
       spans.concat(Propagation.exact_mentions(text, spans))

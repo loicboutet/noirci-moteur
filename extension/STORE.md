@@ -16,7 +16,7 @@ Si vous cliquez sur « Masquer », les données sont remplacées par des jetons 
 
 Rien n'est masqué sans votre accord : vous voyez toujours ce que vous envoyez.
 
-Ce qui est repéré : noms de personnes et de sociétés, adresses, communes, adresses électroniques, téléphones, IBAN, SIRET, SIREN, TVA, numéros de sécurité sociale, cartes bancaires, clés d'API, dates, montants, adresses web.
+Ce qui est repéré : noms de personnes et de sociétés, adresses, communes, adresses électroniques, téléphones, IBAN, SIRET, SIREN, TVA, numéros de sécurité sociale, cartes bancaires, clés d'API, dates de naissance, adresses web. Les autres dates et les montants restent lisibles par défaut, parce que l'IA en a souvent besoin : une case permet de les masquer aussi.
 
 La reconnaissance des noms utilise un modèle français qui tourne dans votre navigateur. Vous le téléchargez une fois (188 Mo), à votre demande, et il sert ensuite hors connexion. Sans lui, coordonnées et identifiants sont quand même repérés, mais pas les noms : l'extension vous le dit.
 
@@ -36,7 +36,7 @@ Pseudonymiser, sur la machine de l'utilisateur, les textes destinés à un servi
 
 | Permission | Pourquoi |
 |---|---|
-| `storage` | Garder la table jeton / valeur (pour restaurer les réponses) et la liste des mots de l'utilisateur, sur sa machine. |
+| `storage` | Garder la table jeton / valeur (pour restaurer les réponses) la liste des mots de l'utilisateur et son réglage pour les dates et les montants, sur sa machine. |
 | `unlimitedStorage` | Conserver le modèle de 188 Mo en cache sans que le navigateur l'efface quand le disque se remplit. |
 | `contextMenus` | Entrée « Copier la sélection sans ses données personnelles » sur les sites de discussion pris en charge. |
 | `clipboardWrite` | Écrire ce texte masqué dans le presse-papiers, et le copier quand un champ de saisie refuse d'être modifié. |

@@ -9,7 +9,7 @@ use crate::detect::{self, Span};
 use crate::ner::Ner;
 use crate::texte::{self, Occupation, Points};
 use crate::vocabulaire::Vocabulaire;
-use crate::{communes, outils, propagation};
+use crate::{communes, outils, precision, propagation};
 
 #[derive(Default)]
 pub struct Pipeline {
@@ -53,17 +53,18 @@ impl Pipeline {
 
         // le vocabulaire local passe avant le modele : c'est une connaissance
         // certaine, elle doit ancrer la propagation plutot que la subir
-        let sources = [
-            self.vocabulaire.detecter(texte)?,
-            self.modele(texte),
-            communes::detecter(texte)?,
-        ];
-        for s in sources.into_iter().flatten() {
-            for morceau in decouper(texte, &s, &occupe) {
+        let mut indices = self.vocabulaire.detecter(texte)?;
+        indices.extend(self.modele(texte));
+        let villes = communes::detecter(texte)?;
+        for s in indices.iter().chain(&villes) {
+            for morceau in decouper(texte, s, &occupe) {
                 occupe.occuper(morceau.debut, morceau.fin);
                 spans.push(morceau);
             }
         }
+
+        // avant la propagation : « Avril » rendu a « Jean Avril » doit l'ancrer
+        precision::preciser(texte, &mut spans, &indices)?;
 
         let variantes = propagation::personnes(texte, &spans)?;
         spans.extend(variantes);

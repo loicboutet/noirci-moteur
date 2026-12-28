@@ -18,7 +18,7 @@ datasets:
   - HuggingFaceFW/fineweb-2
 ---
 
-# Noirci v15 : détection de données personnelles en français
+# Noirci v16 : détection de données personnelles en français
 
 Modèle de reconnaissance d'entités pour **pseudonymiser des documents
 français** avant de les envoyer à un LLM. ONNX int8, 186 Mo, sur processeur.
@@ -35,23 +35,25 @@ masqués**. Masquer « Jean » dans « Jean Dupont » compte comme une fuite.
 
 | Jeu | Données | Fuite | Dont personnes | Masqué en trop |
 |---|---|---|---|---|
-| Décisions de justice et comptes rendus médicaux | 1 828 | **1,9 %** | 0,8 % | 26,3 % |
-| Messages courts, formats du monde entier | 1 240 | **5,4 %** | 1,9 % | 39,3 % |
-| Documents financiers | 2 058 | **12,3 %** | 16,0 % | 39,6 % |
-| Annonces légales et documents d'entreprise | 657 | **0,0 %** | 0,0 % | 6,5 % |
-| Phrases de Wikipédia | 2 703 | **3,0 %** | 0,5 % | 16,3 % |
+| Décisions de justice et comptes rendus médicaux | 1 826 | **1,8 %** | 0,6 % | 20,9 % |
+| Messages courts, formats du monde entier | 1 230 | **6,4 %** | 1,3 % | 40,0 % |
+| Documents financiers | 2 058 | **10,0 %** | 14,8 % | 41,3 % |
+| Annonces légales et documents d'entreprise | 657 | **0,0 %** | 0,0 % | 4,5 % |
+| Phrases de Wikipédia | 2 362 | **3,2 %** | 0,6 % | 17,6 % |
+| Pages professionnelles du web | 619 | **7,9 %** | 1,1 % | 26,5 % |
 
-- **Décisions de justice et comptes rendus médicaux** : 355 extraits de vrais documents français (noms fictifs réinsérés), annotés par des humains dans le projet européen MAPA. D'autres documents de cette collection ont servi à entraîner le modèle ; entraîné sans eux, il laisse passer 2,8 %.
+- **Décisions de justice et comptes rendus médicaux** : 355 extraits de vrais documents français (noms fictifs réinsérés), annotés par des humains dans le projet européen MAPA. D'autres documents de cette collection ont servi à entraîner le modèle (la version 15, entraînée sans eux, laissait passer 2,8 % au lieu de 1,9).
 - **Messages courts, formats du monde entier** : 500 messages synthétiques en français du jeu french-pii-eval, écrits par d'autres : mots de passe, comptes, téléphones et adresses étrangers. Le jeu le plus éloigné de nos documents habituels.
 - **Documents financiers** : 352 documents synthétiques du jeu Gretel (contrats, relevés, fichiers d'échange). Notre plus mauvais résultat, en partie parce que ce jeu compte comme noms des mots comme « Veuillez » ou « Le Freelance », et comme dates des heures et des durées que Noirci laisse en clair. Sa partie apprentissage a servi à l'entraînement.
 - **Annonces légales et documents d'entreprise** : 60 annonces BODACC et 20 documents rédigés à la main, notre propre jeu. Il ressemble à ce que le modèle a appris : à lire comme un contrôle, pas comme une preuve.
 - **Phrases de Wikipédia** : 1 700 phrases, hors du monde de l'entreprise. D'autres phrases de la même source ont servi à l'entraînement.
+- **Pages professionnelles du web** : 100 vraies pages professionnelles tirées du web, jamais vues par le modèle, annotées par deux IA indépendantes puis arbitrées. Beaucoup parlent de logiciels peu connus : Noirci les masque dans le doute, ce que ce jeu compte comme masqué en trop.
 
 ## Résultats, modèle seul
 
 | Modèle | Justice et médical | Messages courts | Financier |
 |---|---|---|---|
-| **Noirci v15** | 2,2 % | 5,7 % | 11,9 % |
+| **Noirci v16** | 2,0 % | 7,7 % | 9,2 % |
 | nym-pii-multilingual | 6,7 % | 6,9 % | 29,7 % |
 | bardsai eu-pii v3 | 8,3 % | 8,1 % | 35,3 % |
 | GLiNER2 PII | 12,4 % | 13,4 % | 25,6 % |
@@ -63,12 +65,26 @@ masqués**. Masquer « Jean » dans « Jean Dupont » compte comme une fuite.
 | tabularis eu-pii-safeguard | 65,9 % | 14,7 % | 65,0 % |
 | camembert-pii-fr-v2 | 90,2 % | 1,0 % * | 59,6 % |
 
+- Un pays ou une région seuls n'identifient personne : Noirci les laisse en clair, et nous les retirons de la référence de chaque jeu. La comparaison des modèles seuls garde les jeux d'origine, pays compris.
 - « Masqué en trop » est la part du texte masqué que le jeu n'avait pas annotée. Ce n'est pas toujours une erreur : ces jeux ne signalent pas les montants, les références ou certaines dates, que Noirci masque exprès.
 - Plusieurs de ces modèles ne cherchent pas les noms d'organisations, ou visent surtout l'anglais. Ils sont pénalisés ici pour ce qu'ils n'ont jamais prétendu faire : la conclusion est « meilleur pour des documents français », pas « meilleur dans l'absolu ».
-- Nous avons un avantage sur la première et la troisième colonne : d'autres documents des mêmes collections ont servi à l'entraînement de Noirci. Entraîné sans ceux de la première, il y laisse passer 3,1 %, toujours devant, mais en masquant davantage.
+- Nous avons un avantage sur la première et la troisième colonne : d'autres documents des mêmes collections ont servi à l'entraînement de Noirci. La version 15 entraînée sans ceux de la première y laissait passer 3,1 % au lieu de 2,2. Sur les messages courts, un autre modèle fait mieux que nous.
 - \* Ce modèle a été entraîné sur la partie apprentissage du jeu des messages courts, d'où son score. Chaque modèle est lancé avec ses réglages par défaut et un décodage simple ; ses auteurs feraient peut-être mieux.
 
-## Ce qui change depuis la v14
+## Ce qui change depuis la v15
+
+- La v15 masquait trop. Une zone sur laquelle l'ancien modèle et le grand modèle
+  n'étaient pas d'accord ne comptait ni juste ni fausse à l'entraînement : elle
+  n'a jamais été corrigée sur « prochain », « 14h30 » ou un nombre nu. Ces zones
+  ont été relues une à une dans leur texte.
+- 9 000 autres pages professionnelles du web et 7 000 textes de travail générés
+  (comptes rendus, spécifications, tickets), dont un quart sans aucune donnée.
+- Un produit ou un projet propre à un client se masque ; un outil que tout le
+  monde utilise reste en clair, comme un pays seul.
+- Les poids sont la moyenne de deux entraînements. La prudence passe de 2 à 3.
+- Recul connu : adresses étrangères et messages très courts.
+
+## Ce qui changeait déjà avec la v15
 
 - 9 000 paragraphes réels du web français et 3 500 courriers générés, annotés
   par un grand modèle ouvert (Qwen3.6-35B-A3B). Là où nos anciens modèles et

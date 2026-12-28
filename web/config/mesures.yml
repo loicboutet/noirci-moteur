@@ -11,56 +11,62 @@ depot_public: true
 liens:
   depot: https://github.com/loicboutet/noirci-moteur
   # Hugging Face sert encore la v14 : remettre https://huggingface.co/5000dev/noirci
-  # quand la v15 y sera publiee.
+  # quand la v16 y sera publiee.
   modele: /telechargements
   jeu_de_mesures: https://huggingface.co/datasets/5000dev/noirci-bench
 
-date: "23 décembre 2026"
+date: "24 décembre 2026"
 
 modele:
-  version: "v15"
+  version: "v16"
   taille: "188 Mo"
 
 # Pipeline complet, celui du site et de la ligne de commande.
 jeux:
   - nom: "Décisions de justice et comptes rendus médicaux"
-    nature: "355 extraits de vrais documents français (noms fictifs réinsérés), annotés par des humains dans le projet européen MAPA. D'autres documents de cette collection ont servi à entraîner le modèle ; entraîné sans eux, il laisse passer 2,8 %."
-    entites: "1 828"
-    fuite: "1,9 %"
-    personnes: "0,8 %"
-    sur_masquage: "26,3 %"
+    nature: "355 extraits de vrais documents français (noms fictifs réinsérés), annotés par des humains dans le projet européen MAPA. D'autres documents de cette collection ont servi à entraîner le modèle (la version 15, entraînée sans eux, laissait passer 2,8 % au lieu de 1,9)."
+    entites: "1 826"
+    fuite: "1,8 %"
+    personnes: "0,6 %"
+    sur_masquage: "20,9 %"
   - nom: "Messages courts, formats du monde entier"
     nature: "500 messages synthétiques en français du jeu french-pii-eval, écrits par d'autres : mots de passe, comptes, téléphones et adresses étrangers. Le jeu le plus éloigné de nos documents habituels."
-    entites: "1 240"
-    fuite: "5,4 %"
-    personnes: "1,9 %"
-    sur_masquage: "39,3 %"
+    entites: "1 230"
+    fuite: "6,4 %"
+    personnes: "1,3 %"
+    sur_masquage: "40,0 %"
   - nom: "Documents financiers"
     nature: "352 documents synthétiques du jeu Gretel (contrats, relevés, fichiers d'échange). Notre plus mauvais résultat, en partie parce que ce jeu compte comme noms des mots comme « Veuillez » ou « Le Freelance », et comme dates des heures et des durées que Noirci laisse en clair. Sa partie apprentissage a servi à l'entraînement."
     entites: "2 058"
-    fuite: "12,3 %"
-    personnes: "16,0 %"
-    sur_masquage: "39,6 %"
+    fuite: "10,0 %"
+    personnes: "14,8 %"
+    sur_masquage: "41,3 %"
   - nom: "Annonces légales et documents d'entreprise"
     nature: "60 annonces BODACC et 20 documents rédigés à la main, notre propre jeu. Il ressemble à ce que le modèle a appris : à lire comme un contrôle, pas comme une preuve."
     entites: "657"
     fuite: "0,0 %"
     personnes: "0,0 %"
-    sur_masquage: "6,5 %"
+    sur_masquage: "4,5 %"
   - nom: "Phrases de Wikipédia"
     nature: "1 700 phrases, hors du monde de l'entreprise. D'autres phrases de la même source ont servi à l'entraînement."
-    entites: "2 703"
-    fuite: "3,0 %"
-    personnes: "0,5 %"
-    sur_masquage: "16,3 %"
+    entites: "2 362"
+    fuite: "3,2 %"
+    personnes: "0,6 %"
+    sur_masquage: "17,6 %"
+  - nom: "Pages professionnelles du web"
+    nature: "100 vraies pages professionnelles tirées du web, jamais vues par le modèle, annotées par deux IA indépendantes puis arbitrées. Beaucoup parlent de logiciels peu connus : Noirci les masque dans le doute, ce que ce jeu compte comme masqué en trop."
+    entites: "619"
+    fuite: "7,9 %"
+    personnes: "1,1 %"
+    sur_masquage: "26,5 %"
 
-note_sur_masquage: "« Masqué en trop » est la part du texte masqué que le jeu n'avait pas annotée. Ce n'est pas toujours une erreur : ces jeux ne signalent pas les montants, les références ou certaines dates, que Noirci masque exprès."
+note_sur_masquage: "« Masqué en trop » est la part du texte masqué que le jeu n'avait pas annotée. Ce n'est pas toujours une erreur : ces jeux ne signalent pas les montants, les références ou certaines dates, que Noirci masque exprès. Un pays ou une région seuls n'identifient personne : Noirci les laisse en clair, et nous les retirons de la référence de chaque jeu. Ces chiffres sont mesurés avec les dates et les montants masqués, comme le font l'API et la ligne de commande. L'essai du site et l'extension les laissent en clair, sauf si vous cochez la case."
 
 # Chaque modele seul, meme outil de mesure, memes documents.
 comparaison:
   colonnes: ["Justice et médical", "Messages courts", "Financier"]
   lignes:
-    - { nom: "Noirci v15", fuites: ["2,2 %", "5,7 %", "11,9 %"], noirci: true }
+    - { nom: "Noirci v16", fuites: ["2,0 %", "7,7 %", "9,2 %"], noirci: true }
     - { nom: "nym-pii-multilingual", fuites: ["6,7 %", "6,9 %", "29,7 %"] }
     - { nom: "bardsai eu-pii v3", fuites: ["8,3 %", "8,1 %", "35,3 %"] }
     - { nom: "GLiNER2 PII", fuites: ["12,4 %", "13,4 %", "25,6 %"] }
@@ -73,11 +79,11 @@ comparaison:
     - { nom: "camembert-pii-fr-v2", fuites: ["90,2 %", "1,0 % *", "59,6 %"] }
   lecture:
     - "Plusieurs de ces modèles ne cherchent pas les noms d'organisations, ou visent surtout l'anglais. Ils sont pénalisés ici pour ce qu'ils n'ont jamais prétendu faire : la conclusion est « meilleur pour des documents français », pas « meilleur dans l'absolu »."
-    - "Nous avons un avantage sur la première et la troisième colonne : d'autres documents des mêmes collections ont servi à l'entraînement de Noirci. Entraîné sans ceux de la première, il y laisse passer 3,1 %, toujours devant, mais en masquant davantage."
+    - "Nous avons un avantage sur la première et la troisième colonne : d'autres documents des mêmes collections ont servi à l'entraînement de Noirci. La version 15 entraînée sans ceux de la première y laissait passer 3,1 % au lieu de 2,2. Sur les messages courts, un autre modèle fait mieux que nous."
     - "* Ce modèle a été entraîné sur la partie apprentissage du jeu des messages courts, d'où son score. Chaque modèle est lancé avec ses réglages par défaut et un décodage simple ; ses auteurs feraient peut-être mieux."
 
 limites:
-  sur_masquage: "Noirci préfère masquer trop que trop peu : une date anodine, un nom de région, une institution peuvent être remplacés. Les heures, les durées, les jours seuls et les sigles courants restent en clair. Ça gêne parfois la réponse de l'IA, sans rien exposer."
+  sur_masquage: "Noirci préfère masquer trop que trop peu : une date anodine, un logiciel peu connu, une institution peuvent être remplacés. Les heures, les durées, les jours seuls, les pays et les sigles courants restent en clair. Ça gêne parfois la réponse de l'IA, sans rien exposer."
 
 outils:
   chargement_modele: "Environ une seconde"

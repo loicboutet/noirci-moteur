@@ -212,6 +212,7 @@
 
   chrome.storage.local.get("table").then((r) => { table = r.table || {}; planifier(); });
   chrome.storage.onChanged.addListener((changements) => {
+    if (changements.masquerDatesMontants) analyse = null;     // a verifier de nouveau
     if (changements.table) { table = changements.table.newValue || {}; planifier(); }
   });
 

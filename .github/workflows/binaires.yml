@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 env:
-  HF: https://noirci.fr/telechargements/modele/v15
+  HF: https://noirci.fr/telechargements/modele/v16
 
 jobs:
   # La reference Python n'a pas derive des vecteurs figes, et Ruby les suit.

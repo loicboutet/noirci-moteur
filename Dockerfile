@@ -21,8 +21,7 @@ ARG RUBY_VERSION=3.3.3
 
 # --------------------------------------------------------------- modele
 # Deux provenances. Le deploiement depose le modele dans modele-ci/ (joint a
-# une release du depot) : une nouvelle version part en ligne sans attendre sa
-# publication sur Hugging Face. Sans ce dossier, on prend la version publique.
+# une release du depot). Sans ce dossier, on prend la version que sert noirci.fr.
 # L'empreinte est verifiee dans les deux cas : un modele n'est pas une
 # dependance qu'on laisse changer sous nos pieds.
 FROM docker.io/library/debian:bookworm-slim AS modele
@@ -30,10 +29,10 @@ RUN apt-get update -qq && apt-get install -y --no-install-recommends curl ca-cer
     rm -rf /var/lib/apt/lists/*
 COPY LICENSE modele.sha256 modele-ci* /local/
 WORKDIR /modele
-ARG HF=https://huggingface.co/5000dev/noirci/resolve/main
+ARG MODELE_URL=https://noirci.fr/telechargements/modele/v16
 RUN set -e; for f in model_int8.onnx tokenizer.json config.json; do \
       if [ -s "/local/$f" ]; then cp "/local/$f" "$f"; \
-      else curl -fsSL -o "$f" "$HF/onnx/$f"; fi; \
+      else curl -fsSL -o "$f" "$MODELE_URL/$f"; fi; \
     done; sha256sum -c /local/modele.sha256
 
 # --------------------------------------------------------------- binaire

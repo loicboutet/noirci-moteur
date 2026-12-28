@@ -50,6 +50,20 @@ class ParcoursTest < ActionDispatch::IntegrationTest
     assert_no_match(/Claire Baudry/, response.body.split("Voir la correspondance").first)
   end
 
+  test "l'essai laisse les dates et les montants en clair, sauf si la case est cochee" do
+    texte = "Claire Baudry, née le 12/03/1975, règle 25 000 € le 14/11/2026."
+    post essai_path, params: { texte: texte }, as: :turbo_stream
+    visible = response.body.split("Voir la correspondance").first
+    assert_match "25 000 €", visible
+    assert_match "14/11/2026", visible
+    assert_no_match "12/03/1975", visible, "une date de naissance reste masquee"
+    assert_match "2 dates ou montants laissés en clair", visible
+
+    post essai_path, params: { texte: texte, dates_montants: "1" }, as: :turbo_stream
+    visible = response.body.split("Voir la correspondance").first
+    assert_no_match(/25 000 €|14\/11\/2026|12\/03\/1975|laissés en clair/, visible)
+  end
+
   test "l'essai refuse un texte trop long plutot que de le tronquer" do
     post essai_path, params: { texte: "a " * 2_000 }, as: :turbo_stream
     assert_response :success

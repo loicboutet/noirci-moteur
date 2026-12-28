@@ -34,6 +34,13 @@
               maxlength: EssaisController::PLAFOND,
               placeholder: "Collez ici un extrait de mail, de contrat ou de compte rendu…",
               value: "Bonjour Claire,\n\nSuite à notre rendez-vous du 17 juin, je confirme le devis de 25 000 € pour la Verrerie Delaunay.\n\nClaire Baudry suit le dossier, vous pouvez la joindre au 06 12 34 56 78 ou sur c.baudry@verrerie-delaunay.fr.\n\nNos bureaux : 12-14 rue des Lilas, 69003 Lyon." %>
+        <label class="flex items-start gap-3 py-1 cursor-pointer" style="font-family: ui-sans-serif, system-ui, sans-serif;">
+          <%= f.check_box :dates_montants, { class: "mt-1 size-4 shrink-0 accent-carmin" }, "1", nil %>
+          <span class="text-sm">
+            Masquer aussi les dates et les montants
+            <span class="block text-graphite">Sans cette case, un prix de contrat reste lisible. Les dates de naissance reconnues sont toujours masquées.</span>
+          </span>
+        </label>
         <div class="flex items-center gap-4 flex-wrap">
           <%= f.submit "Anonymiser ce texte", class: "bouton", data: { turbo_submits_with: "Analyse…" } %>
           <span class="text-sm text-graphite" style="font-family: ui-sans-serif, system-ui, sans-serif;">
@@ -141,6 +148,7 @@ curl -X POST <%= adresse_officielle %>/v1/anonymize \
     <p class="text-sm text-graphite">
       Le corps peut être envoyé en formulaire, comme ici, ou en JSON.
       <%= nombre(Moteur::TEXTE_MAX) %> caractères au maximum par appel.
+      L'API masque aussi les dates et les montants.
     </p>
 
     <div class="flex gap-4 flex-wrap items-center">

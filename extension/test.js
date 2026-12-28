@@ -180,6 +180,15 @@ cas("avec un modele : noms, societes, propagation et enumerations", async () => 
     ["PERSON:Claire Baudry", "PERSON:BAUDRY", "COMPANY:Vernet", "COMPANY:Sorelia", "COMPANY:Kalimbo"]);
 });
 
+cas("dates et montants en clair par defaut, jamais une naissance ni un nom", async () => {
+  const texte = "Jean Avril, né à Lyon (69) le 12/03/1975, règle 4 200 € le 14/11/2026, 12 rue du 8 mai 1945.";
+  const r = await N.analyser(texte, faux({ Jean: "B-PERSON", Avril: "I-PERSON" }));
+  const { texte: masque } = N.remplacer(texte, N.sansDatesNiMontants(r.spans));
+  for (const clair of ["4 200 €", "14/11/2026"]) assert.ok(masque.includes(clair), masque);
+  for (const secret of ["Avril", "1975", "8 mai"]) assert.ok(!masque.includes(secret), masque);
+  assert.ok(!/4 200|14\/11/.test(N.remplacer(texte, r.spans).texte));
+});
+
 cas("un outil grand public n'est pas une societe a masquer", async () => {
   const r = await N.analyser("Envoyez le lien Zoom.", faux({ Zoom: "B-COMPANY" }));
   assert.equal(r.spans.length, 0);

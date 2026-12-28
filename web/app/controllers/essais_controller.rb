@@ -17,8 +17,9 @@ class EssaisController < ApplicationController
     return rendre_limite("Collez un texte pour voir ce que ça donne.") if texte.strip.empty?
     return rendre_limite("L'essai est limité à #{PLAFOND} caractères. L'API, non.") if texte.length > PLAFOND
 
-    masque, table = Moteur.instance.pseudonymiser(texte)
-    @resultat = { masque: masque, entites: table.tokens.size,
+    dates_montants = ActiveModel::Type::Boolean.new.cast(params[:dates_montants])
+    masque, table, en_clair = Moteur.instance.essayer(texte, dates_montants: dates_montants)
+    @resultat = { masque: masque, entites: table.tokens.size, en_clair: en_clair,
                   mots: Consommation.compter_mots(texte),
                   correspondances: table.tokens.sort_by { |jeton, _| jeton } }
     render :create

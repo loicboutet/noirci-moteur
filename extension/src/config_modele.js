@@ -4,14 +4,14 @@
 // l'empreinte sha256 de chaque fichier sont verifiees apres telechargement.
 // Calcul : sha256sum model_int8.onnx tokenizer.json config.json
 const NoirciModele = {
-  nom: "noirci-pii-v15",
+  nom: "noirci-pii-v16",
   // adresse versionnee : une extension deja installee garde SON modele
-  url: "https://noirci.fr/telechargements/modele/v15/",
+  url: "https://noirci.fr/telechargements/modele/v16/",
   fichiers: {
     poids: {
       nom: "model_int8.onnx",
-      taille: 186220652,
-      sha256: "d33d2c7bc84925dc3814310e2516a7d67778eddf4e49efee61545bde370ac31d",
+      taille: 186220633,
+      sha256: "75836e1bd4e43a4a62c594724617f57b8d07d940e3705306cfb270c9356f69e8",
     },
     tokeniseur: {
       nom: "tokenizer.json",

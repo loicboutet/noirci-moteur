@@ -474,6 +474,45 @@
   const filtrer = (spans) => spans.filter((s) =>
     !(s.type === "COMPANY" && estOutil(s.valeur)) && !invraisemblable(s));
 
+  // --- vrai type des dates et des montants (bench/detect/precision.py) -----
+
+  const typesEnClair = new Set(M.typesEnClair);
+  const naissance = P.motif(M.naissance[0], M.naissance[1], "");
+  const voie = P.motif(M.voie[0], M.voie[1], "");
+  const numero = P.motif(M.numero[0], M.numero[1], "");
+
+  function typePrecis(texte, span, indices) {
+    for (const i of indices) {
+      if (typesEnClair.has(i.type)) continue;
+      if (i.type === "DATE_BIRTH") {
+        if (span.type === "DATE" && i.debut < span.fin && span.debut < i.fin) return "DATE_BIRTH";
+      } else if (i.debut <= span.debut && span.fin <= i.fin &&
+        // un type que le filtre final rejetterait ferait perdre le span
+        filtrer([{ ...span, type: i.type }]).length) return i.type;
+    }
+    if (span.type === "AMOUNT" && numero.test(span.valeur)) return "REF";
+    const avant = texte.slice(Math.max(0, span.debut - M.naissanceFenetre), span.debut);
+    if (span.type !== "DATE") return null;
+    if (naissance.test(avant)) return "DATE_BIRTH";
+    return voie.test(avant) ? "ADDRESS" : null;
+  }
+
+  function preciser(texte, spans, indices) {
+    const corriges = new Map();
+    for (const s of spans) {
+      const type = typesEnClair.has(s.type) && typePrecis(texte, s, indices);
+      if (!type) continue;
+      s.type = type;
+      if (!corriges.has(s.valeur)) corriges.set(s.valeur, type);
+    }
+    // la meme valeur ailleurs dans le document est la meme donnee
+    for (const s of spans) if (typesEnClair.has(s.type)) s.type = corriges.get(s.valeur) || s.type;
+    return [];
+  }
+
+  // les dates et les montants ordinaires, laisses en clair sauf demande
+  const sansDatesNiMontants = (spans) => spans.filter((s) => !typesEnClair.has(s.type));
+
   // --- assemblage ----------------------------------------------------------
 
   const trier = (spans) => spans.sort((a, b) => a.debut - b.debut);
@@ -536,14 +575,14 @@
     const pris = occupation(spans);
     const duModele = yield texte;
     // le vocabulaire passe avant le modele : c'est une connaissance certaine
-    const sources = [
-      proteger(erreurs, "vocabulaire", () => coucheVocabulaire(texte)),
-      duModele === null
+    const indices = [
+      ...proteger(erreurs, "vocabulaire", () => coucheVocabulaire(texte)),
+      ...(duModele === null
         ? proteger(erreurs, "civilités", () => coucheCivilite(texte))
         // avant le decoupage : une fausse URL ne doit pas entamer le nom voisin
-        : duModele.filter((s) => !invraisemblable(s)),
-      proteger(erreurs, "communes", () => coucheCommunes(texte)),
+        : duModele.filter((s) => !invraisemblable(s))),
     ];
+    const sources = [indices, proteger(erreurs, "communes", () => coucheCommunes(texte))];
     for (const source of sources) {
       for (const s of source) {
         for (const morceau of decouper(s, pris, texte)) {
@@ -553,6 +592,8 @@
       }
     }
     const ajouter = (couche, calcul) => spans.push(...proteger(erreurs, couche, calcul));
+    // avant la propagation : « Avril » rendu a « Jean Avril » doit l'ancrer
+    ajouter("types", () => preciser(texte, spans, indices));
     ajouter("propagation", () => propagerPersonnes(texte, spans));
     ajouter("propagation", () => propagerExact(texte, spans));
     ajouter("énumérations", () => propagerEnumerations(texte, spans));
@@ -673,7 +714,7 @@
   const masquer = (texte, table) => remplacer(texte, detecter(texte), table);
 
   const Noirci = {
-    configurer, analyser, analyserSansModele, detecter, masquer, remplacer, restaurer,
+    configurer, analyser, analyserSansModele, detecter, masquer, remplacer, restaurer, sansDatesNiMontants,
   };
   globalThis.Noirci = Noirci;
   if (typeof module !== "undefined") module.exports = Noirci;

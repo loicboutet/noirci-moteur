@@ -24,6 +24,16 @@ class Moteur
     Noirci.pseudonymize(texte, detecter(texte), table: Noirci::Table.new, types: types)
   end
 
+  # Decision #4400 (28/12/2026) : l'essai laisse en clair les dates et les
+  # montants ordinaires, sauf demande. L'API, elle, masque toujours tout.
+  # Rend aussi le nombre de valeurs laissees en clair.
+  def essayer(texte, dates_montants:)
+    clairs, masques = detecter(texte).partition do |s|
+      !dates_montants && Noirci::Precision::TYPES_EN_CLAIR.include?(s[:type])
+    end
+    [ *Noirci.pseudonymize(texte, masques, table: Noirci::Table.new), clairs.size ]
+  end
+
   def restaurer(texte, table) = Noirci.restore(texte, table)
 
   def disponible? = MODELE.exist?

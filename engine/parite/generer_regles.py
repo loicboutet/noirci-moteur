@@ -34,7 +34,7 @@ except ImportError:
 # les regles versionnees portent le modele PAR DEFAUT, pas celui du poste
 os.environ.pop("NOIRCI_MODELE_NOM", None)
 
-from bench.detect import (gazetteer, ner_onnx, propagation,  # noqa: E402
+from bench.detect import (gazetteer, ner_onnx, precision, propagation,  # noqa: E402
                           regex_layer, tools_filter, vocabulaire)
 
 def dossier_modele():
@@ -83,6 +83,11 @@ def regles():
         "invraisemblables": {t: _motif(p) for t, p in tools_filter.INVRAISEMBLABLES.items()},
         "mots_courants": sorted(tools_filter.MOTS_COURANTS),
         "separateur_outils": _motif(tools_filter.SEPARATEUR_OUTILS),
+        "types_en_clair": list(precision.TYPES_EN_CLAIR),
+        "naissance": _motif(precision.NAISSANCE),
+        "naissance_fenetre": precision.FENETRE_NAISSANCE,
+        "voie": _motif(precision.VOIE),
+        "numero": _motif(precision.NUMERO),
         "noirci_types": sorted(ner_onnx.NOIRCI_TYPES),
         "noirci_confirme": {t: _motif(p) for t, p in ner_onnx.NOIRCI_CONFIRM.items()},
         "jointures": "".join(sorted(ner_onnx._JOIN_CHARS)),

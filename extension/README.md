@@ -22,6 +22,11 @@ Sans le modèle (188 Mo, téléchargé à la demande), seuls les motifs, les
 communes et les noms précédés d'une civilité sont pris, et l'extension
 affiche que les noms ne sont pas masqués.
 
+Les dates et les montants sont détectés mais restent en clair, sauf si la case
+de la fenêtre est cochée. Une date de naissance reconnue, un nom de personne
+ou de rue qui contient une date sont toujours masqués (`preciser` dans
+`src/moteur.js`).
+
 ## Construire et charger
 
 ```bash

@@ -145,6 +145,13 @@ async function fichierFalsifie() {
   mesures.premier_masquage_s = (Date.now() - depart) / 1000;
   for (const mot of NOMS) assert.ok(!masque.includes(mot), `${mot} : ${masque}`);
   const e = await etat(page);
+  for (const clair of ["4 200 €", "12 mars 2027"]) assert.ok(masque.includes(clair), `${clair} : ${masque}`);
+  await page.check("#dates-montants");
+  const complet = await masquer(page, TEXTE);
+  assert.ok(!/4 200|12 mars/.test(complet), complet);
+  await capture(page, "fenetre-dates-montants");
+  await page.uncheck("#dates-montants");
+  etape("dates et montants en clair, masques quand la case est cochee");
   Object.assign(mesures, { moteur: e.moteur, fils: e.fils, chargement_ms: e.tempsChargement, inference_texte_court_ms: e.dernierTemps });
   await page.click("#bloc-restaurer summary");
   await page.fill("#reponse", masque);

@@ -94,6 +94,12 @@
     $("inconnus").textContent = `Jetons inconnus, laissés tels quels : ${r.inconnus.join(", ")}`;
   });
 
+  chrome.storage.local.get("masquerDatesMontants").then((r) => {
+    $("dates-montants").checked = Boolean(r.masquerDatesMontants);
+  });
+  $("dates-montants").addEventListener("change", () =>
+    chrome.storage.local.set({ masquerDatesMontants: $("dates-montants").checked }));
+
   chrome.storage.local.get("vocabulaire").then((r) => { $("vocabulaire").value = r.vocabulaire || ""; });
   $("vocabulaire").addEventListener("input", () =>
     chrome.storage.local.set({ vocabulaire: $("vocabulaire").value }));

@@ -26,6 +26,11 @@
   <section aria-labelledby="titre-essai">
     <h2 id="titre-essai">Masquer un texte</h2>
     <textarea id="entree" rows="5" placeholder="Collez votre texte ici"></textarea>
+    <label class="case">
+      <input id="dates-montants" type="checkbox">
+      <span>Masquer aussi les dates et les montants
+        <small>Sans cette case, un prix de contrat reste lisible, ici et sur les sites d'IA. Les dates de naissance reconnues sont toujours masquées.</small></span>
+    </label>
     <button id="masquer" type="button" class="principal">Masquer</button>
     <div id="resultat" hidden>
       <p id="bilan" class="etat"></p>

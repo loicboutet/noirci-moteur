@@ -22,6 +22,7 @@ mod mcp;
 mod ner;
 mod outils;
 mod pipeline;
+mod precision;
 mod prive;
 mod propagation;
 mod regles;

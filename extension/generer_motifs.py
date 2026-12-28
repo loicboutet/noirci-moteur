@@ -16,7 +16,7 @@ RACINE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RACINE))
 sys.dont_write_bytecode = True
 
-from bench.detect import gazetteer, ner_onnx, propagation  # noqa: E402
+from bench.detect import gazetteer, ner_onnx, precision, propagation  # noqa: E402
 from bench.detect import regex_layer, tools_filter, vocabulaire  # noqa: E402
 
 
@@ -40,6 +40,11 @@ DONNEES = {
     "invraisemblables": {t: motif(p) for t, p in tools_filter.INVRAISEMBLABLES.items()},
     "motsCourants": sorted(tools_filter.MOTS_COURANTS),
     "separateurOutils": motif(tools_filter.SEPARATEUR_OUTILS),
+    "typesEnClair": list(precision.TYPES_EN_CLAIR),
+    "naissance": motif(precision.NAISSANCE),
+    "naissanceFenetre": precision.FENETRE_NAISSANCE,
+    "voie": motif(precision.VOIE),
+    "numero": motif(precision.NUMERO),
     "typesNer": sorted(ner_onnx.NOIRCI_TYPES),
     "confirmationNer": {t: motif(p) for t, p in ner_onnx.NOIRCI_CONFIRM.items()},
     "jointures": "".join(sorted(ner_onnx._JOIN_CHARS)),

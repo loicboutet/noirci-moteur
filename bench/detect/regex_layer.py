@@ -98,11 +98,13 @@ _p("REF", r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b",
 # masquer une date non personnelle est benin, la rater ne l'est pas.
 _MOIS = ("janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|"
          "septembre|octobre|novembre|décembre|decembre")
-_p("DATE", r"\b\d{1,2}[/.]\d{1,2}[/.]\d{2,4}\b")
+# jour et mois possibles seulement : « 14.0.3560 » est une version
+_JJ, _MM = r"(?:0?[1-9]|[12]\d|3[01])", r"(?:0?[1-9]|1[0-2])"
+_p("DATE", rf"\b(?:{_JJ}[/.]{_MM}|{_MM}[/.]{_JJ})[/.]\d{{2,4}}\b")
 # dates sans annee "12/07" (contexte le/du/au) et mois anglais (titres de
 # reunions exportees) — audit emails 2026-07-29
-_p("DATE", r"\b\d{1,2}/\d{1,2}\b")
-_p("DATE", r"\b\d{1,2}\.\d{1,2}\b", context=r"\ble\b|\bdu\b|\bau\b|\bdès\b|avant|depuis|jusqu")
+_p("DATE", rf"\b(?!24/7\b){_JJ}/{_MM}\b(?!/)")
+_p("DATE", rf"\b{_JJ}\.(?:0[1-9]|1[0-2])\b(?!\.\d)", context=r"\ble\b|\bdu\b|\bau\b|\bdès\b|avant|depuis|jusqu")
 _MOIS_EN = "January|February|March|April|May|June|July|August|September|October|November|December"
 # date ISO, avec ou sans l'heure : « 2018-05-24 », « 2025-01-31T08:15:00Z »
 _p("DATE", r"\b(?:19|20)\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])"
@@ -118,7 +120,7 @@ _p("DATE", rf"\b\d{{1,2}}(?:er)? (?:{_MOIS}) \d{{4}}\b", flags=re.IGNORECASE)
 _p("DATE", rf"\b\d{{1,2}}(?:er)? (?:{_MOIS})\b", flags=re.IGNORECASE)
 _p("DATE", rf"\b\d{{1,2}} ?[-–—] ?\d{{1,2}} (?:{_MOIS})\b", flags=re.IGNORECASE)
 _p("DATE", rf"\b(?:{_MOIS})\b", flags=re.IGNORECASE)
-_p("DATE", r"(?<![-/\w])(?:19|20)\d{2}(?![-/\d])")
+_p("DATE", r"(?<![-/:\w])(?:19|20)\d{2}(?![-/\d])")
 
 # Montants. Le motif d'origine exigeait un symbole euro APRES le nombre, d'ou
 # 54 % de fuite : il ratait les francs suisses (« CHF 49.- », « CHF 8'450 »),
@@ -142,7 +144,8 @@ _p("AMOUNT", rf"\b(?:{_NOMBRE})(?:[.,]\d{{1,2}})?(?:{_ECHELLE})?\s?"
 _p("AMOUNT", rf"(?<![^\W\d_])(?:{_DEVISE})\s?(?:{_NOMBRE})(?:[.,]\d{{1,3}})?\s?/\s?"
              rf"(?:mois|an|jour|semaine|h|heure|utilisateur|poste)\b", flags=re.IGNORECASE)
 # echelle ecrite en toutes lettres sans devise : « 6,4 Millions »
-_p("AMOUNT", r"\b\d{1,3}(?:[.,]\d{1,3})? ?(?:[Mm]illions?|[Mm]illiards?)\b")
+_p("AMOUNT", r"\b\d{1,3}(?:[.,]\d{1,3})? ?(?:[Mm]illions?|[Mm]illiards?)\b"
+             r"(?!\s+d(?:e\s+|['’])(?!euro|dollar|franc|livre))")
 
 # nombre a deux decimales dans un contexte comptable : lignes de facture
 _p("AMOUNT", r"\b\d{1,3}(?:[ .']\d{3})*[.,]\d{2}\b",
@@ -152,7 +155,7 @@ _p("AMOUNT", r"\b\d{1,3}(?:[ .']\d{3})*[.,]\d{2}\b",
 # Sans IGNORECASE : « Vermeulin Batiment confirme » devenait l'adresse
 # « Batiment confirme ». Le repere est court (« B », « 12 »), pas un mot.
 _p("ADDRESS", r"\b(?:[Bb][âaÂA]timent|B[ÂA]TIMENT|[Bb][âa]t\.?|B[ÂA]T\.?|[Ee]scalier|ESCALIER|"
-              r"[Hh]all|HALL|[Ll]ot|LOT)(?: ?\d{1,4}[A-Za-z]?| [A-Z]\d{0,3})\b")
+              r"[Hh]all|HALL)(?: ?\d{1,4}[A-Za-z]?| [A-Z]\d{0,3})\b")
 _p("ADDRESS", r"\b(?:[Ii]mmeuble|IMMEUBLE|[Rr][ée]sidence|R[ÉE]SIDENCE) [A-ZÀ-Þ][\w-]{0,12}\b")
 
 # Recensement du 31/07 : 7 adresses non protegees sur 172, en quatre
@@ -161,9 +164,10 @@ _VOIE = (r"rue|avenue|av\.|boulevard|bd\.?|chemin|impasse|all[ée]e|place|"
          r"route|quai|cours|square|villa|passage|sentier|faubourg")
 # ordre suisse et belge : le numero SUIT le nom de voie (« Rue Galilee 4 »)
 # (« mise en place depuis mardi 27 » n'est pas une place)
-_p("ADDRESS", rf"(?<!\ben )\b(?:{_VOIE})\s+[A-ZÀ-Þ][\wÀ-ÿ'’-]*(?:[ -](?:de|du|des|la|le)"
-              rf"|[ -][A-ZÀ-Þ][\wÀ-ÿ'’-]*)*\s+\d{{1,4}}[a-zA-Z]?\b",
-   flags=re.IGNORECASE)
+# sans IGNORECASE : « route est encore longue pour les 95 » passait entier
+_p("ADDRESS", rf"(?<!\ben )\b(?i:{_VOIE})\s+(?:(?:de la|de l['’]|du|des|de|d['’]|la|le|les) ?)?"
+              r"[A-ZÀ-Þ][\wÀ-ÿ'’-]*(?:[ -](?:(?:de la|de l['’]|du|des|de|d['’]|la|le|les) ?)?"
+              r"[A-ZÀ-Þ][\wÀ-ÿ'’-]*){0,5}\s+\d{1,4}[a-zA-Z]?\b")
 # numero double a la francaise : « 28 / 32 Boulevard », « 12-14 rue »
 _p("ADDRESS", rf"\b\d{{1,4}}\s?[/-]\s?\d{{1,4}}(?:,)? (?:{_VOIE})\b[^\n,;]{{0,40}}",
    flags=re.IGNORECASE)
@@ -207,9 +211,13 @@ _p("ADDRESS", r"\b\d{1,4},? ?(?i:grande rue)\b")
 
 # adresse sans type de voie ("5 Le Gasset", "4 Grande Rue") : uniquement
 # derriere un mot d'adresse ("siège social :", "demeurant", "sis", "habite")
-_p("ADDRESS", rf"\b\d{{1,4}}(?: ?bis| ?ter)?(?: {_WORD}| {_PARTICLE.strip()}){{1,4}}",
+# (« au » et « bien » donnaient « 10 Ouais », « 287 de la »)
+_p("ADDRESS", rf"\b\d{{1,4}}(?: ?bis| ?ter)? {_PARTICLE}?{_WORD}(?: {_PARTICLE}?{_WORD}){{0,3}}",
    context=(r"siège social|si[eè]ge\b|demeurant|domicili|adresse|r[eé]sidant|"
-            r"\bsis(?:e)?\b|habite|logement|\bbien\b|\bau\b|livr|exp[eé]di"))
+            r"\bsis(?:e)?\b|habite"))
+
+# « une fuite d'eau au 22 Camus » : seulement si « au » touche le numero
+_p("ADDRESS", rf"\b(?i:au)\s+(\d{{1,4}}(?: ?bis| ?ter)? (?!(?i:{_MOIS})\b){_PARTICLE}?{_WORD}(?: {_PARTICLE}?{_WORD}){{0,3}})")
 
 # denomination sociale : "Dénomination : STOLKIN." / "raison sociale : X" —
 # groupe 1 = la valeur seule (le mot-cle n'est pas masque)
@@ -226,10 +234,11 @@ _p("COMPANY", r"\b[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ0-9-]{2,}\.(?:FR|COM)\b")
 # pas \b : apres "S.A.S." le point n'offre pas de frontiere de mot)
 _p("COMPANY", rf"\b(?:{_UPWORD} |{_WORD} ){{1,4}}{_FORMES}(?!\w)")
 # 3. mot(s) capitalises derriere un declencheur ("l'agence X", "chez X")
+# (cherche n'importe ou avant, il prenait « OK », « L' » ou un titre)
 _p("COMPANY",
-   rf"\b(?!(?:SIREN|SIRET|RCS|TVA|IBAN|NIR|BIC|URSSAF|DREETS|CSE)\b)"
-   rf"{_UPWORD}(?: {_UPWORD}){{0,3}}",
-   context=r"soci[eé]t[eé]|agence|entreprise|[eé]tablissements?|maison|cabinet|\bchez\b|\bst[eé]\b")
+   rf"\b(?i:soci[eé]t[eé]|agence|entreprise|[eé]tablissements?|maison|cabinet|chez|st[eé])\s+"
+   rf"((?!(?:SIREN|SIRET|RCS|TVA|IBAN|NIR|BIC|URSSAF|DREETS|CSE|SARL|SASU?|SA|SCI|EURL|SNC)\b)"
+   rf"(?![{_UPPER}]['’])[{_UPPER}][{_UPPER}0-9&'-]+(?: {_UPWORD}){{0,3}})(?!\w)")
 # 4. apposition d'annonce legale : "X, société par actions simplifiée..."
 _p("COMPANY",
    rf"\b({_WORD}(?: {_WORD}){{0,3}}|{_UPWORD}(?: {_UPWORD}){{0,3}})"
@@ -249,8 +258,12 @@ _p("ADDRESS", r"\b(?:0[1-9]|[1-9]\d)\d{3}(?=\s*(?:$|\n|[|/,-]))",
 # mot de passe / secret annonce en clair ("mot de passe : xxx", "pwd=xxx")
 _p("SECRET",
    r"(?i:(?:mot de passe|passe|password|pwd|pass|secret|token|api[_ -]?key|"
-   r"cl[eé] api|client[_ -]?secret|passphrase)\s*(?:est|:|=)\s*)"
+   r"cl[eé] api|client[_ -]?secret|passphrase)\s*[:=]\s*)"
    r"[\"']?([^\s\"'<>,;]{6,80})")
+# « le secret est disponible » : apres « est », il faut un chiffre ou un symbole
+_p("SECRET",
+   r"(?i:(?:mot de passe|passe|password|pwd|pass|secret|token|cl[eé] api|passphrase)\s+est\s+)"
+   r"[\"']?(?=[^\s\"'<>,;]*[\d!@#$%&*?+_])([^\s\"'<>,;]{6,80})")
 
 # user-agent (navigateur/robot) : signature tres reconnaissable
 _p("USERAGENT", r"Mozilla/\d[^\n]{10,200}")
@@ -277,8 +290,8 @@ _p("SECRET", r"\b[0-9a-f]{32,64}\b",
    context=r"cl[eé]|key|token|secret|hash|signature|empreinte|md5|sha")
 
 # age en contexte RH/dossier ("45 ans", "age : 45")
-_p("AGE", r"\b\d{1,3} ans\b",
-   context=r"[aâ]g[eé]|ann[eé]es|naissance|salari|candidat|patient|enfant|\best\b|\ba\b")
+_p("AGE", r"\b\d{1,3} ans\b(?!\s+(?:d['’]|de\b|plus tard|apr[eè]s|environ))",
+   context=r"[aâ]g[eé]|naissance|salari|candidat|patient|enfant|\best\b|\ba\b")
 _p("AGE", r"(?i:[aâ]ge\s*(?::|est de)\s*)(\d{1,3})\b")
 
 # IBAN etranger sans checksum FR mais format IBAN valide (deja couvert),
@@ -290,7 +303,7 @@ _p("PHONE", r"\b0[1-9]\d{8}\b",
    context=r"t[eé]l|portable|mobile|fixe|appel|joign|rappel|contact|num[eé]ro|\bau\b")
 # identifiants internes rattaches a une personne (audit 2026-07-29 :
 # matricule, n° de police, contrat, reference client = PII RGPD)
-_p("REF", r"\b\d{4,8}\b",
+_p("REF", r"\b(?!(?:19|20)\d\d\b)\d{4,8}\b",
    context=(r"matricule|police|contrat|dossier|r[eé]f[eé]rence|r[eé]f\.|"
             r"abonn|adh[eé]rent|client|sinistre|avenant"))
 

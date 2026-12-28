@@ -58,14 +58,42 @@ _UNITE = (r"ans?|ann[ée]es?|mois|semaines?|jours? ouvr[ée]s?|jours?|heures?|mi
 _MOMENT = (r"matin[ée]es?|matins?|midi|apr[èe]s[- ]midi|soir[ée]es?|soirs?|nuits?|minuit|"
            r"aujourd['’]hui|demain|hier|week[- ]?end")
 _LIAISON = (r"cette|cet|ces|ce|les|le|la|l|il|y|ya|dans|depuis|pendant|vers|entre|des|de|du|d|[àa]|"
-            r"et|ou|au|prochaine?s?|derni[èe]re?s?|pr[ée]c[ée]dente?s?|suivante?s?|premi[èe]re?|quinzaine")
+            r"et|ou|au|en|at|am|pm|mi|d[ée]but|fin|courant|prochaine?s?|derni[èe]re?s?|pr[ée]c[ée]dente?s?|suivante?s?|premi[èe]re?|quinzaine")
+# rang dans un planning : « T1 », « Mois 1-2 », « semaine 42 »
+_RANG = r"(?:[tqs]|(?:mois|semaine|jour|ann[ée]e|trimestre)s? ?)\d{1,2}(?: ?[àa/–-] ?\d{1,2})?"
 _ENTRE = r"[\s,;'’–—-]"
 _BORD = r"[\s.,;:()«»\"'’+–—-]*"
 
+# un pays, un continent ou une grande region n'identifie personne. Absents
+# expres : ceux qui sont aussi une ville (Luxembourg, Monaco, Singapour, Djibouti).
+_PAYS = (r"france(?: m[ée]tropolitaine)?|allemagne|espagne|italie|belgique|suisse|royaume[ -]uni|grande[ -]bretagne|"
+         r"angleterre|[ée]cosse|pays de galles|irlande|portugal|pays[ -]bas|hollande|autriche|pologne|russie|ukraine|"
+         r"gr[èe]ce|turquie|su[èe]de|norv[èe]ge|danemark|finlande|islande|hongrie|roumanie|bulgarie|serbie|croatie|"
+         r"slov[ée]nie|slovaquie|tch[ée]quie|r[ée]publique tch[èe]que|bosnie|albanie|mac[ée]doine|moldavie|"
+         r"bi[ée]lorussie|estonie|lettonie|lituanie|chypre|canada|qu[ée]bec|ontario|[ée]tats[ -]unis(?: d['’]am[ée]rique)?|"
+         r"u\.?s\.?a\.?|mexique|br[ée]sil|argentine|chili|p[ée]rou|colombie|venezuela|[ée]quateur|bolivie|uruguay|paraguay|"
+         r"cuba|ha[ïi]ti|chine|japon|inde|cor[ée]e(?: du (?:sud|nord))?|vietnam|tha[ïi]lande|indon[ée]sie|malaisie|"
+         r"philippines|ta[ïi]wan|cambodge|laos|birmanie|mongolie|pakistan|bangladesh|n[ée]pal|sri lanka|afghanistan|"
+         r"kazakhstan|g[ée]orgie|arm[ée]nie|azerba[ïi]djan|iran|irak|isra[ëe]l|palestine|syrie|liban|jordanie|"
+         r"arabie saoudite|[ée]mirats(?: arabes unis)?|qatar|y[ée]men|australie|nouvelle[ -]z[ée]lande|maroc|"
+         r"alg[ée]rie|tunisie|libye|[ée]gypte|soudan|mauritanie|mali|s[ée]n[ée]gal|gambie|guin[ée]e|"
+         r"c[ôo]te d['’]ivoire|burkina[ -]faso|ghana|togo|b[ée]nin|niger|nig[ée]ria|cameroun|tchad|gabon|congo|rwanda|"
+         r"burundi|ouganda|kenya|tanzanie|[ée]thiopie|somalie|angola|mozambique|madagascar|zambie|zimbabwe|"
+         r"afrique(?: du sud)?|europe|asie|am[ée]rique(?: (?:du (?:nord|sud)|latine|centrale))?|oc[ée]anie|maghreb|"
+         r"union europ[ée]enne|antilles|guadeloupe|martinique|guyane|bretagne|normandie|alsace|lorraine|bourgogne|"
+         r"aquitaine|nouvelle[ -]aquitaine|occitanie|auvergne|limousin|picardie|corse|provence|[îi]le[ -]de[ -]france|"
+         r"hauts[ -]de[ -]france|grand[ -]est|pays de la loire|centre[ -]val de loire|bourgogne[ -]franche[ -]comt[ée]|"
+         r"franche[ -]comt[ée]|auvergne[ -]rh[ôo]ne[ -]alpes|rh[ôo]ne[ -]alpes|paca|"
+         r"provence[ -]alpes[ -]c[ôo]te d['’]azur")
+_LIEU_VAGUE = re.compile(rf"^{_BORD}(?:(?:en|au|aux|la|le|les|l['’]|de|du|des|d['’]|et)[\s]*)*(?:{_PAYS})"
+                         rf"(?:(?:[\s,;/]+|\s+(?:et|ou)\s+)(?:(?:la|le|les|l['’]|au|en)[\s]*)?(?:{_PAYS}))*{_BORD}$", re.IGNORECASE)
+
 INVRAISEMBLABLES = {
+    "CITY": _LIEU_VAGUE,
+    "ADDRESS": _LIEU_VAGUE,
     # heure, duree, jour ou moment seuls : aucun jour du calendrier
     "DATE": re.compile(
-        rf"^{_BORD}(?:(?:{_JOUR}|{_HEURE}|(?:{_COMBIEN})[ -]?(?:{_UNITE})|{_UNITE}|{_MOMENT}|{_LIAISON})"
+        rf"^{_BORD}(?:(?:{_RANG}|{_JOUR}|{_HEURE}|(?:{_COMBIEN})[ -]?(?:{_UNITE})|{_UNITE}|{_MOMENT}|{_LIAISON})"
         rf"(?:{_ENTRE}+|(?={_BORD}$)))+{_BORD}$", re.IGNORECASE),
     # ni chiffre ni devise (« HT », « /mois »), un taux, un effectif
     "AMOUNT": re.compile(

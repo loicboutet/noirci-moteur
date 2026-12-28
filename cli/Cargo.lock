@@ -504,7 +504,7 @@ dependencies = [
 
 [[package]]
 name = "noirci"
-version = "0.2.1"
+version = "0.4.0"
 dependencies = [
  "fancy-regex",
  "ndarray",

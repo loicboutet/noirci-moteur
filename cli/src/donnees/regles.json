@@ -147,19 +147,19 @@
   },
   {
    "type": "DATE",
-   "m": "\\b\\d{1,2}[/.]\\d{1,2}[/.]\\d{2,4}\\b",
+   "m": "\\b(?:(?:0?[1-9]|[12]\\d|3[01])[/.](?:0?[1-9]|1[0-2])|(?:0?[1-9]|1[0-2])[/.](?:0?[1-9]|[12]\\d|3[01]))[/.]\\d{2,4}\\b",
    "i": false,
    "contexte": null
   },
   {
    "type": "DATE",
-   "m": "\\b\\d{1,2}/\\d{1,2}\\b",
+   "m": "\\b(?!24/7\\b)(?:0?[1-9]|[12]\\d|3[01])/(?:0?[1-9]|1[0-2])\\b(?!/)",
    "i": false,
    "contexte": null
   },
   {
    "type": "DATE",
-   "m": "\\b\\d{1,2}\\.\\d{1,2}\\b",
+   "m": "\\b(?:0?[1-9]|[12]\\d|3[01])\\.(?:0[1-9]|1[0-2])\\b(?!\\.\\d)",
    "i": false,
    "contexte": "\\ble\\b|\\bdu\\b|\\bau\\b|\\bdès\\b|avant|depuis|jusqu"
   },
@@ -213,7 +213,7 @@
   },
   {
    "type": "DATE",
-   "m": "(?<![-/\\w])(?:19|20)\\d{2}(?![-/\\d])",
+   "m": "(?<![-/:\\w])(?:19|20)\\d{2}(?![-/\\d])",
    "i": false,
    "contexte": null
   },
@@ -243,7 +243,7 @@
   },
   {
    "type": "AMOUNT",
-   "m": "\\b\\d{1,3}(?:[.,]\\d{1,3})? ?(?:[Mm]illions?|[Mm]illiards?)\\b",
+   "m": "\\b\\d{1,3}(?:[.,]\\d{1,3})? ?(?:[Mm]illions?|[Mm]illiards?)\\b(?!\\s+d(?:e\\s+|['’])(?!euro|dollar|franc|livre))",
    "i": false,
    "contexte": null
   },
@@ -255,7 +255,7 @@
   },
   {
    "type": "ADDRESS",
-   "m": "\\b(?:[Bb][âaÂA]timent|B[ÂA]TIMENT|[Bb][âa]t\\.?|B[ÂA]T\\.?|[Ee]scalier|ESCALIER|[Hh]all|HALL|[Ll]ot|LOT)(?: ?\\d{1,4}[A-Za-z]?| [A-Z]\\d{0,3})\\b",
+   "m": "\\b(?:[Bb][âaÂA]timent|B[ÂA]TIMENT|[Bb][âa]t\\.?|B[ÂA]T\\.?|[Ee]scalier|ESCALIER|[Hh]all|HALL)(?: ?\\d{1,4}[A-Za-z]?| [A-Z]\\d{0,3})\\b",
    "i": false,
    "contexte": null
   },
@@ -267,8 +267,8 @@
   },
   {
    "type": "ADDRESS",
-   "m": "(?<!\\ben )\\b(?:rue|avenue|av\\.|boulevard|bd\\.?|chemin|impasse|all[ée]e|place|route|quai|cours|square|villa|passage|sentier|faubourg)\\s+[A-ZÀ-Þ][\\wÀ-ÿ'’-]*(?:[ -](?:de|du|des|la|le)|[ -][A-ZÀ-Þ][\\wÀ-ÿ'’-]*)*\\s+\\d{1,4}[a-zA-Z]?\\b",
-   "i": true,
+   "m": "(?<!\\ben )\\b(?i:rue|avenue|av\\.|boulevard|bd\\.?|chemin|impasse|all[ée]e|place|route|quai|cours|square|villa|passage|sentier|faubourg)\\s+(?:(?:de la|de l['’]|du|des|de|d['’]|la|le|les) ?)?[A-ZÀ-Þ][\\wÀ-ÿ'’-]*(?:[ -](?:(?:de la|de l['’]|du|des|de|d['’]|la|le|les) ?)?[A-ZÀ-Þ][\\wÀ-ÿ'’-]*){0,5}\\s+\\d{1,4}[a-zA-Z]?\\b",
+   "i": false,
    "contexte": null
   },
   {
@@ -321,9 +321,15 @@
   },
   {
    "type": "ADDRESS",
-   "m": "\\b\\d{1,4}(?: ?bis| ?ter)?(?: [A-ZÀ-ÖØ-Þ][\\w'’-]*| (?:de\\s+la\\s+|de\\s+l[’']\\s?|du\\s+|des\\s+|de\\s+|d[’']\\s?|la\\s+|le\\s+|les\\s+)){1,4}",
+   "m": "\\b\\d{1,4}(?: ?bis| ?ter)? (?:de\\s+la\\s+|de\\s+l[’']\\s?|du\\s+|des\\s+|de\\s+|d[’']\\s?|la\\s+|le\\s+|les\\s+)?[A-ZÀ-ÖØ-Þ][\\w'’-]*(?: (?:de\\s+la\\s+|de\\s+l[’']\\s?|du\\s+|des\\s+|de\\s+|d[’']\\s?|la\\s+|le\\s+|les\\s+)?[A-ZÀ-ÖØ-Þ][\\w'’-]*){0,3}",
    "i": false,
-   "contexte": "siège social|si[eè]ge\\b|demeurant|domicili|adresse|r[eé]sidant|\\bsis(?:e)?\\b|habite|logement|\\bbien\\b|\\bau\\b|livr|exp[eé]di"
+   "contexte": "siège social|si[eè]ge\\b|demeurant|domicili|adresse|r[eé]sidant|\\bsis(?:e)?\\b|habite"
+  },
+  {
+   "type": "ADDRESS",
+   "m": "\\b(?i:au)\\s+(\\d{1,4}(?: ?bis| ?ter)? (?!(?i:janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre)\\b)(?:de\\s+la\\s+|de\\s+l[’']\\s?|du\\s+|des\\s+|de\\s+|d[’']\\s?|la\\s+|le\\s+|les\\s+)?[A-ZÀ-ÖØ-Þ][\\w'’-]*(?: (?:de\\s+la\\s+|de\\s+l[’']\\s?|du\\s+|des\\s+|de\\s+|d[’']\\s?|la\\s+|le\\s+|les\\s+)?[A-ZÀ-ÖØ-Þ][\\w'’-]*){0,3})",
+   "i": false,
+   "contexte": null
   },
   {
    "type": "COMPANY",
@@ -345,9 +351,9 @@
   },
   {
    "type": "COMPANY",
-   "m": "\\b(?!(?:SIREN|SIRET|RCS|TVA|IBAN|NIR|BIC|URSSAF|DREETS|CSE)\\b)[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ0-9&'-]{1,}(?: [A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ0-9&'-]{1,}){0,3}",
+   "m": "\\b(?i:soci[eé]t[eé]|agence|entreprise|[eé]tablissements?|maison|cabinet|chez|st[eé])\\s+((?!(?:SIREN|SIRET|RCS|TVA|IBAN|NIR|BIC|URSSAF|DREETS|CSE|SARL|SASU?|SA|SCI|EURL|SNC)\\b)(?![A-ZÀ-ÖØ-Þ]['’])[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ0-9&'-]+(?: [A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ0-9&'-]{1,}){0,3})(?!\\w)",
    "i": false,
-   "contexte": "soci[eé]t[eé]|agence|entreprise|[eé]tablissements?|maison|cabinet|\\bchez\\b|\\bst[eé]\\b"
+   "contexte": null
   },
   {
    "type": "COMPANY",
@@ -369,7 +375,13 @@
   },
   {
    "type": "SECRET",
-   "m": "(?i:(?:mot de passe|passe|password|pwd|pass|secret|token|api[_ -]?key|cl[eé] api|client[_ -]?secret|passphrase)\\s*(?:est|:|=)\\s*)[\\\"']?([^\\s\\\"'<>,;]{6,80})",
+   "m": "(?i:(?:mot de passe|passe|password|pwd|pass|secret|token|api[_ -]?key|cl[eé] api|client[_ -]?secret|passphrase)\\s*[:=]\\s*)[\\\"']?([^\\s\\\"'<>,;]{6,80})",
+   "i": false,
+   "contexte": null
+  },
+  {
+   "type": "SECRET",
+   "m": "(?i:(?:mot de passe|passe|password|pwd|pass|secret|token|cl[eé] api|passphrase)\\s+est\\s+)[\\\"']?(?=[^\\s\\\"'<>,;]*[\\d!@#$%&*?+_])([^\\s\\\"'<>,;]{6,80})",
    "i": false,
    "contexte": null
   },
@@ -441,9 +453,9 @@
   },
   {
    "type": "AGE",
-   "m": "\\b\\d{1,3} ans\\b",
+   "m": "\\b\\d{1,3} ans\\b(?!\\s+(?:d['’]|de\\b|plus tard|apr[eè]s|environ))",
    "i": false,
-   "contexte": "[aâ]g[eé]|ann[eé]es|naissance|salari|candidat|patient|enfant|\\best\\b|\\ba\\b"
+   "contexte": "[aâ]g[eé]|naissance|salari|candidat|patient|enfant|\\best\\b|\\ba\\b"
   },
   {
    "type": "AGE",
@@ -465,7 +477,7 @@
   },
   {
    "type": "REF",
-   "m": "\\b\\d{4,8}\\b",
+   "m": "\\b(?!(?:19|20)\\d\\d\\b)\\d{4,8}\\b",
    "i": false,
    "contexte": "matricule|police|contrat|dossier|r[eé]f[eé]rence|r[eé]f\\.|abonn|adh[eé]rent|client|sinistre|avenant"
   },
@@ -541,8 +553,16 @@
   "i": false
  },
  "invraisemblables": {
+  "CITY": {
+   "m": "^[\\s.,;:()«»\\\"'’+–—-]*(?:(?:en|au|aux|la|le|les|l['’]|de|du|des|d['’]|et)[\\s]*)*(?:france(?: m[ée]tropolitaine)?|allemagne|espagne|italie|belgique|suisse|royaume[ -]uni|grande[ -]bretagne|angleterre|[ée]cosse|pays de galles|irlande|portugal|pays[ -]bas|hollande|autriche|pologne|russie|ukraine|gr[èe]ce|turquie|su[èe]de|norv[èe]ge|danemark|finlande|islande|hongrie|roumanie|bulgarie|serbie|croatie|slov[ée]nie|slovaquie|tch[ée]quie|r[ée]publique tch[èe]que|bosnie|albanie|mac[ée]doine|moldavie|bi[ée]lorussie|estonie|lettonie|lituanie|chypre|canada|qu[ée]bec|ontario|[ée]tats[ -]unis(?: d['’]am[ée]rique)?|u\\.?s\\.?a\\.?|mexique|br[ée]sil|argentine|chili|p[ée]rou|colombie|venezuela|[ée]quateur|bolivie|uruguay|paraguay|cuba|ha[ïi]ti|chine|japon|inde|cor[ée]e(?: du (?:sud|nord))?|vietnam|tha[ïi]lande|indon[ée]sie|malaisie|philippines|ta[ïi]wan|cambodge|laos|birmanie|mongolie|pakistan|bangladesh|n[ée]pal|sri lanka|afghanistan|kazakhstan|g[ée]orgie|arm[ée]nie|azerba[ïi]djan|iran|irak|isra[ëe]l|palestine|syrie|liban|jordanie|arabie saoudite|[ée]mirats(?: arabes unis)?|qatar|y[ée]men|australie|nouvelle[ -]z[ée]lande|maroc|alg[ée]rie|tunisie|libye|[ée]gypte|soudan|mauritanie|mali|s[ée]n[ée]gal|gambie|guin[ée]e|c[ôo]te d['’]ivoire|burkina[ -]faso|ghana|togo|b[ée]nin|niger|nig[ée]ria|cameroun|tchad|gabon|congo|rwanda|burundi|ouganda|kenya|tanzanie|[ée]thiopie|somalie|angola|mozambique|madagascar|zambie|zimbabwe|afrique(?: du sud)?|europe|asie|am[ée]rique(?: (?:du (?:nord|sud)|latine|centrale))?|oc[ée]anie|maghreb|union europ[ée]enne|antilles|guadeloupe|martinique|guyane|bretagne|normandie|alsace|lorraine|bourgogne|aquitaine|nouvelle[ -]aquitaine|occitanie|auvergne|limousin|picardie|corse|provence|[îi]le[ -]de[ -]france|hauts[ -]de[ -]france|grand[ -]est|pays de la loire|centre[ -]val de loire|bourgogne[ -]franche[ -]comt[ée]|franche[ -]comt[ée]|auvergne[ -]rh[ôo]ne[ -]alpes|rh[ôo]ne[ -]alpes|paca|provence[ -]alpes[ -]c[ôo]te d['’]azur)(?:(?:[\\s,;/]+|\\s+(?:et|ou)\\s+)(?:(?:la|le|les|l['’]|au|en)[\\s]*)?(?:france(?: m[ée]tropolitaine)?|allemagne|espagne|italie|belgique|suisse|royaume[ -]uni|grande[ -]bretagne|angleterre|[ée]cosse|pays de galles|irlande|portugal|pays[ -]bas|hollande|autriche|pologne|russie|ukraine|gr[èe]ce|turquie|su[èe]de|norv[èe]ge|danemark|finlande|islande|hongrie|roumanie|bulgarie|serbie|croatie|slov[ée]nie|slovaquie|tch[ée]quie|r[ée]publique tch[èe]que|bosnie|albanie|mac[ée]doine|moldavie|bi[ée]lorussie|estonie|lettonie|lituanie|chypre|canada|qu[ée]bec|ontario|[ée]tats[ -]unis(?: d['’]am[ée]rique)?|u\\.?s\\.?a\\.?|mexique|br[ée]sil|argentine|chili|p[ée]rou|colombie|venezuela|[ée]quateur|bolivie|uruguay|paraguay|cuba|ha[ïi]ti|chine|japon|inde|cor[ée]e(?: du (?:sud|nord))?|vietnam|tha[ïi]lande|indon[ée]sie|malaisie|philippines|ta[ïi]wan|cambodge|laos|birmanie|mongolie|pakistan|bangladesh|n[ée]pal|sri lanka|afghanistan|kazakhstan|g[ée]orgie|arm[ée]nie|azerba[ïi]djan|iran|irak|isra[ëe]l|palestine|syrie|liban|jordanie|arabie saoudite|[ée]mirats(?: arabes unis)?|qatar|y[ée]men|australie|nouvelle[ -]z[ée]lande|maroc|alg[ée]rie|tunisie|libye|[ée]gypte|soudan|mauritanie|mali|s[ée]n[ée]gal|gambie|guin[ée]e|c[ôo]te d['’]ivoire|burkina[ -]faso|ghana|togo|b[ée]nin|niger|nig[ée]ria|cameroun|tchad|gabon|congo|rwanda|burundi|ouganda|kenya|tanzanie|[ée]thiopie|somalie|angola|mozambique|madagascar|zambie|zimbabwe|afrique(?: du sud)?|europe|asie|am[ée]rique(?: (?:du (?:nord|sud)|latine|centrale))?|oc[ée]anie|maghreb|union europ[ée]enne|antilles|guadeloupe|martinique|guyane|bretagne|normandie|alsace|lorraine|bourgogne|aquitaine|nouvelle[ -]aquitaine|occitanie|auvergne|limousin|picardie|corse|provence|[îi]le[ -]de[ -]france|hauts[ -]de[ -]france|grand[ -]est|pays de la loire|centre[ -]val de loire|bourgogne[ -]franche[ -]comt[ée]|franche[ -]comt[ée]|auvergne[ -]rh[ôo]ne[ -]alpes|rh[ôo]ne[ -]alpes|paca|provence[ -]alpes[ -]c[ôo]te d['’]azur))*[\\s.,;:()«»\\\"'’+–—-]*$",
+   "i": true
+  },
+  "ADDRESS": {
+   "m": "^[\\s.,;:()«»\\\"'’+–—-]*(?:(?:en|au|aux|la|le|les|l['’]|de|du|des|d['’]|et)[\\s]*)*(?:france(?: m[ée]tropolitaine)?|allemagne|espagne|italie|belgique|suisse|royaume[ -]uni|grande[ -]bretagne|angleterre|[ée]cosse|pays de galles|irlande|portugal|pays[ -]bas|hollande|autriche|pologne|russie|ukraine|gr[èe]ce|turquie|su[èe]de|norv[èe]ge|danemark|finlande|islande|hongrie|roumanie|bulgarie|serbie|croatie|slov[ée]nie|slovaquie|tch[ée]quie|r[ée]publique tch[èe]que|bosnie|albanie|mac[ée]doine|moldavie|bi[ée]lorussie|estonie|lettonie|lituanie|chypre|canada|qu[ée]bec|ontario|[ée]tats[ -]unis(?: d['’]am[ée]rique)?|u\\.?s\\.?a\\.?|mexique|br[ée]sil|argentine|chili|p[ée]rou|colombie|venezuela|[ée]quateur|bolivie|uruguay|paraguay|cuba|ha[ïi]ti|chine|japon|inde|cor[ée]e(?: du (?:sud|nord))?|vietnam|tha[ïi]lande|indon[ée]sie|malaisie|philippines|ta[ïi]wan|cambodge|laos|birmanie|mongolie|pakistan|bangladesh|n[ée]pal|sri lanka|afghanistan|kazakhstan|g[ée]orgie|arm[ée]nie|azerba[ïi]djan|iran|irak|isra[ëe]l|palestine|syrie|liban|jordanie|arabie saoudite|[ée]mirats(?: arabes unis)?|qatar|y[ée]men|australie|nouvelle[ -]z[ée]lande|maroc|alg[ée]rie|tunisie|libye|[ée]gypte|soudan|mauritanie|mali|s[ée]n[ée]gal|gambie|guin[ée]e|c[ôo]te d['’]ivoire|burkina[ -]faso|ghana|togo|b[ée]nin|niger|nig[ée]ria|cameroun|tchad|gabon|congo|rwanda|burundi|ouganda|kenya|tanzanie|[ée]thiopie|somalie|angola|mozambique|madagascar|zambie|zimbabwe|afrique(?: du sud)?|europe|asie|am[ée]rique(?: (?:du (?:nord|sud)|latine|centrale))?|oc[ée]anie|maghreb|union europ[ée]enne|antilles|guadeloupe|martinique|guyane|bretagne|normandie|alsace|lorraine|bourgogne|aquitaine|nouvelle[ -]aquitaine|occitanie|auvergne|limousin|picardie|corse|provence|[îi]le[ -]de[ -]france|hauts[ -]de[ -]france|grand[ -]est|pays de la loire|centre[ -]val de loire|bourgogne[ -]franche[ -]comt[ée]|franche[ -]comt[ée]|auvergne[ -]rh[ôo]ne[ -]alpes|rh[ôo]ne[ -]alpes|paca|provence[ -]alpes[ -]c[ôo]te d['’]azur)(?:(?:[\\s,;/]+|\\s+(?:et|ou)\\s+)(?:(?:la|le|les|l['’]|au|en)[\\s]*)?(?:france(?: m[ée]tropolitaine)?|allemagne|espagne|italie|belgique|suisse|royaume[ -]uni|grande[ -]bretagne|angleterre|[ée]cosse|pays de galles|irlande|portugal|pays[ -]bas|hollande|autriche|pologne|russie|ukraine|gr[èe]ce|turquie|su[èe]de|norv[èe]ge|danemark|finlande|islande|hongrie|roumanie|bulgarie|serbie|croatie|slov[ée]nie|slovaquie|tch[ée]quie|r[ée]publique tch[èe]que|bosnie|albanie|mac[ée]doine|moldavie|bi[ée]lorussie|estonie|lettonie|lituanie|chypre|canada|qu[ée]bec|ontario|[ée]tats[ -]unis(?: d['’]am[ée]rique)?|u\\.?s\\.?a\\.?|mexique|br[ée]sil|argentine|chili|p[ée]rou|colombie|venezuela|[ée]quateur|bolivie|uruguay|paraguay|cuba|ha[ïi]ti|chine|japon|inde|cor[ée]e(?: du (?:sud|nord))?|vietnam|tha[ïi]lande|indon[ée]sie|malaisie|philippines|ta[ïi]wan|cambodge|laos|birmanie|mongolie|pakistan|bangladesh|n[ée]pal|sri lanka|afghanistan|kazakhstan|g[ée]orgie|arm[ée]nie|azerba[ïi]djan|iran|irak|isra[ëe]l|palestine|syrie|liban|jordanie|arabie saoudite|[ée]mirats(?: arabes unis)?|qatar|y[ée]men|australie|nouvelle[ -]z[ée]lande|maroc|alg[ée]rie|tunisie|libye|[ée]gypte|soudan|mauritanie|mali|s[ée]n[ée]gal|gambie|guin[ée]e|c[ôo]te d['’]ivoire|burkina[ -]faso|ghana|togo|b[ée]nin|niger|nig[ée]ria|cameroun|tchad|gabon|congo|rwanda|burundi|ouganda|kenya|tanzanie|[ée]thiopie|somalie|angola|mozambique|madagascar|zambie|zimbabwe|afrique(?: du sud)?|europe|asie|am[ée]rique(?: (?:du (?:nord|sud)|latine|centrale))?|oc[ée]anie|maghreb|union europ[ée]enne|antilles|guadeloupe|martinique|guyane|bretagne|normandie|alsace|lorraine|bourgogne|aquitaine|nouvelle[ -]aquitaine|occitanie|auvergne|limousin|picardie|corse|provence|[îi]le[ -]de[ -]france|hauts[ -]de[ -]france|grand[ -]est|pays de la loire|centre[ -]val de loire|bourgogne[ -]franche[ -]comt[ée]|franche[ -]comt[ée]|auvergne[ -]rh[ôo]ne[ -]alpes|rh[ôo]ne[ -]alpes|paca|provence[ -]alpes[ -]c[ôo]te d['’]azur))*[\\s.,;:()«»\\\"'’+–—-]*$",
+   "i": true
+  },
   "DATE": {
-   "m": "^[\\s.,;:()«»\\\"'’+–—-]*(?:(?:(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|lun|mar|mer|jeu|ven|sam|dim|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\.?|\\d{1,2} ?(?:heures?|h|:) ?(?:[0-5]\\d)?(?::[0-5]\\d)?(?: ?(?:am|pm))?|\\d{1,2} ?(?:am|pm)|(?:\\d{1,3}(?:[.,/]\\d{1,2})?|une?|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|quinze|vingt|trente|quelques|plusieurs)[ -]?(?:ans?|ann[ée]es?|mois|semaines?|jours? ouvr[ée]s?|jours?|heures?|minutes?|min|mn|secondes?|sec|d[ée]cennies?|si[èe]cles?|trimestres?|years?|months?|weeks?|days?|hours?|seconds?)|ans?|ann[ée]es?|mois|semaines?|jours? ouvr[ée]s?|jours?|heures?|minutes?|min|mn|secondes?|sec|d[ée]cennies?|si[èe]cles?|trimestres?|years?|months?|weeks?|days?|hours?|seconds?|matin[ée]es?|matins?|midi|apr[èe]s[- ]midi|soir[ée]es?|soirs?|nuits?|minuit|aujourd['’]hui|demain|hier|week[- ]?end|cette|cet|ces|ce|les|le|la|l|il|y|ya|dans|depuis|pendant|vers|entre|des|de|du|d|[àa]|et|ou|au|prochaine?s?|derni[èe]re?s?|pr[ée]c[ée]dente?s?|suivante?s?|premi[èe]re?|quinzaine)(?:[\\s,;'’–—-]+|(?=[\\s.,;:()«»\\\"'’+–—-]*$)))+[\\s.,;:()«»\\\"'’+–—-]*$",
+   "m": "^[\\s.,;:()«»\\\"'’+–—-]*(?:(?:(?:[tqs]|(?:mois|semaine|jour|ann[ée]e|trimestre)s? ?)\\d{1,2}(?: ?[àa/–-] ?\\d{1,2})?|(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|lun|mar|mer|jeu|ven|sam|dim|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\.?|\\d{1,2} ?(?:heures?|h|:) ?(?:[0-5]\\d)?(?::[0-5]\\d)?(?: ?(?:am|pm))?|\\d{1,2} ?(?:am|pm)|(?:\\d{1,3}(?:[.,/]\\d{1,2})?|une?|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|quinze|vingt|trente|quelques|plusieurs)[ -]?(?:ans?|ann[ée]es?|mois|semaines?|jours? ouvr[ée]s?|jours?|heures?|minutes?|min|mn|secondes?|sec|d[ée]cennies?|si[èe]cles?|trimestres?|years?|months?|weeks?|days?|hours?|seconds?)|ans?|ann[ée]es?|mois|semaines?|jours? ouvr[ée]s?|jours?|heures?|minutes?|min|mn|secondes?|sec|d[ée]cennies?|si[èe]cles?|trimestres?|years?|months?|weeks?|days?|hours?|seconds?|matin[ée]es?|matins?|midi|apr[èe]s[- ]midi|soir[ée]es?|soirs?|nuits?|minuit|aujourd['’]hui|demain|hier|week[- ]?end|cette|cet|ces|ce|les|le|la|l|il|y|ya|dans|depuis|pendant|vers|entre|des|de|du|d|[àa]|et|ou|au|en|at|am|pm|mi|d[ée]but|fin|courant|prochaine?s?|derni[èe]re?s?|pr[ée]c[ée]dente?s?|suivante?s?|premi[èe]re?|quinzaine)(?:[\\s,;'’–—-]+|(?=[\\s.,;:()«»\\\"'’+–—-]*$)))+[\\s.,;:()«»\\\"'’+–—-]*$",
    "i": true
   },
   "AMOUNT": {
@@ -713,6 +733,23 @@
  ],
  "separateur_outils": {
   "m": ",|/|&|\\bet\\b",
+  "i": false
+ },
+ "types_en_clair": [
+  "AMOUNT",
+  "DATE"
+ ],
+ "naissance": {
+  "m": "(?:\\bn(?:é|ee)e?s?(?:\\(e\\)|[.·]e)?(?:\\s(?:[^.;!?\\d]|\\bSte?\\.|\\(\\d[\\dAB]{1,4}\\)|\\b\\d{5}\\b|\\b\\d(?:er|e|[èe]me)?\\b|\\b\\d\\d(?:e|[èe]me)\\b){0,45})?\\s*:?\\s*|\\bne\\s+(?:le|en)\\s+|\\bnaissance\\b(?:[^.;!?\\d]|\\bSte?\\.|\\(\\d[\\dAB]{1,4}\\)|\\b\\d{5}\\b|\\b\\d(?:er|e|[èe]me)?\\b|\\b\\d\\d(?:e|[èe]me)\\b){0,25}|\\b(?:ddn|dob)\\b[^.;!?\\d]{0,5}|\\bborn\\b[^.;!?\\d]{0,40}|\\bbirth\\b[^.;!?\\d]{0,12})$",
+  "i": true
+ },
+ "naissance_fenetre": 70,
+ "voie": {
+  "m": "\\b(?:rue|avenue|av\\.|boulevard|bd|(?<!en )place|square|all[ée]e|quai|cours|impasse|chemin|pont|stade)\\s+(?:du\\s+|de\\s+la\\s+|des\\s+|de\\s+|d['’]\\s*)?$",
+  "i": true
+ },
+ "numero": {
+  "m": "^\\d(?:[ .\\u00a0\\u202f]?\\d){7,}$",
   "i": false
  },
  "noirci_types": [

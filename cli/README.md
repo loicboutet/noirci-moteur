@@ -9,16 +9,16 @@ reconnaissance d'entités, communes et propagation sur tout le document.
 
 ## Installer
 
-Les archives de la page *Releases* existent pour Linux x86_64 et arm64 (glibc
+Les archives de [noirci.fr/telechargements](https://noirci.fr/telechargements) existent pour Linux x86_64 et arm64 (glibc
 2.35 ou plus, donc Debian 12 et Ubuntu 22.04), macOS Apple Silicon et Intel,
-et Windows x86_64. Chacune a son empreinte dans `SHA256SUMS`.
+et Windows x86_64. L'empreinte de chacune est affichée sur la page.
 
 L'archive contient aussi la bibliothèque ONNX Runtime officielle : elle doit
 rester **dans le même dossier** que `noirci`.
 
-Le modèle (environ 180 Mo) se télécharge à part, depuis
-[huggingface.co/5000dev/noirci](https://huggingface.co/5000dev/noirci)
-(dossier `onnx/` : `model_int8.onnx`, `tokenizer.json`, `config.json`). Il est
+Le modèle (environ 180 Mo) se télécharge à part, depuis la
+même page (« Modèle seul » : `model_int8.onnx`, `tokenizer.json`,
+`config.json`). Sous Linux x86_64, le paquet complet le contient déjà. Il est
 cherché dans `NOIRCI_MODELE`, puis dans un dossier `modele/` à côté du
 binaire, puis dans `~/.local/share/noirci/modele`.
 

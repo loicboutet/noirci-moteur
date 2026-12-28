@@ -54,6 +54,17 @@ CIBLES = [
     "Nous utilisons Outlook, Teams et Copilot, une API, un MCP et Rails ; le CODIR valide avec API Restauration.",
     "Docteur Xavier Perrot, conventionné secteur 1, valeur 10, budget EUR 250.",
     "La mise en place depuis mardi 27 continue place Bellecour 12 ; IPv6 2001:db8::8a2e:370:7334.",
+    # v16 (24/12/2026) : pays, versions, lots, plannings restent en clair
+    "Notre filiale en Belgique et le client de Lyon, France ; livraison Cameroun, Togo et Bénin au T1 ou en semaine 42.",
+    "Le lot 2 passe en version 4.2, support 24/7, build 14.0.3560, norme ISO 9001:2015 ; fuite d'eau au 22 Camus.",
+    "La route est encore longue pour les 95 autres : 8 millions de tonnes, 10 ans d'expérience, budget 3 millions d'euros.",
+    "On a vu les ateliers Ruche Galet chez KTV avec leur appli Silexo, sur le serveur SRV-PROD-04, le 12.07 rue Galilée 4.",
+    # 28/12/2026 : dates et montants restent en clair par defaut, leur type compte
+    "Mme Claire Baudry, née le 12/03/1975 à Lyon ; M. Morel, né à Lyon 3e (69) le 4 juillet 1982, reçu le 14/11/2026.",
+    "Nom : Baudry\nDate de naissance\n12.03.1975\nDDN 12.03.1975, admise le 02/12/2026. Il ne viendra pas le 03/12/2026.",
+    "Nom;Prénom;Naissance;Entrée\nBaudry;Claire;12/03/1975;01/09/2020\nMorel;Jean;04/07/1982;15/01/2021",
+    "M. Jean Avril et Mme Claire Janvier ont signé en avril. Avril paiera 300 €, dossier 12 345 678.",
+    "La société Atelier 1975, 12 rue du 8 mai 1945, 69003 Lyon, doit 4 500 € depuis 1975.",
     REMPLISSAGE + "Bien à vous, Aurélien Kermarrec, société Tissages Le Goff, 06 12 34 56 78.",
 ]
 
