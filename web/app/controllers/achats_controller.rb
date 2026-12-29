@@ -5,7 +5,7 @@ class AchatsController < ApplicationController
 
   def create
     pack = Pack.trouver(params[:pack])
-    return head :not_found unless Paiement.actif? && pack
+    return head :not_found unless vente_proposee? && pack
     unless params[:accepte] == "1"
       return redirect_to tableau_de_bord_path, alert: "Cochez la case des conditions de vente pour continuer."
     end

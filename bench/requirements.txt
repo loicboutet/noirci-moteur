@@ -2,7 +2,7 @@ faker>=33
 pytest>=8
 huggingface_hub
 onnxruntime
-tokenizers
+tokenizers<1
 numpy
 
 # export du modele ONNX uniquement (offline) :

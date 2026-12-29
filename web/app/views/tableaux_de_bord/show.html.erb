@@ -28,7 +28,7 @@
 
   <section class="flex flex-col gap-5">
     <h1 class="text-3xl font-semibold">Mon espace</h1>
-    <% reserve = Paiement.actif? || @compte.credits_mots.positive? %>
+    <% reserve = vente_proposee? || @compte.credits_mots.positive? %>
     <div class="grid gap-px bg-lisere border border-lisere <%= reserve ? "sm:grid-cols-3" : "sm:grid-cols-2" %>">
       <div class="bg-papier p-5 flex flex-col gap-1">
         <span class="font-mono text-3xl tabular-nums"><%= number_with_delimiter(@compte.offert_restant, delimiter: " ") %></span>
@@ -47,7 +47,7 @@
     </div>
   </section>
 
-  <% if Paiement.actif? %>
+  <% if vente_proposee? %>
     <section class="flex flex-col gap-4">
       <h2 class="text-2xl font-semibold">Acheter des mots</h2>
       <%= form_with url: achats_path, class: "flex flex-col gap-4", data: { turbo: false } do |f| %>

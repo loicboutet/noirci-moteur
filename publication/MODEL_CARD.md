@@ -24,7 +24,8 @@ Modèle de reconnaissance d'entités pour **pseudonymiser des documents
 français** avant de les envoyer à un LLM. ONNX int8, 186 Mo, sur processeur.
 
 Développé par [5000.dev](https://5000.dev). Essai en ligne :
-[noirci.fr](https://noirci.fr).
+[noirci.fr](https://noirci.fr). Moteur complet, ligne de commande et extension :
+[github.com/loicboutet/noirci-moteur](https://github.com/loicboutet/noirci-moteur).
 
 ## La métrique
 
@@ -94,6 +95,49 @@ masqués**. Masquer « Jean » dans « Jean Dupont » compte comme une fuite.
   abaissé de 2 (choisi sur des jeux de développement). Il masque donc un peu
   plus que ce que dirait l'argmax d'un entraînement ordinaire.
 - Un contrôle à l'export refuse une compression qui ferait fuir.
+
+## Contenu du dépôt
+
+| Fichier | |
+|---|---|
+| `onnx/model_int8.onnx` | le modèle, compressé en int8, pour processeur |
+| `onnx/tokenizer.json`, `onnx/config.json` | le découpage en jetons (sans troncature) et la liste des étiquettes |
+| `tokenizer.json`, `tokenizer_config.json`, `config.json` | les mêmes réglages, à l'emplacement habituel |
+
+Les poids en float32 de la v16 ne sont pas publiés. Ceux de la v14 (août 2026)
+restent disponibles sous l'étiquette `v14` de ce dépôt.
+
+## Utilisation
+
+Le modèle seul ne suffit pas : dans Noirci, il travaille avec des motifs à sommes
+de contrôle, la liste des communes et une passe qui retrouve un nom dans tout le
+document. Pour protéger de vrais documents, prenez le
+[moteur complet](https://github.com/loicboutet/noirci-moteur). Pour essayer le
+modèle nu :
+
+```python
+# pip install huggingface_hub onnxruntime "tokenizers<1" numpy
+import json
+import numpy as np
+import onnxruntime as ort
+from huggingface_hub import hf_hub_download
+from tokenizers import Tokenizer
+
+def fichier(nom):
+    return hf_hub_download("5000dev/noirci", f"onnx/{nom}")
+
+decoupe = Tokenizer.from_file(fichier("tokenizer.json"))
+noms = json.load(open(fichier("config.json")))["id2label"]
+modele = ort.InferenceSession(fichier("model_int8.onnx"))
+
+texte = "Bonjour, je suis Claire Baudry, joignable au 06 12 34 56 78."
+jetons = decoupe.encode(texte)  # au-delà de 380 jetons, découpez en fenêtres
+ids = np.array([jetons.ids], dtype=np.int64)
+scores = modele.run(None, {"input_ids": ids, "attention_mask": np.ones_like(ids)})[0][0]
+for (debut, fin), n in zip(jetons.offsets, scores.argmax(-1)):
+    if fin > debut and noms[str(n)] != "O":
+        print(noms[str(n)], texte[debut:fin])
+```
 
 ## Étiquettes
 

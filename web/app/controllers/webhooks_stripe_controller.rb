@@ -4,7 +4,7 @@ class WebhooksStripeController < ActionController::API
   PAIEMENTS = %w[checkout.session.completed checkout.session.async_payment_succeeded].freeze
 
   def create
-    return head :not_found unless Paiement.actif?
+    return head :not_found unless Paiement.branche?
 
     evenement = Paiement.evenement(request.raw_post, request.headers["Stripe-Signature"])
     crediter(evenement.data.object) if PAIEMENTS.include?(evenement.type)

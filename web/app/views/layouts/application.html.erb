@@ -65,7 +65,7 @@
           <%= link_to "Mentions légales", mentions_legales_path, class: "text-graphite hover:text-encre" %>
           <%= link_to "Confidentialité", confidentialite_path, class: "text-graphite hover:text-encre" %>
           <%= link_to "Conditions d'utilisation", conditions_path, class: "text-graphite hover:text-encre" %>
-          <% if Paiement.actif? %>
+          <% if vente_proposee? %>
             <%= link_to "Conditions de vente", conditions_de_vente_path, class: "text-graphite hover:text-encre" %>
           <% end %>
           <%= link_to "Modèle", mesures.liens[:modele], class: "text-graphite hover:text-encre" %>

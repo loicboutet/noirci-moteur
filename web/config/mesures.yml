@@ -10,9 +10,7 @@ depot_public: true
 
 liens:
   depot: https://github.com/loicboutet/noirci-moteur
-  # Hugging Face sert encore la v14 : remettre https://huggingface.co/5000dev/noirci
-  # quand la v16 y sera publiee.
-  modele: /telechargements
+  modele: https://huggingface.co/5000dev/noirci
   jeu_de_mesures: https://huggingface.co/datasets/5000dev/noirci-bench
 
 date: "24 décembre 2026"

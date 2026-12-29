@@ -16,6 +16,6 @@ class PagesController < ApplicationController
 
   # n'existe que si l'on vend quelque chose
   def conditions_de_vente
-    head :not_found unless Paiement.actif?
+    head :not_found unless vente_proposee?
   end
 end

@@ -9,7 +9,7 @@ class ReferencementController < ActionController::Base
   end
 
   def sitemap
-    pages = Paiement.actif? ? PAGES + %i[conditions_de_vente] : PAGES
+    pages = Paiement.ouverte? ? PAGES + %i[conditions_de_vente] : PAGES
     @adresses = pages.map { |page| helpers.adresse_officielle + public_send("#{page}_path") }
     render formats: :xml
   end

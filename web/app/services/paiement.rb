@@ -1,6 +1,9 @@
-# Stripe Checkout, paiement unique. Actif seulement si les deux secrets sont
-# poses (STRIPE_SECRET_KEY et STRIPE_WEBHOOK_SECRET, secrets GitHub transmis
-# par Kamal) : sans eux, aucune page ne propose d'acheter quoi que ce soit.
+# Stripe Checkout, paiement unique. Deux conditions separees :
+# - branche : les deux secrets sont poses (STRIPE_SECRET_KEY et
+#   STRIPE_WEBHOOK_SECRET). Les paiements deja faits sont alors credites.
+# - ouverte : VENTE_OUVERTE vaut « oui » (config/deploy.yml). Poser les cles
+#   n'ouvre donc rien. D'ici la, seul le compte VENTE_COMPTE_ESSAI (son id)
+#   voit les prix et peut acheter, pour l'achat d'essai.
 class Paiement
   TVA = 20
   # version des conditions de vente acceptees, gardee avec le paiement
@@ -9,9 +12,18 @@ class Paiement
   class << self
     attr_writer :reglages
 
-    def reglages = @reglages || { secret_key: ENV["STRIPE_SECRET_KEY"], webhook_secret: ENV["STRIPE_WEBHOOK_SECRET"] }
+    def reglages
+      @reglages || { secret_key: ENV["STRIPE_SECRET_KEY"], webhook_secret: ENV["STRIPE_WEBHOOK_SECRET"],
+                     ouverte: ENV["VENTE_OUVERTE"], compte_essai: ENV["VENTE_COMPTE_ESSAI"] }
+    end
 
-    def actif? = reglages[:secret_key].present? && reglages[:webhook_secret].present?
+    def branche? = reglages[:secret_key].present? && reglages[:webhook_secret].present?
+
+    def ouverte? = branche? && reglages[:ouverte] == "oui"
+
+    def propose_a?(compte)
+      ouverte? || (branche? && compte.present? && reglages[:compte_essai].to_s == compte.id.to_s)
+    end
 
     def creer_session(compte:, pack:, succes:, annulation:)
       Stripe::Checkout::Session.create(

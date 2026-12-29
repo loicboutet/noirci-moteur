@@ -9,7 +9,7 @@ Développé par **[5000.dev](https://5000.dev)**. Licence MIT.
 | | |
 |---|---|
 | Service et essai en ligne | [noirci.fr](https://noirci.fr) |
-| Modèle | [noirci.fr/telechargements](https://noirci.fr/telechargements) (v16) |
+| Modèle | [huggingface.co/5000dev/noirci](https://huggingface.co/5000dev/noirci) (v16), aussi sur [noirci.fr](https://noirci.fr/telechargements) |
 | Benchmark | [huggingface.co/datasets/5000dev/noirci-bench](https://huggingface.co/datasets/5000dev/noirci-bench) |
 
 ## Quatre façons de s'en servir
